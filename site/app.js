@@ -151,7 +151,7 @@ const FACETS = ["mode", "distinction", "address", "signifiers", "tags", "region"
 function viewBrowse(q) {
   const wrap = el("div", { class: "pad" });
   const filters = el("div", { class: "filters" });
-  const search = el("input", { type: "search", placeholder: "Search titles and descriptions", value: q.get("q") || "" });
+  const search = el("input", { type: "search", placeholder: "Search titles, descriptions and photo file names", value: q.get("q") || "" });
   filters.append(search);
   const sel = {};
   for (const f of FACETS) {
@@ -180,7 +180,8 @@ function viewBrowse(q) {
     history.replaceState(null, "", "#/browse" + (p.toString() ? "?" + p : ""));
     const needle = search.value.trim().toLowerCase();
     const hits = DATA.murals.filter(m => {
-      if (needle && !`${m.id} ${m.name} ${m.name_ko || ""} ${m.description} ${m.artist || ""}`.toLowerCase().includes(needle)) return false;
+      if (needle && !`${m.id} ${m.name} ${m.name_ko || ""} ${m.description} ${m.artist || ""}`.toLowerCase().includes(needle)
+          && !(m.photos || []).some(ph => ph.f.toLowerCase().includes(needle))) return false;
       for (const [f, s] of Object.entries(sel)) {
         if (!s.value) continue;
         if (f === "admin") { if (s.value === "noloc" ? m.lat != null : m.topics_reviewed) return false; continue; }
@@ -189,16 +190,19 @@ function viewBrowse(q) {
       return true;
     });
     count.textContent = `${hits.length} of ${DATA.murals.length} murals`;
-    grid.replaceChildren(...hits.map(card));
+    grid.replaceChildren(...hits.map(m => card(m, needle)));
   };
   search.oninput = apply; Object.values(sel).forEach(s => s.onchange = apply);
   apply();
 }
-function card(m) {
+function card(m, needle) {
+  const files = needle ? (m.photos || []).filter(ph => ph.f.toLowerCase().includes(needle)) : [];
   return el("a", { class: "card", href: `#/m/${m.id}` },
-    el("img", { src: img(m) || "", alt: "", loading: "lazy" }),
+    el("img", { src: (files[0] && files[0].t) || img(m) || "", alt: "", loading: "lazy" }),
     el("div", {}, el("strong", {}, m.name), el("br"),
-      el("small", {}, [m.id, years(m), m.lat == null ? "no location yet" : m.region].filter(Boolean).join(" · "))));
+      el("small", {}, [m.id, years(m), m.lat == null ? "no location yet" : m.region].filter(Boolean).join(" · ")),
+      ...(files.length ? [el("br"), el("small", { class: "muted" },
+        files.slice(0, 3).map(ph => ph.f).join(", ") + (files.length > 3 ? ` and ${files.length - 3} more` : ""))] : [])));
 }
 
 /* ---------------- Topics ---------------- */
