@@ -26,7 +26,9 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--archive", default=r"M:\Jeju\Mural Map\By Mural")
 ap.add_argument("--window", type=float, default=15, help="minutes")
 ap.add_argument("--visit-gap", type=float, default=10, help="minutes")
-ap.add_argument("--apply", action="store_true")
+ap.add_argument("--apply", action="store_true", help="old mode: move files into mural folders on M:")
+ap.add_argument("--to-site", action="store_true",
+                help="site is the archive: leave M: as it is, make web copies and write site_additions.json for publish_additions.py")
 a = ap.parse_args()
 ARCH = Path(a.archive); LOGS = ARCH.parent / "_sort_logs"; LOGS.mkdir(exist_ok=True)
 WIN = a.window * 60
@@ -50,6 +52,15 @@ for mid, (folder, rec) in archive.items():
         if i.get("gps") and i.get("captured") and not i.get("duplicate_of"):
             try: anchors.append((T(i["captured"]), mid, i["file"]))
             except ValueError: pass
+if a.to_site:
+    # the live site's data decides which mural a phone photo belongs to now (after splits, merges, removals)
+    site = json.loads((Path(__file__).resolve().parent.parent / "site" / "data" / "murals.json").read_text(encoding="utf-8"))
+    where = {(ph["f"], ph.get("date")): m["id"] for m in site["murals"] for ph in m["photos"]}
+    where_f = {}
+    for (f_, d_), mid_ in where.items(): where_f.setdefault(f_, mid_)
+    anchors = [(t_, where.get((f_, datetime.fromtimestamp(t_).strftime("%Y-%m-%d"))) or where_f.get(f_), f_)
+               for t_, _, f_ in anchors]
+    anchors = [x for x in anchors if x[1]]
 anchors.sort(); times = [x[0] for x in anchors]
 print(f"{len(anchors)} GPS-tagged photos in {len(archive)} murals to match against")
 
@@ -117,6 +128,43 @@ rep.write_text("\n".join(lines) + "\n", encoding="utf-8")
 print(f"to attach {len(plan)} -> {len(by_mural)} murals (of which {len(ambiguous)} near-ties); "
       f"{len(none_near)} with nothing near -> {len(visits)} new murals; undated {len(undated)}")
 print(f"report: {rep}")
+if a.to_site:
+    from PIL import Image, ImageOps
+    site_dir = Path(__file__).resolve().parent.parent / "site"
+    def web_copies(src, rel):
+        out = {}
+        for k, edge in lib.SIZES.items():
+            dst = site_dir / f"{rel}-{k}.webp"; dst.parent.mkdir(parents=True, exist_ok=True)
+            if not dst.exists():
+                with Image.open(src) as im:
+                    im.draft("RGB", (edge, edge))          # decode JPEGs at reduced size: much faster
+                    im = ImageOps.exif_transpose(im).convert("RGB"); im.thumbnail((edge, edge), Image.LANCZOS)
+                    im.save(dst, "WEBP", quality=80, method=4)
+            out[k] = f"{rel}-{k}.webp"
+        return out
+    def photo(p, when, note):
+        return {"f": p.name, "year": int(when[:4]), "date": when[:10], "kind": "photo", "caption": "", "credit": None,
+                "src": f"{p.parent.name}\\{p.name}", "captured": when, "note": note}
+    adds = {"made": stamp, "to_existing": [], "new_murals": []}
+    total = len(plan) + sum(len(v) for v in visits); done = 0
+    for p, when, mid, dd, af in plan:
+        ph = photo(p, when, f"Canon, no GPS: {dd/60:.1f} min from {af}")
+        ph.update({k: v for k, v in zip(("t", "d"), web_copies(p, f"img/{mid}/{lib.stem_for(p.name)}_{when[:10].replace('-', '')}").values())})
+        adds["to_existing"].append({"mural": mid, "anchor": af, "photo": ph}); done += 1
+        if done % 50 == 0: print(f"  web copies {done}/{total}", flush=True)
+    for v in visits:
+        key = v[0][1][:16].replace("-", "").replace(" ", "-").replace(":", "")
+        photos = []
+        for p, when in v:
+            ph = photo(p, when, "Canon, no GPS photo within the window")
+            ph.update({k: x for k, x in zip(("t", "d"), web_copies(p, f"img/visits/{key}/{lib.stem_for(p.name)}").values())})
+            photos.append(ph); done += 1
+            if done % 50 == 0: print(f"  web copies {done}/{total}", flush=True)
+        adds["new_murals"].append({"name": f"Unnamed visit, location unknown ({v[0][1][:16]})", "photos": photos})
+    out = LOGS / f"site_additions_{stamp}.json"
+    out.write_text(json.dumps(adds, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"web copies made; additions written to {out}")
+    sys.exit()
 if not a.apply:
     sys.exit()
 
