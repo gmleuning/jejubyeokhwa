@@ -691,5 +691,47 @@
       ],
       "edited_at": null
     }
+  },
+  {
+    "id": "M0206",
+    "name": "Unnamed site, East (2017-09-21)",
+    "removed_on": "2026-12-10",
+    "entry": {
+      "id": "M0206",
+      "name": "Unnamed site, East (2017-09-21)",
+      "name_ko": null,
+      "lat": 33.34518,
+      "lon": 126.850277,
+      "region": "East",
+      "status": "unknown",
+      "artist": null,
+      "description": "",
+      "topics": {
+        "mode": [],
+        "distinction": [],
+        "address": [],
+        "signifiers": [],
+        "tags": []
+      },
+      "topics_reviewed": false,
+      "years": [
+        2017
+      ],
+      "photo_count": 1,
+      "cover": null,
+      "photos": [
+        {
+          "f": "2017-09-21_122607_20170921_122608.jpg",
+          "t": "img/M0206/2017-09-21_122607_20170921_122608-t.webp",
+          "d": "img/M0206/2017-09-21_122607_20170921_122608-d.webp",
+          "year": 2017,
+          "date": "2017-09-21",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        }
+      ],
+      "edited_at": null
+    }
   }
 ]
