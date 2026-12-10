@@ -35,6 +35,19 @@ async function validToken(env, req) {
 }
 
 /* ---------- GitHub (one commit per save, via the git data API) ---------- */
+// Rough region from coordinates: the same rules as region() in tools/muralmap_lib.py.
+function region(lat, lon) {
+  if (lat == null || lon == null) return "Location unknown";
+  if (!(33.1 < lat && lat < 33.6 && 126.1 < lon && lon < 127.0)) return "Outside Jeju";
+  if (lat > 33.46 && 126.43 < lon && lon < 126.60) return "Jeju City";
+  if (lat < 33.27 && 126.50 < lon && lon < 126.62) return "Seogwipo City";
+  const ang = Math.atan2(lat - 33.3617, (lon - 126.5292) * Math.cos(lat * Math.PI / 180)) * 180 / Math.PI;
+  if (ang >= 30 && ang < 150) return "North coast";
+  if (ang >= -30 && ang < 30) return "East";
+  if (ang >= -150 && ang < -30) return "South coast";
+  return "West";
+}
+
 function gh(env) {
   const base = `https://api.github.com/repos/${env.GITHUB_REPO}`;
   if (!String(env.GITHUB_TOKEN || "").trim())
@@ -98,7 +111,7 @@ function applyToEntry(m, body) {
     if ((lat === "" || lat == null) && (lon === "" || lon == null)) { lat = lon = null; }
     else { lat = Math.round(parseFloat(lat) * 1e6) / 1e6; lon = Math.round(parseFloat(lon) * 1e6) / 1e6;
       if (!(Math.abs(lat) <= 90 && Math.abs(lon) <= 180)) throw new Error("location out of range"); }
-    if (m.lat !== lat || m.lon !== lon) { m.lat = lat; m.lon = lon; changed.push("location"); }
+    if (m.lat !== lat || m.lon !== lon) { m.lat = lat; m.lon = lon; m.region = region(lat, lon); changed.push("location"); }
   }
   if (body.photos) {
     for (const [f, p] of Object.entries(body.photos)) {
@@ -168,7 +181,7 @@ export async function onRequest({ request, env, params }) {
         if (moving.length === src.photos.length) return json({ error: "that is every photo in this mural: rename it instead of splitting" }, 400);
         const nums = [...data.murals.map(x => x.id), ...removed.map(x => x.id)].map(x => parseInt(x.slice(1), 10)).filter(n => !isNaN(n));
         const tid = `M${String(Math.max(0, ...nums) + 1).padStart(4, "0")}`;
-        tgt = { id: tid, name, name_ko: null, lat: null, lon: null, region: null, status: "unknown", artist: null,
+        tgt = { id: tid, name, name_ko: null, lat: null, lon: null, region: region(null, null), status: "unknown", artist: null,
           description: "", topics: { mode: [], distinction: [], address: [], signifiers: [], tags: [] },
           topics_reviewed: false, years: [], photo_count: 0, cover: { t: moving[0].t, d: moving[0].d }, photos: [], edited_at: now };
         data.murals.push(tgt);

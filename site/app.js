@@ -252,7 +252,7 @@ async function viewMural(id) {
   const chips = el("div", { class: "chips" });
   for (const f of ["mode", "distinction", "address", "signifiers", "tags"])
     (m.topics[f] || []).forEach(v => chips.append(el("a", { href: browseLink(f, v), title: DATA.facets[f] }, v)));
-  if (chips.childNodes.length) wrap.append(chips, m.topics_reviewed ? null : el("div", { class: "unrev" }, "Topics suggested automatically; not yet reviewed."));
+  if (chips.childNodes.length) wrap.append(chips, ...(m.topics_reviewed ? [] : [el("div", { class: "unrev" }, "Topics suggested automatically; not yet reviewed.")]));
   if (m.description) wrap.append(...m.description.split(/\n{2,}/).map(t => el("p", {}, t)));
   if (m.lat != null) {
     const mm = el("div", { class: "mm" }); wrap.append(mm);
