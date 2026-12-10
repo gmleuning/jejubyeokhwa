@@ -39,7 +39,7 @@ function gh(env) {
   const base = `https://api.github.com/repos/${env.GITHUB_REPO}`;
   const call = async (method, path, body) => {
     const r = await fetch(base + path, { method, body: body && JSON.stringify(body), headers: {
-      authorization: `Bearer ${env.GITHUB_TOKEN}`, accept: "application/vnd.github+json",
+      authorization: `Bearer ${String(env.GITHUB_TOKEN || "").trim().replace(/^["']|["']$/g, "")}`, accept: "application/vnd.github+json",
       "user-agent": "muralmap-admin", "content-type": "application/json" } });
     if (r.status === 404 && method === "GET") return null;
     if (!r.ok) throw new Error(`GitHub ${method} ${path}: ${r.status} ${await r.text()}`);
