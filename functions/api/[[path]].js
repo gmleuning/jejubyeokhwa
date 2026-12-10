@@ -77,6 +77,7 @@ function gh(env) {
       const head = await call("GET", `/git/commits/${ref.object.sha}`);
       const tree = [];
       for (const [path, text] of Object.entries(files)) {
+        if (text === null) { if (await call("GET", `/contents/${path}?ref=${branch}`)) tree.push({ path, mode: "100644", type: "blob", sha: null }); continue; }   // delete
         const blob = await call("POST", "/git/blobs", { content: b64(text), encoding: "base64" });
         tree.push({ path, mode: "100644", type: "blob", sha: blob.sha });
       }
@@ -144,20 +145,38 @@ export async function onRequest({ request, env, params }) {
       return json({ error: "Wrong password" }, 401);
     }
     if (path === "/logout") return json({ ok: true });           // tokens simply expire after 12 h
-    const act = path.match(/^\/mural\/(M\d{4})\/(split|remove)$/i);
+    if (path === "/data" && method === "GET") {   // admin sees the newest data, not the copy awaiting redeploy
+      if (!(await validToken(env, request))) return json({ error: "Log in first" }, 401);
+      return new Response(await gh(env).read(`${dataPath}/murals.json`), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
+    }
+    const act = path.match(/^\/mural\/(M\d{4})\/(split|remove|restore)$/i);
     if (act && method === "POST") {
       if (!(await validToken(env, request))) return json({ error: "Log in first" }, 401);
       const id = act[1].toUpperCase(), repo = gh(env), now = new Date().toISOString();
       const data = JSON.parse(await repo.read(`${dataPath}/murals.json`));
-      const src = data.murals.find(x => x.id === id);
-      if (!src) return json({ error: `No mural ${id}` }, 404);
       const removedPath = `${dataPath}/removed.json`;
       const removed = JSON.parse((await repo.read(removedPath)) || "[]");
       const qPath = `${dataPath}/edits/${id}.json`;
       const queue = JSON.parse((await repo.read(qPath)) || "[]");
+      if (act[2].toLowerCase() === "restore") {
+        const gone = removed.find(x => x.id === id);
+        if (!gone || !gone.entry) return json({ error: `${id} isn't in the removed list, or was removed before Undo existed` }, 400);
+        if (data.murals.some(x => x.id === id)) return json({ error: `${id} is already on the site` }, 400);
+        data.murals.push(gone.entry); data.murals.sort((a, b) => a.id.localeCompare(b.id));
+        const rest = removed.filter(x => x !== gone);
+        const last = queue.length ? queue[queue.length - 1] : null;
+        if (last && last.op === "remove") queue.pop();      // not yet carried out on M:, so just cancel it
+        else queue.push({ op: "restore", edited_on_live_site: now });
+        const files = { [`${dataPath}/murals.json`]: JSON.stringify(data), [removedPath]: JSON.stringify(rest, null, 2) + "\n" };
+        files[qPath] = queue.length ? JSON.stringify(queue, null, 2) + "\n" : null;
+        await repo.commit(files, `Restore ${id} on the live site`);
+        return json({ restored: id, entry: gone.entry });
+      }
+      const src = data.murals.find(x => x.id === id);
+      if (!src) return json({ error: `No mural ${id}` }, 404);
       if (act[2].toLowerCase() === "remove") {
         data.murals = data.murals.filter(x => x !== src);
-        removed.push({ id, name: src.name, removed_on: now.slice(0, 10) });
+        removed.push({ id, name: src.name, removed_on: now.slice(0, 10), entry: src });
         queue.push({ op: "remove", edited_on_live_site: now });
         await repo.commit({ [`${dataPath}/murals.json`]: JSON.stringify(data),
           [removedPath]: JSON.stringify(removed, null, 2) + "\n", [qPath]: JSON.stringify(queue, null, 2) + "\n" },

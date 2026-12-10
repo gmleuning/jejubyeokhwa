@@ -2,21 +2,620 @@
   {
     "id": "M0675",
     "name": "Unnamed site, West (2025-12-03)",
-    "removed_on": "2026-12-10"
+    "removed_on": "2026-12-10",
+    "entry": {
+      "id": "M0675",
+      "name": "Unnamed site, West (2025-12-03)",
+      "name_ko": null,
+      "lat": 33.289069,
+      "lon": 126.321944,
+      "region": "West",
+      "status": "unknown",
+      "artist": null,
+      "description": "",
+      "topics": {
+        "mode": [],
+        "distinction": [],
+        "address": [],
+        "signifiers": [],
+        "tags": []
+      },
+      "topics_reviewed": false,
+      "years": [
+        2025
+      ],
+      "photo_count": 2,
+      "cover": null,
+      "photos": [
+        {
+          "f": "PXL_20251203_032024450.RAW-01.COVER.jpg",
+          "t": "img/M0675/PXL_20251203_032024450_RAW-01_COVER-t.webp",
+          "d": "img/M0675/PXL_20251203_032024450_RAW-01_COVER-d.webp",
+          "year": 2025,
+          "date": "2025-12-03",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "PXL_20251203_032047693.RAW-01.COVER.jpg",
+          "t": "img/M0675/PXL_20251203_032047693_RAW-01_COVER-t.webp",
+          "d": "img/M0675/PXL_20251203_032047693_RAW-01_COVER-d.webp",
+          "year": 2025,
+          "date": "2025-12-03",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        }
+      ],
+      "edited_at": null
+    }
   },
   {
     "id": "M0049",
     "name": "Interview Street",
-    "removed_on": "2026-12-10"
+    "removed_on": "2026-12-10",
+    "entry": {
+      "id": "M0049",
+      "name": "Interview Street",
+      "name_ko": null,
+      "lat": null,
+      "lon": null,
+      "region": "Location unknown",
+      "status": "unknown",
+      "artist": null,
+      "description": "",
+      "topics": {
+        "mode": [],
+        "distinction": [],
+        "address": [],
+        "signifiers": [],
+        "tags": []
+      },
+      "topics_reviewed": false,
+      "years": [
+        2019
+      ],
+      "photo_count": 2,
+      "cover": {
+        "t": "img/M0049/cover-t.webp",
+        "d": "img/M0049/cover-d.webp"
+      },
+      "photos": [
+        {
+          "f": "2019-06-17_183001_IMG_20190617_183001212.jpg",
+          "t": "img/M0049/2019-06-17_183001_IMG_20190617_183001212-t.webp",
+          "d": "img/M0049/2019-06-17_183001_IMG_20190617_183001212-d.webp",
+          "year": 2019,
+          "date": "2019-06-17",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-17_190145_IMG_20190617_190144520.jpg",
+          "t": "img/M0049/2019-06-17_190145_IMG_20190617_190144520-t.webp",
+          "d": "img/M0049/2019-06-17_190145_IMG_20190617_190144520-d.webp",
+          "year": 2019,
+          "date": "2019-06-17",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        }
+      ],
+      "edited_at": null
+    }
   },
   {
     "id": "M0052",
     "name": "Busan Station to Terminal Mural",
-    "removed_on": "2026-12-10"
+    "removed_on": "2026-12-10",
+    "entry": {
+      "id": "M0052",
+      "name": "Busan Station to Terminal Mural",
+      "name_ko": null,
+      "lat": null,
+      "lon": null,
+      "region": "Location unknown",
+      "status": "unknown",
+      "artist": null,
+      "description": "",
+      "topics": {
+        "mode": [],
+        "distinction": [],
+        "address": [],
+        "signifiers": [],
+        "tags": []
+      },
+      "topics_reviewed": false,
+      "years": [
+        2019
+      ],
+      "photo_count": 42,
+      "cover": {
+        "t": "img/M0052/cover-t.webp",
+        "d": "img/M0052/cover-d.webp"
+      },
+      "photos": [
+        {
+          "f": "2019-06-12_164946_IMG_20190612_164942841_HDR.jpg",
+          "t": "img/M0052/2019-06-12_164946_IMG_20190612_164942841_HDR-t.webp",
+          "d": "img/M0052/2019-06-12_164946_IMG_20190612_164942841_HDR-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165033_IMG_20190612_165029414_HDR.jpg",
+          "t": "img/M0052/2019-06-12_165033_IMG_20190612_165029414_HDR-t.webp",
+          "d": "img/M0052/2019-06-12_165033_IMG_20190612_165029414_HDR-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165040_IMG_20190612_165036964_HDR.jpg",
+          "t": "img/M0052/2019-06-12_165040_IMG_20190612_165036964_HDR-t.webp",
+          "d": "img/M0052/2019-06-12_165040_IMG_20190612_165036964_HDR-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165050_IMG_20190612_165047214_HDR.jpg",
+          "t": "img/M0052/2019-06-12_165050_IMG_20190612_165047214_HDR-t.webp",
+          "d": "img/M0052/2019-06-12_165050_IMG_20190612_165047214_HDR-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165057_IMG_20190612_165054722_HDR.jpg",
+          "t": "img/M0052/2019-06-12_165057_IMG_20190612_165054722_HDR-t.webp",
+          "d": "img/M0052/2019-06-12_165057_IMG_20190612_165054722_HDR-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165119_IMG_20190612_165117637_HDR.jpg",
+          "t": "img/M0052/2019-06-12_165119_IMG_20190612_165117637_HDR-t.webp",
+          "d": "img/M0052/2019-06-12_165119_IMG_20190612_165117637_HDR-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165121_IMG_20190612_165119675_HDR.jpg",
+          "t": "img/M0052/2019-06-12_165121_IMG_20190612_165119675_HDR-t.webp",
+          "d": "img/M0052/2019-06-12_165121_IMG_20190612_165119675_HDR-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165133_IMG_20190612_165130022_HDR.jpg",
+          "t": "img/M0052/2019-06-12_165133_IMG_20190612_165130022_HDR-t.webp",
+          "d": "img/M0052/2019-06-12_165133_IMG_20190612_165130022_HDR-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165142_IMG_20190612_165139048_HDR.jpg",
+          "t": "img/M0052/2019-06-12_165142_IMG_20190612_165139048_HDR-t.webp",
+          "d": "img/M0052/2019-06-12_165142_IMG_20190612_165139048_HDR-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165152_IMG_20190612_165149400_HDR.jpg",
+          "t": "img/M0052/2019-06-12_165152_IMG_20190612_165149400_HDR-t.webp",
+          "d": "img/M0052/2019-06-12_165152_IMG_20190612_165149400_HDR-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165203_IMG_20190612_165202415.jpg",
+          "t": "img/M0052/2019-06-12_165203_IMG_20190612_165202415-t.webp",
+          "d": "img/M0052/2019-06-12_165203_IMG_20190612_165202415-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165212_IMG_20190612_165211867.jpg",
+          "t": "img/M0052/2019-06-12_165212_IMG_20190612_165211867-t.webp",
+          "d": "img/M0052/2019-06-12_165212_IMG_20190612_165211867-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165224_IMG_20190612_165223646.jpg",
+          "t": "img/M0052/2019-06-12_165224_IMG_20190612_165223646-t.webp",
+          "d": "img/M0052/2019-06-12_165224_IMG_20190612_165223646-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165227_IMG_20190612_165226978.jpg",
+          "t": "img/M0052/2019-06-12_165227_IMG_20190612_165226978-t.webp",
+          "d": "img/M0052/2019-06-12_165227_IMG_20190612_165226978-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165238_IMG_20190612_165237652.jpg",
+          "t": "img/M0052/2019-06-12_165238_IMG_20190612_165237652-t.webp",
+          "d": "img/M0052/2019-06-12_165238_IMG_20190612_165237652-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165244_IMG_20190612_165243945.jpg",
+          "t": "img/M0052/2019-06-12_165244_IMG_20190612_165243945-t.webp",
+          "d": "img/M0052/2019-06-12_165244_IMG_20190612_165243945-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165301_IMG_20190612_165300194.jpg",
+          "t": "img/M0052/2019-06-12_165301_IMG_20190612_165300194-t.webp",
+          "d": "img/M0052/2019-06-12_165301_IMG_20190612_165300194-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165308_IMG_20190612_165308018.jpg",
+          "t": "img/M0052/2019-06-12_165308_IMG_20190612_165308018-t.webp",
+          "d": "img/M0052/2019-06-12_165308_IMG_20190612_165308018-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165329_IMG_20190612_165329239.jpg",
+          "t": "img/M0052/2019-06-12_165329_IMG_20190612_165329239-t.webp",
+          "d": "img/M0052/2019-06-12_165329_IMG_20190612_165329239-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165338_IMG_20190612_165337455.jpg",
+          "t": "img/M0052/2019-06-12_165338_IMG_20190612_165337455-t.webp",
+          "d": "img/M0052/2019-06-12_165338_IMG_20190612_165337455-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165343_IMG_20190612_165342690.jpg",
+          "t": "img/M0052/2019-06-12_165343_IMG_20190612_165342690-t.webp",
+          "d": "img/M0052/2019-06-12_165343_IMG_20190612_165342690-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165350_IMG_20190612_165349647.jpg",
+          "t": "img/M0052/2019-06-12_165350_IMG_20190612_165349647-t.webp",
+          "d": "img/M0052/2019-06-12_165350_IMG_20190612_165349647-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165357_IMG_20190612_165355684.jpg",
+          "t": "img/M0052/2019-06-12_165357_IMG_20190612_165355684-t.webp",
+          "d": "img/M0052/2019-06-12_165357_IMG_20190612_165355684-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165402_IMG_20190612_165401583.jpg",
+          "t": "img/M0052/2019-06-12_165402_IMG_20190612_165401583-t.webp",
+          "d": "img/M0052/2019-06-12_165402_IMG_20190612_165401583-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165410_IMG_20190612_165409816.jpg",
+          "t": "img/M0052/2019-06-12_165410_IMG_20190612_165409816-t.webp",
+          "d": "img/M0052/2019-06-12_165410_IMG_20190612_165409816-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165418_IMG_20190612_165417789.jpg",
+          "t": "img/M0052/2019-06-12_165418_IMG_20190612_165417789-t.webp",
+          "d": "img/M0052/2019-06-12_165418_IMG_20190612_165417789-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165424_IMG_20190612_165423256.jpg",
+          "t": "img/M0052/2019-06-12_165424_IMG_20190612_165423256-t.webp",
+          "d": "img/M0052/2019-06-12_165424_IMG_20190612_165423256-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165444_IMG_20190612_165444145.jpg",
+          "t": "img/M0052/2019-06-12_165444_IMG_20190612_165444145-t.webp",
+          "d": "img/M0052/2019-06-12_165444_IMG_20190612_165444145-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165506_IMG_20190612_165505557.jpg",
+          "t": "img/M0052/2019-06-12_165506_IMG_20190612_165505557-t.webp",
+          "d": "img/M0052/2019-06-12_165506_IMG_20190612_165505557-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165509_IMG_20190612_165509357.jpg",
+          "t": "img/M0052/2019-06-12_165509_IMG_20190612_165509357-t.webp",
+          "d": "img/M0052/2019-06-12_165509_IMG_20190612_165509357-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165522_IMG_20190612_165518766_HDR.jpg",
+          "t": "img/M0052/2019-06-12_165522_IMG_20190612_165518766_HDR-t.webp",
+          "d": "img/M0052/2019-06-12_165522_IMG_20190612_165518766_HDR-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165533_IMG_20190612_165530271_HDR.jpg",
+          "t": "img/M0052/2019-06-12_165533_IMG_20190612_165530271_HDR-t.webp",
+          "d": "img/M0052/2019-06-12_165533_IMG_20190612_165530271_HDR-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165538_IMG_20190612_165537717.jpg",
+          "t": "img/M0052/2019-06-12_165538_IMG_20190612_165537717-t.webp",
+          "d": "img/M0052/2019-06-12_165538_IMG_20190612_165537717-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165541_IMG_20190612_165538983_HDR.jpg",
+          "t": "img/M0052/2019-06-12_165541_IMG_20190612_165538983_HDR-t.webp",
+          "d": "img/M0052/2019-06-12_165541_IMG_20190612_165538983_HDR-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165553_IMG_20190612_165550491_HDR.jpg",
+          "t": "img/M0052/2019-06-12_165553_IMG_20190612_165550491_HDR-t.webp",
+          "d": "img/M0052/2019-06-12_165553_IMG_20190612_165550491_HDR-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165603_IMG_20190612_165600437_HDR.jpg",
+          "t": "img/M0052/2019-06-12_165603_IMG_20190612_165600437_HDR-t.webp",
+          "d": "img/M0052/2019-06-12_165603_IMG_20190612_165600437_HDR-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165613_IMG_20190612_165611622_HDR.jpg",
+          "t": "img/M0052/2019-06-12_165613_IMG_20190612_165611622_HDR-t.webp",
+          "d": "img/M0052/2019-06-12_165613_IMG_20190612_165611622_HDR-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165622_IMG_20190612_165618236_HDR.jpg",
+          "t": "img/M0052/2019-06-12_165622_IMG_20190612_165618236_HDR-t.webp",
+          "d": "img/M0052/2019-06-12_165622_IMG_20190612_165618236_HDR-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165631_IMG_20190612_165629407_HDR.jpg",
+          "t": "img/M0052/2019-06-12_165631_IMG_20190612_165629407_HDR-t.webp",
+          "d": "img/M0052/2019-06-12_165631_IMG_20190612_165629407_HDR-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165640_IMG_20190612_165637774_HDR.jpg",
+          "t": "img/M0052/2019-06-12_165640_IMG_20190612_165637774_HDR-t.webp",
+          "d": "img/M0052/2019-06-12_165640_IMG_20190612_165637774_HDR-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165652_IMG_20190612_165650019_HDR.jpg",
+          "t": "img/M0052/2019-06-12_165652_IMG_20190612_165650019_HDR-t.webp",
+          "d": "img/M0052/2019-06-12_165652_IMG_20190612_165650019_HDR-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-12_165657_IMG_20190612_165657130.jpg",
+          "t": "img/M0052/2019-06-12_165657_IMG_20190612_165657130-t.webp",
+          "d": "img/M0052/2019-06-12_165657_IMG_20190612_165657130-d.webp",
+          "year": 2019,
+          "date": "2019-06-12",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        }
+      ],
+      "edited_at": null
+    }
   },
   {
     "id": "M0047",
     "name": "Photo Zone",
-    "removed_on": "2026-12-10"
+    "removed_on": "2026-12-10",
+    "entry": {
+      "id": "M0047",
+      "name": "Photo Zone",
+      "name_ko": null,
+      "lat": null,
+      "lon": null,
+      "region": "Location unknown",
+      "status": "unknown",
+      "artist": null,
+      "description": "",
+      "topics": {
+        "mode": [
+          "Tourism"
+        ],
+        "distinction": [],
+        "address": [],
+        "signifiers": [],
+        "tags": []
+      },
+      "topics_reviewed": false,
+      "years": [
+        2019
+      ],
+      "photo_count": 2,
+      "cover": {
+        "t": "img/M0047/cover-t.webp",
+        "d": "img/M0047/cover-d.webp"
+      },
+      "photos": [
+        {
+          "f": "2019-06-14_092339_IMG_20190614_092338452.jpg",
+          "t": "img/M0047/2019-06-14_092339_IMG_20190614_092338452-t.webp",
+          "d": "img/M0047/2019-06-14_092339_IMG_20190614_092338452-d.webp",
+          "year": 2019,
+          "date": "2019-06-14",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        },
+        {
+          "f": "2019-06-14_092342_IMG_20190614_092341560.jpg",
+          "t": "img/M0047/2019-06-14_092342_IMG_20190614_092341560-t.webp",
+          "d": "img/M0047/2019-06-14_092342_IMG_20190614_092341560-d.webp",
+          "year": 2019,
+          "date": "2019-06-14",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        }
+      ],
+      "edited_at": null
+    }
   }
 ]

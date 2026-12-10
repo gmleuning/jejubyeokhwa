@@ -66,6 +66,9 @@ if edits_dir.exists():
             if op == "split":
                 r = archive_ops.split(a.archive, SITE, mid, body)
                 print(f"{mid}: split {len(r['moved'])} file(s) off into {r['mural']} (from the live site)")
+            elif op == "restore":
+                archive_ops.restore(a.archive, mid)
+                print(f"{mid}: restored (from the live site)")
             elif op == "remove":
                 r = archive_ops.remove(a.archive, mid)
                 print(f"{mid}: removed (from the live site); folder now in {r['folder']}")

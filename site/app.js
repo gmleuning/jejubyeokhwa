@@ -45,7 +45,7 @@ async function load() {
   BY = Object.fromEntries(DATA.murals.map(m => [m.id, m]));
 }
 TOKEN = store.get("mm_token");
-load().then(async () => { await checkSession(); route(); });
+load().then(async () => { await checkSession(); await freshData(); route(); });
 addEventListener("hashchange", route);
 
 /* ---------------- router ---------------- */
@@ -274,6 +274,10 @@ async function api(method, path, body) {
   return j;
 }
 function setToken(t) { TOKEN = t; store.set("mm_token", t); adminBar(); }
+async function freshData() {          // live admin: read the newest data, not the copy awaiting redeploy
+  if (!TOKEN || MODE !== "live") return;
+  try { DATA = await api("GET", "/data"); DATA.murals.forEach(fixPaths); BY = Object.fromEntries(DATA.murals.map(m => [m.id, m])); } catch {}
+}
 async function checkSession() {
   if (!TOKEN) return adminBar();
   try { const s = await api("GET", "/session"); MODE = s.mode || "local"; if (!s.admin) setToken(null); } catch { setToken(null); }
@@ -299,7 +303,7 @@ document.getElementById("loginform").onsubmit = async (e) => {
   msg.textContent = "Checking…";
   try {
     const r = await api("POST", "/login", { password: document.getElementById("pw").value });
-    setToken(r.token); document.getElementById("pw").value = ""; await checkSession();
+    setToken(r.token); document.getElementById("pw").value = ""; await checkSession(); await freshData();
     document.getElementById("login").close(); route();
   } catch (err) {
     msg.textContent = /404|405|Failed to fetch|unknown/i.test(err.message)
@@ -308,28 +312,28 @@ document.getElementById("loginform").onsubmit = async (e) => {
 };
 
 function removeBar(m) {
-  const bar = el("div", { class: "admintop" });
   const live = MODE === "live";
-  const ask = () => {
-    const msg = el("span", { class: "muted" });
-    const yes = el("button", { type: "button", class: "danger", onclick: async () => {
-      yes.disabled = true; msg.textContent = "Removing…";
+  const msg = el("span", { class: "muted" });
+  const btn = el("button", { type: "button", class: "danger", onclick: async () => {
+    btn.disabled = true; msg.textContent = " Removing…";
+    try { await api("POST", `/mural/${m.id}/remove`); }
+    catch (err) { btn.disabled = false; msg.textContent = " Not removed: " + err.message; return; }
+    if (live) { DATA.murals = DATA.murals.filter(x => x.id !== m.id); delete BY[m.id]; } else await load();
+    const umsg = el("span", { class: "muted" });
+    const undo = el("button", { type: "button", onclick: async () => {
+      undo.disabled = true; umsg.textContent = " Restoring…";
       try {
-        const r = await api("POST", `/mural/${m.id}/remove`);
-        if (live) { DATA.murals = DATA.murals.filter(x => x.id !== m.id); delete BY[m.id]; } else await load();
-        view.replaceChildren(el("div", { class: "pad" }, el("h1", {}, `${m.id} removed`),
-          el("p", {}, `“${m.name}” is off the site, and ${m.id} won't be given to another mural.`),
-          el("p", { class: "muted" }, live
-            ? "Everyone sees the change once the site redeploys, in a minute or two. Its folder on M: is set aside in _removed murals at your next build."
-            : `Its folder is now ${r.folder}. To bring it back, run ${r.undo_script}`),
-          el("p", {}, el("a", { href: "#/browse" }, "← Browse"))));
-      } catch (err) { yes.disabled = false; msg.textContent = "Not removed: " + err.message; }
-    } }, "Yes, remove it");
-    bar.replaceChildren(`Remove ${m.id} “${m.name}” from the archive? It leaves the site and its number is retired. `,
-      yes, " ", el("button", { type: "button", onclick: () => bar.replaceWith(removeBar(m)) }, "Cancel"), " ", msg);
-  };
-  bar.append(el("button", { type: "button", class: "danger", onclick: ask }, "Remove this mural"));
-  return bar;
+        const r = await api("POST", `/mural/${m.id}/restore`);
+        if (live) { const e = fixPaths(r.entry); BY[e.id] = e; DATA.murals.push(e); DATA.murals.sort((a, b) => a.id.localeCompare(b.id)); }
+        else await load();
+        location.hash = `#/m/${m.id}`; route();
+      } catch (err) { undo.disabled = false; umsg.textContent = " Not restored: " + err.message; }
+    } }, "Undo");
+    view.replaceChildren(el("div", { class: "pad" }, el("h1", {}, `${m.id} removed`),
+      el("p", {}, `“${m.name}” is off the site. `, undo, umsg),
+      el("p", {}, el("a", { href: "#/browse" }, "← Browse"))));
+  } }, "Remove this mural");
+  return el("div", { class: "admintop" }, btn, msg);
 }
 
 async function editForm(m, wrap) {

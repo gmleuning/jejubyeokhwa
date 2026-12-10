@@ -151,3 +151,22 @@ def remove(ARCH, mid):
             u.write("\n".join(undo_lines) + "\n")
     print(f"  removed {mid}: {src.name} -> {dest}")
     return {"removed": mid, "folder": str(dest), "undo_script": str(undo)}
+
+def restore(ARCH, mid):
+    """Undo a removal: bring the folder back from _removed murals."""
+    ARCH = Path(ARCH); LOGS = ARCH.parent / "_sort_logs"; REMOVED = ARCH.parent / lib.REMOVED_DIR
+    stamp = time.strftime("%Y%m%d_%H%M%S")
+    found = sorted(f for f in REMOVED.iterdir() if f.is_dir() and f.name.startswith(mid + " ")) if REMOVED.exists() else []
+    if not found: raise ValueError(f"{mid} is not in {REMOVED}")
+    src = found[-1]
+    if _folder_for(ARCH, mid): raise ValueError(f"{mid} is already in the archive")
+    dest = ARCH / re.sub(r" \(\d{8}_\d{6}\)$", "", src.name)
+    shutil.move(str(src), str(dest))
+    rec = json.loads((dest / "mural.json").read_text(encoding="utf-8"))
+    rec.pop("removed_on", None); rec["edited_at"] = lib.now_iso()
+    lib.save_record(dest, rec)
+    LOGS.mkdir(exist_ok=True)
+    with open(LOGS / "sortdesk_journal.tsv", "a", encoding="utf-8") as jf:
+        jf.write(f"{stamp}\t{src}\t{dest}\trestored {mid}\n")
+    print(f"  restored {mid}: {dest.name}")
+    return {"restored": mid, "folder": str(dest)}

@@ -225,6 +225,12 @@ def split(mid, body):
     sync_public_data(force=True)
     return r
 
+def restore(mid):
+    with LOCK:
+        r = archive_ops.restore(ARCH, mid)
+    sync_public_data(force=True)
+    return r
+
 def remove(mid):
     with LOCK:
         r = archive_ops.remove(ARCH, mid)
@@ -346,10 +352,10 @@ class H(BaseHTTPRequestHandler):
             if path.startswith("/api/mural/"):
                 if not self.authed():
                     return self.send_json(401, {"error": "Log in first"})
-                act = re.fullmatch(r"/api/mural/(M\d{3,4})/(split|remove)", path, re.I)
+                act = re.fullmatch(r"/api/mural/(M\d{3,4})/(split|remove|restore)", path, re.I)
                 if act and method == "POST":
-                    mid = act[1].upper()
-                    return self.send_json(200, split(mid, self.body()) if act[2].lower() == "split" else remove(mid))
+                    mid, verb = act[1].upper(), act[2].lower()
+                    return self.send_json(200, split(mid, self.body()) if verb == "split" else remove(mid) if verb == "remove" else restore(mid))
                 mid = path.rsplit("/", 1)[-1].upper()
                 folder = folder_for(mid)
                 if not folder:
