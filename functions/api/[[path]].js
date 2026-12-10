@@ -37,6 +37,8 @@ async function validToken(env, req) {
 /* ---------- GitHub (one commit per save, via the git data API) ---------- */
 function gh(env) {
   const base = `https://api.github.com/repos/${env.GITHUB_REPO}`;
+  if (!String(env.GITHUB_TOKEN || "").trim())
+    throw new Error("GITHUB_TOKEN is not set on the Worker (Settings → Variables and Secrets)");
   const call = async (method, path, body) => {
     const r = await fetch(base + path, { method, body: body && JSON.stringify(body), headers: {
       authorization: `Bearer ${String(env.GITHUB_TOKEN || "").trim().replace(/^["']|["']$/g, "")}`, accept: "application/vnd.github+json",
@@ -129,8 +131,65 @@ export async function onRequest({ request, env, params }) {
       return json({ error: "Wrong password" }, 401);
     }
     if (path === "/logout") return json({ ok: true });           // tokens simply expire after 12 h
-    if (/^\/mural\/M\d{4}\/(split|remove)$/i.test(path))
-      return json({ error: "Split and Remove move the original files on M:, so they only work on the copy on your PC (start-muralmap.bat)." }, 400);
+    const act = path.match(/^\/mural\/(M\d{4})\/(split|remove)$/i);
+    if (act && method === "POST") {
+      if (!(await validToken(env, request))) return json({ error: "Log in first" }, 401);
+      const id = act[1].toUpperCase(), repo = gh(env), now = new Date().toISOString();
+      const data = JSON.parse(await repo.read(`${dataPath}/murals.json`));
+      const src = data.murals.find(x => x.id === id);
+      if (!src) return json({ error: `No mural ${id}` }, 404);
+      const removedPath = `${dataPath}/removed.json`;
+      const removed = JSON.parse((await repo.read(removedPath)) || "[]");
+      const qPath = `${dataPath}/edits/${id}.json`;
+      const queue = JSON.parse((await repo.read(qPath)) || "[]");
+      if (act[2].toLowerCase() === "remove") {
+        data.murals = data.murals.filter(x => x !== src);
+        removed.push({ id, name: src.name, removed_on: now.slice(0, 10) });
+        queue.push({ op: "remove", edited_on_live_site: now });
+        await repo.commit({ [`${dataPath}/murals.json`]: JSON.stringify(data),
+          [removedPath]: JSON.stringify(removed, null, 2) + "\n", [qPath]: JSON.stringify(queue, null, 2) + "\n" },
+          `Remove ${id} on the live site`);
+        return json({ removed: id });
+      }
+      const body = await request.json();
+      const want = new Set(body.files || []);
+      const moving = src.photos.filter(ph => want.has(ph.f));
+      if (!moving.length) return json({ error: "no photos marked" }, 400);
+      const tidy = (m) => {                     // keep the summary fields in step with the photos
+        m.photos.sort((a, b) => (a.year || 0) - (b.year || 0) || String(a.date || "").localeCompare(String(b.date || "")) || a.f.localeCompare(b.f));
+        m.years = [...new Set(m.photos.map(ph => ph.year).filter(Boolean))].sort((a, b) => a - b);
+        m.photo_count = m.photos.filter(ph => ph.kind === "photo").length;
+        m.edited_at = now;
+      };
+      let tgt, isNew = body.target === "new";
+      if (isNew) {
+        const name = String(body.name || "").trim();
+        if (!name) return json({ error: "the new mural needs a name" }, 400);
+        if (moving.length === src.photos.length) return json({ error: "that is every photo in this mural: rename it instead of splitting" }, 400);
+        const nums = [...data.murals.map(x => x.id), ...removed.map(x => x.id)].map(x => parseInt(x.slice(1), 10)).filter(n => !isNaN(n));
+        const tid = `M${String(Math.max(0, ...nums) + 1).padStart(4, "0")}`;
+        tgt = { id: tid, name, name_ko: null, lat: null, lon: null, region: null, status: "unknown", artist: null,
+          description: "", topics: { mode: [], distinction: [], address: [], signifiers: [], tags: [] },
+          topics_reviewed: false, years: [], photo_count: 0, cover: { t: moving[0].t, d: moving[0].d }, photos: [], edited_at: now };
+        data.murals.push(tgt);
+        data.murals.sort((a, b) => a.id.localeCompare(b.id));
+      } else {
+        let t = String(body.target || "").trim().toUpperCase();
+        if (/^M?\d{1,4}$/.test(t)) t = "M" + t.replace(/^M/, "").padStart(4, "0");
+        tgt = data.murals.find(x => x.id === t);
+        if (!tgt) return json({ error: `no mural ${t}` }, 400);
+        if (tgt === src) return json({ error: "that is this mural" }, 400);
+      }
+      tgt.photos.push(...moving);
+      src.photos = src.photos.filter(ph => !want.has(ph.f));
+      tidy(src); tidy(tgt);
+      queue.push({ op: "split", files: moving.map(ph => ph.f), target: isNew ? "new" : tgt.id,
+        new_id: isNew ? tgt.id : undefined, name: isNew ? tgt.name : undefined, edited_on_live_site: now });
+      await repo.commit({ [`${dataPath}/murals.json`]: JSON.stringify(data), [qPath]: JSON.stringify(queue, null, 2) + "\n" },
+        `Split ${moving.length} photo(s) off ${id} into ${tgt.id} on the live site`);
+      return json({ mural: tgt.id, name: tgt.name, new: isNew, moved: moving.map(ph => ph.f), skipped: [], missing: [],
+        left: src.photos.length, src, target: tgt });
+    }
     const m = path.match(/^\/mural\/(M\d{4})$/i);
     if (m) {
       if (!(await validToken(env, request))) return json({ error: "Log in first" }, 401);
@@ -143,7 +202,7 @@ export async function onRequest({ request, env, params }) {
           id, name: entry.name, name_ko: entry.name_ko, artist: entry.artist, status: entry.status,
           description: entry.description, notes: "", topics: entry.topics,
           location: { lat: entry.lat, lon: entry.lon },
-          instances: entry.photos.map(p => ({ file: p.f, kind: p.kind, year: p.year, caption: p.caption })),
+          instances: entry.photos.map(p => ({ file: p.f, kind: p.kind, year: p.year, captured: p.date, caption: p.caption, t: p.t })),
         }, live: true });
       }
       if (method === "PUT") {

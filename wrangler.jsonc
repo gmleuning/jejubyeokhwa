@@ -6,6 +6,9 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": false,
+  // Keep the variables and secrets set in the dashboard when a push redeploys the site
+  // (without this, every deploy from GitHub wiped GITHUB_TOKEN and the admin password).
+  "keep_vars": true,
   "assets": {
     "directory": "site",
     "binding": "ASSETS",

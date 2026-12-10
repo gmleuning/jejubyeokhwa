@@ -155,7 +155,6 @@ python tools\build_site.py --only M0002,M0003,M0004,M0005,M0006,M0007,M0022,M004
   - Its number is never given to another mural: new numbers skip anything in `_removed murals`.
   - An undo script is written to `_sort_logs\undo_remove_<time>.ps1`.
   - The web copies stay in `site\img` and R2 but are no longer linked from anywhere.
-- Split and Remove move original files, so they only work on this PC. On the live site the buttons are greyed out.
 - Saving also marks that mural's topics as reviewed.
 - In admin mode, Browse gains two filters: "Needs a location" and "Topics not reviewed".
 - The server only listens on this computer.
@@ -168,7 +167,8 @@ python tools\build_site.py --only M0002,M0003,M0004,M0005,M0006,M0007,M0022,M004
 - The next time you run `build_site.py` on your PC, the queued edits are applied to the matching `mural.json` files on M: and the queue is cleared. Pull from GitHub first, so the queue is on your PC.
 - Private notes can't be edited on the live site and are never sent to GitHub.
 - A photo hidden on the live site can only be un-hidden from the local copy.
-- Split and Remove aren't available on the live site (see above).
+- Split and Remove work on the live site too. They change the site at once (after the redeploy) and are queued like other edits. At your next build on the PC, the queue moves the files on M: to match: split photos go to the new or other mural's folder (a new mural gets the number the live site gave it), and a removed mural's folder goes to `_removed murals`. Removed numbers are listed in `site\data\removed.json` so the live site never reuses them. Anything that can't be carried out (for example, a number already taken on M:) stays in the queue and the build says why.
+- `wrangler.jsonc` has `keep_vars: true`, so a push no longer wipes the password and GitHub key set in the dashboard.
 - This function was tested against a simulated GitHub API, not a real Cloudflare deployment. Do one test edit after going live.
 
 ## 5. Sorting desk (`tools\sort.html`): from a location to the right mural
@@ -309,6 +309,7 @@ muralmap\
   tools\ingest.py           ingest: dedupe, replace updated versions, place GPS photos, cluster, renumber
   tools\number_clusters.py  GPS cluster folders -> numbered murals
   tools\accession.py        _inbox -> mural folders (see 5d)
+  tools\archive_ops.py      split / remove on M: (used by serve.py and by the build for live-site edits)
   functions\api\[[path]].js admin for the live site (run by worker\index.js)
   worker\index.js           Worker entry: serves site\, runs /api/* admin
   wrangler.jsonc            Cloudflare deploy settings

@@ -51,18 +51,37 @@ def derive(src, out_dir, stem):
 
 archive = lib.load_archive(a.archive)
 
-# 1. apply edits made on the live site
+# 1. apply edits made on the live site, oldest first (splits and removals move files on M:)
+import archive_ops
 edits_dir = SITE / "data" / "edits"
 if edits_dir.exists():
+    queued = []
     for ef in sorted(edits_dir.glob("M*.json")):
-        mid = ef.stem
-        if mid in archive:
-            folder, rec = archive[mid]
-            for body in json.loads(ef.read_text(encoding="utf-8")):
+        for n, body in enumerate(json.loads(ef.read_text(encoding="utf-8"))):
+            queued.append((body.get("edited_on_live_site") or "", ef.stem, n, body, ef))
+    left = {ef: [] for *_, ef in queued}
+    for _, mid, _, body, ef in sorted(queued, key=lambda q: q[:3]):
+        op = body.get("op")
+        try:
+            if op == "split":
+                r = archive_ops.split(a.archive, SITE, mid, body)
+                print(f"{mid}: split {len(r['moved'])} file(s) off into {r['mural']} (from the live site)")
+            elif op == "remove":
+                r = archive_ops.remove(a.archive, mid)
+                print(f"{mid}: removed (from the live site); folder now in {r['folder']}")
+            elif mid in (archive := lib.load_archive(a.archive)):
+                folder, rec = archive[mid]
                 lib.apply_edit(rec, body)
-            lib.save_record(folder, rec)
-            ef.unlink()
-            print(f"{mid}: applied edits from the live site")
+                lib.save_record(folder, rec)
+                print(f"{mid}: applied an edit from the live site")
+            else:
+                raise ValueError(f"no mural {mid} on this drive")
+        except Exception as e:
+            left[ef].append(body); print(f"!! {mid}: couldn't apply a live-site {op or 'edit'}: {e}  (left in the queue)")
+    for ef, bodies in left.items():                   # keep only what couldn't be applied
+        if bodies: ef.write_text(json.dumps(bodies, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        else: ef.unlink()
+    archive = lib.load_archive(a.archive)
 
 # 2. images + public records
 murals, problems, made = [], [], 0

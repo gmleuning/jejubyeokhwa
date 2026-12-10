@@ -4,7 +4,6 @@
 "use strict";
 
 let DATA = null, BY = {}, TOKEN = null, MODE = "local", FLASH = null;
-const ONLY_PC = "Only on the copy on your PC (start-muralmap.bat), where the original files are.";
 const view = document.getElementById("view");
 const API = "/api";
 // Web photos: served from the R2 bucket on the public site, from site\img on this PC.
@@ -317,18 +316,19 @@ function removeBar(m) {
       yes.disabled = true; msg.textContent = "Removing…";
       try {
         const r = await api("POST", `/mural/${m.id}/remove`);
-        await load();
+        if (live) { DATA.murals = DATA.murals.filter(x => x.id !== m.id); delete BY[m.id]; } else await load();
         view.replaceChildren(el("div", { class: "pad" }, el("h1", {}, `${m.id} removed`),
-          el("p", {}, `“${m.name}” is off the site. Its folder is now ${r.folder}, and ${m.id} won't be given to another mural.`),
-          el("p", { class: "muted" }, `To bring it back, run ${r.undo_script}`),
+          el("p", {}, `“${m.name}” is off the site, and ${m.id} won't be given to another mural.`),
+          el("p", { class: "muted" }, live
+            ? "Everyone sees the change once the site redeploys, in a minute or two. Its folder on M: is set aside in _removed murals at your next build."
+            : `Its folder is now ${r.folder}. To bring it back, run ${r.undo_script}`),
           el("p", {}, el("a", { href: "#/browse" }, "← Browse"))));
       } catch (err) { yes.disabled = false; msg.textContent = "Not removed: " + err.message; }
     } }, "Yes, remove it");
-    bar.replaceChildren(`Remove ${m.id} “${m.name}”? Its whole folder moves to _removed murals on M: and it leaves the site. `,
+    bar.replaceChildren(`Remove ${m.id} “${m.name}” from the archive? It leaves the site and its number is retired. `,
       yes, " ", el("button", { type: "button", onclick: () => bar.replaceWith(removeBar(m)) }, "Cancel"), " ", msg);
   };
-  bar.append(el("button", { type: "button", class: "danger", disabled: live, title: live ? ONLY_PC : null, onclick: ask },
-    "Remove this mural"), ...(live ? [el("span", { class: "muted" }, " " + ONLY_PC)] : []));
+  bar.append(el("button", { type: "button", class: "danger", onclick: ask }, "Remove this mural"));
   return bar;
 }
 
@@ -350,7 +350,7 @@ async function editForm(m, wrap) {
   const ph = el("div", { class: "ph" });
   const info = el("span", { class: "muted" });
   const sources = (i) => [
-    ["photo", "reference"].includes(i.kind) ? px(`img/${m.id}/${stemFor(i.file)}-t.webp`) : null,
+    i.t ? px(i.t) : ["photo", "reference"].includes(i.kind) ? px(`img/${m.id}/${stemFor(i.file)}-t.webp`) : null,
     !live && folder && /\.(jpe?g|png|webp)$/i.test(i.file)
       ? `${API}/sort/thumb?folder=${encodeURIComponent(folder)}&file=${encodeURIComponent(i.file)}&t=${encodeURIComponent(TOKEN)}` : null,
   ].filter(Boolean);
@@ -383,7 +383,7 @@ async function editForm(m, wrap) {
     tiles.push(t); paint(t); ph.append(fig);
   });
 
-  const splitBtn = el("button", { type: "button", disabled: live || tiles.length < 2, title: live ? ONLY_PC : null }, "Split off photos…");
+  const splitBtn = el("button", { type: "button", disabled: tiles.length < 2 }, "Split off photos…");
   const toNew = el("input", { type: "radio", name: "splitto", checked: true });
   const toOld = el("input", { type: "radio", name: "splitto" });
   const newName = el("input", { type: "text", placeholder: "name of the new mural", onfocus: () => toNew.checked = true });
@@ -405,7 +405,7 @@ async function editForm(m, wrap) {
   for (const inp of [newName, oldId])                 // Enter here means Split, not Save
     inp.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); splitGo.click(); } };
 
-  f.append(el("div", { class: "phhead" }, el("label", {}, "Photos"), splitBtn, live ? el("span", { class: "muted" }, ONLY_PC) : null),
+  f.append(el("div", { class: "phhead" }, el("label", {}, "Photos"), splitBtn),
     info, splitBar, ph);
 
   // ---- the rest of the record
@@ -475,12 +475,20 @@ async function editForm(m, wrap) {
     splitGo.disabled = true; splitMsg.textContent = "Moving files…";
     try {
       const r = await api("POST", `/mural/${m.id}/split`, body);
-      await load();
+      if (live) {                                   // the site's own copy updates after the redeploy
+        for (const e of [r.src, r.target]) {
+          fixPaths(e); BY[e.id] = e;
+          const k = DATA.murals.findIndex(x => x.id === e.id);
+          k < 0 ? DATA.murals.push(e) : (DATA.murals[k] = e);
+        }
+      } else await load();
       FLASH = { id: m.id, msg: [`Moved ${r.moved.length} file${r.moved.length === 1 ? "" : "s"} to ${r.new ? "new mural " : ""}`,
         el("a", { href: `#/m/${r.mural}` }, `${r.mural} “${r.name}”`), `. ${r.left} left here.`,
         r.skipped.length ? ` ${r.skipped.length} skipped (already in ${r.mural}).` : "",
         r.missing.length ? ` ${r.missing.length} were listed but not on the drive; their entries moved anyway.` : "",
-        el("br"), el("small", { class: "muted" }, `Undo: ${r.undo_script}`)] };
+        el("br"), el("small", { class: "muted" }, live
+          ? "Everyone sees it once the site redeploys, in a minute or two. The files on M: follow at your next build."
+          : `Undo: ${r.undo_script}`)] };
       route();
     } catch (err) { splitGo.disabled = false; splitMsg.textContent = "Not split: " + err.message; }
   };
