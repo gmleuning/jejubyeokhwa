@@ -1,0 +1,409 @@
+// Jeju Byeokhwa — public archive + admin editing.
+// Data: data/murals.json (built by tools/build_site.py, updated by admin saves).
+// Routes: #/map  #/murals  #/browse?mode=Tourism&q=…  #/topics  #/about  #/m/M005
+"use strict";
+
+let DATA = null, BY = {}, TOKEN = null, MODE = "local";
+const view = document.getElementById("view");
+const API = "/api";
+// Web photos: served from the R2 bucket on the public site, from site\img on this PC.
+const IMG_BASE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? ""
+  : "https://pub-5bc0dd1388294453b45e00f7a60bc4e5.r2.dev/";
+const px = (p) => (p && p.startsWith("img/")) ? IMG_BASE + p : p;
+function fixPaths(m) { for (const p of [m.cover, ...(m.photos || [])]) if (p) { p.t = px(p.t); p.d = px(p.d); } return m; }
+
+/* ---------------- tiny helpers ---------------- */
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k.startsWith("on")) n[k] = v; else n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat()) if (k != null && k !== false) n.append(k);
+  return n;
+}
+const store = {
+  get(k) { try { return sessionStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch {} },
+};
+const img = (m) => (m.photos.find(p => p.kind === "photo") || m.photos[0] || m.cover || {}).t;
+const years = (m) => m.years.length ? (m.years.length > 1 ? `${m.years[0]}–${m.years.at(-1)}` : String(m.years[0])) : "";
+const located = () => DATA.murals.filter(m => m.lat != null);
+const stemFor = (f) => f.replace(/\.[^.]+$/, "").replace(/[^A-Za-z0-9_-]+/g, "_");
+function facetValues(m, f) {
+  if (f === "region") return [m.region];
+  if (f === "status") return [m.status];
+  if (f === "years") return m.years.map(String);
+  return m.topics[f] || [];
+}
+function browseLink(f, v) { return `#/browse?${encodeURIComponent(f)}=${encodeURIComponent(v)}`; }
+
+/* ---------------- load ---------------- */
+async function load() {
+  DATA = await (await fetch("data/murals.json", { cache: "no-cache" })).json();
+  DATA.murals.forEach(fixPaths);
+  BY = Object.fromEntries(DATA.murals.map(m => [m.id, m]));
+}
+TOKEN = store.get("mm_token");
+load().then(async () => { await checkSession(); route(); });
+addEventListener("hashchange", route);
+
+/* ---------------- router ---------------- */
+let map = null;
+function route() {
+  const h = location.hash || "#/map";
+  const [path, qs] = h.slice(1).split("?");
+  const q = new URLSearchParams(qs || "");
+  const parts = path.split("/").filter(Boolean);
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.dataset.r === (parts[0] || "map")));
+  if (map) { map.remove(); map = null; }
+  view.replaceChildren(); view.scrollTop = 0;
+  ({ map: viewMap, murals: viewMurals, browse: viewBrowse, topics: viewTopics, about: viewAbout,
+     m: () => viewMural(parts[1]) }[parts[0]] || viewMap)(q);
+}
+
+function baseMap(node, opts = {}) {
+  const m = L.map(node, opts).setView([33.38, 126.55], 10);
+  // Test tiles. For the public site switch to a self-hosted PMTiles basemap (see README).
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(m);
+  return m;
+}
+const dot = (on) => ({ radius: on ? 9 : 6, weight: on ? 3 : 1.5, color: on ? "#c0392b" : "#222",
+                       fillColor: on ? "#c0392b" : "#fff", fillOpacity: .95 });
+
+/* ---------------- Map (list + map, linked) ---------------- */
+function viewMap(q) {
+  const list = el("div", { class: "list" }), box = el("div", { class: "mapbox" });
+  view.append(el("div", { class: "split" }, list, box));
+  map = baseMap(box);
+  const marks = {}, rows = {};
+  let active = null;
+  const pick = (id, fly) => {
+    if (active) { marks[active]?.setStyle(dot(false)); rows[active]?.classList.remove("on"); }
+    active = id; marks[id]?.setStyle(dot(true)).bringToFront(); rows[id]?.classList.add("on");
+    rows[id]?.scrollIntoView({ block: "nearest" });
+    if (fly && marks[id]) { map.flyTo(marks[id].getLatLng(), Math.max(map.getZoom(), 16), { duration: .5 }); marks[id].openPopup(); }
+  };
+  const pts = [];
+  for (const m of located()) {
+    const pop = el("div", { class: "pop" }, img(m) ? el("img", { src: img(m), alt: "" }) : null,
+      el("strong", {}, m.name), el("br"), el("a", { href: `#/m/${m.id}` }, "Open →"));
+    marks[m.id] = L.circleMarker([m.lat, m.lon], dot(false)).addTo(map).bindPopup(pop, { minWidth: 200 })
+      .on("click", () => pick(m.id, false));
+    pts.push([m.lat, m.lon]);
+    rows[m.id] = el("div", { class: "row", onclick: () => pick(m.id, true) },
+      el("img", { src: img(m) || "", alt: "", loading: "lazy" }),
+      el("div", {}, el("strong", {}, m.name), el("small", {}, [m.id, years(m), m.region].filter(Boolean).join(" · "))));
+    list.append(rows[m.id]);
+  }
+  const missing = DATA.murals.length - pts.length;
+  list.prepend(el("div", { class: "row muted", style: "cursor:default" },
+    `${pts.length} murals on the map. ${missing} more without a location yet are in Browse.`));
+  if (pts.length) map.fitBounds(pts, { padding: [30, 30] });
+  if (q.get("focus") && marks[q.get("focus")]) setTimeout(() => pick(q.get("focus"), true), 50);
+}
+
+/* ---------------- Murals (scrolling archive) ---------------- */
+function photoStrips(m, parent) {
+  const pics = m.photos;
+  if (!pics.length) {
+    if (m.cover) parent.append(el("img", { class: "cover", src: m.cover.d, loading: "lazy", alt: m.name,
+      onclick: () => openViewer(m.name, [{ d: m.cover.d, label: "Cover photo" }], 0) }));
+    else parent.append(el("p", { class: "muted" }, "No photos published yet."));
+    if (m.photo_count > 0 && m.cover) parent.append(el("p", { class: "muted" },
+      `${m.photo_count} photos in the archive; web copies not built yet.`));
+    return;
+  }
+  const items = pics.map(p => ({ d: p.d, label: [p.date || p.year || "undated",
+    p.kind === "reference" ? "street-view capture" : "photo: Grant Leuning", p.caption].filter(Boolean).join(" — ") }));
+  const groups = new Map();
+  pics.forEach((p, i) => { const y = p.year ?? "Undated"; if (!groups.has(y)) groups.set(y, []); groups.get(y).push(i); });
+  for (const [y, idx] of groups) {
+    parent.append(el("h3", { class: "year" }, String(y)));
+    const strip = el("div", { class: "strip" });
+    const add = (a, b) => idx.slice(a, b).forEach(i => strip.append(el("div", { class: pics[i].kind === "reference" ? "ref" : "" },
+      el("img", { src: pics[i].t, loading: "lazy", alt: pics[i].caption || m.name, title: pics[i].caption || "",
+        onclick: () => openViewer(m.name, items, i) }))));
+    add(0, 12); parent.append(strip);
+    if (idx.length > 12) {
+      const more = el("button", { onclick: () => { add(12); more.remove(); } }, `Show all ${idx.length}`);
+      parent.append(more);
+    }
+  }
+}
+function viewMurals() {
+  const wrap = el("div", { class: "pad" });
+  wrap.append(el("p", { class: "muted" }, `${DATA.murals.length} murals, in catalogue order. Click a title for its page.`));
+  for (const m of DATA.murals) {
+    const a = el("article", { class: "mural", id: m.id });
+    a.append(el("h2", {}, el("a", { href: `#/m/${m.id}` }, m.name)),
+      el("div", { class: "muted" }, [m.id, years(m), m.region].filter(Boolean).join(" · "), " ",
+        m.lat != null ? el("a", { href: `#/map?focus=${m.id}` }, "· on map →") : null));
+    photoStrips(m, a);
+    wrap.append(a);
+  }
+  view.append(wrap);
+}
+
+/* ---------------- Browse ---------------- */
+const FACETS = ["mode", "distinction", "address", "signifiers", "tags", "region", "years", "status"];
+function viewBrowse(q) {
+  const wrap = el("div", { class: "pad" });
+  const filters = el("div", { class: "filters" });
+  const search = el("input", { type: "search", placeholder: "Search titles and descriptions", value: q.get("q") || "" });
+  filters.append(search);
+  const sel = {};
+  for (const f of FACETS) {
+    const vals = new Map();
+    DATA.murals.forEach(m => facetValues(m, f).forEach(v => vals.set(v, (vals.get(v) || 0) + 1)));
+    if (!vals.size) continue;
+    const s = el("select", { title: DATA.facets[f] }, el("option", { value: "" }, `${DATA.facets[f]}: all`));
+    [...vals].sort((a, b) => f === "years" ? a[0].localeCompare(b[0]) : b[1] - a[1])
+      .forEach(([v, n]) => s.append(el("option", { value: v, selected: q.get(f) === v }, `${v} (${n})`)));
+    sel[f] = s; filters.append(s);
+  }
+  if (TOKEN) {
+    sel.admin = el("select", {}, el("option", { value: "" }, "Admin: all"),
+      el("option", { value: "noloc", selected: q.get("admin") === "noloc" }, "Needs a location"),
+      el("option", { value: "unrev", selected: q.get("admin") === "unrev" }, "Topics not reviewed"));
+    filters.append(sel.admin);
+  }
+  const count = el("span", { class: "muted" });
+  const grid = el("div", { class: "grid" });
+  wrap.append(el("h1", {}, "Browse"), filters, count, grid);
+  view.append(wrap);
+  const apply = () => {
+    const p = new URLSearchParams();
+    if (search.value.trim()) p.set("q", search.value.trim());
+    for (const [f, s] of Object.entries(sel)) if (s.value) p.set(f, s.value);
+    history.replaceState(null, "", "#/browse" + (p.toString() ? "?" + p : ""));
+    const needle = search.value.trim().toLowerCase();
+    const hits = DATA.murals.filter(m => {
+      if (needle && !`${m.id} ${m.name} ${m.name_ko || ""} ${m.description} ${m.artist || ""}`.toLowerCase().includes(needle)) return false;
+      for (const [f, s] of Object.entries(sel)) {
+        if (!s.value) continue;
+        if (f === "admin") { if (s.value === "noloc" ? m.lat != null : m.topics_reviewed) return false; continue; }
+        if (!facetValues(m, f).includes(s.value)) return false;
+      }
+      return true;
+    });
+    count.textContent = `${hits.length} of ${DATA.murals.length} murals`;
+    grid.replaceChildren(...hits.map(card));
+  };
+  search.oninput = apply; Object.values(sel).forEach(s => s.onchange = apply);
+  apply();
+}
+function card(m) {
+  return el("a", { class: "card", href: `#/m/${m.id}` },
+    el("img", { src: img(m) || "", alt: "", loading: "lazy" }),
+    el("div", {}, el("strong", {}, m.name), el("br"),
+      el("small", {}, [m.id, years(m), m.lat == null ? "no location yet" : m.region].filter(Boolean).join(" · "))));
+}
+
+/* ---------------- Topics ---------------- */
+function viewTopics() {
+  const wrap = el("div", { class: "pad" }, el("h1", {}, "Browse by topic"),
+    el("p", { class: "muted" }, "Modes, distinctions and modes of address follow the typology in “Byeokhwa on Jeju Island: Four Modes of Located Representation.” Topics marked as not yet reviewed were suggested automatically from mural titles."));
+  const cols = el("div", { class: "topiccols" });
+  for (const f of FACETS) {
+    const vals = new Map();
+    DATA.murals.forEach(m => facetValues(m, f).forEach(v => vals.set(v, (vals.get(v) || 0) + 1)));
+    const vocab = (DATA.vocab[f] || []);
+    vocab.forEach(v => vals.has(v) || vals.set(v, 0));
+    if (!vals.size) continue;
+    const ul = el("ul");
+    const order = [...vals].sort((a, b) => f === "years" ? a[0].localeCompare(b[0]) :
+      (vocab.includes(a[0]) && vocab.includes(b[0]) ? vocab.indexOf(a[0]) - vocab.indexOf(b[0]) : b[1] - a[1]));
+    for (const [v, n] of order)
+      ul.append(el("li", {}, n ? el("a", { href: browseLink(f, v) }, v) : el("span", { class: "muted" }, v), ` (${n})`));
+    cols.append(el("section", {}, el("h2", {}, DATA.facets[f]), ul));
+  }
+  const unrev = DATA.murals.filter(m => !m.topics_reviewed).length;
+  wrap.append(el("p", { class: "unrev" }, `${unrev} of ${DATA.murals.length} murals have topics that are suggestions, not yet reviewed.`), cols);
+  view.append(wrap);
+}
+
+/* ---------------- About ---------------- */
+function viewAbout() {
+  view.append(el("div", { class: "pad", style: "max-width:46rem" },
+    el("h1", {}, "About"),
+    el("p", {}, "A public scholarship archive of the murals (byeokhwa, 벽화) of Jeju Island, documented in photographs by Grant Leuning since 2013. Each mural has one entry, and all the photographs of it are kept together across the years they were taken."),
+    el("p", {}, "The murals are grouped by four modes — urban mural villages, infrastructure murals, industrial murals and tourism murals — with two further distinctions: non-murals, and boundary cases that belong to more than one mode."),
+    el("p", { class: "muted" }, `Data built ${DATA.meta.built_at || "—"}.`)));
+}
+
+/* ---------------- One mural ---------------- */
+async function viewMural(id) {
+  const m = BY[id];
+  if (!m) { view.append(el("div", { class: "pad" }, el("p", {}, `No mural ${id}.`))); return; }
+  const wrap = el("div", { class: "pad" });
+  wrap.append(el("p", { class: "muted" }, el("a", { href: "#/browse" }, "← Browse")),
+    el("h1", {}, m.name, m.name_ko ? el("span", { class: "muted" }, ` · ${m.name_ko}`) : null));
+  const dl = el("dl", { class: "meta" });
+  const row = (k, v) => v && dl.append(el("dt", {}, k), el("dd", {}, v));
+  row("ID", m.id); row("Artist", m.artist); row("Photographed", years(m));
+  row("Region", m.region); row("Status", m.status !== "unknown" ? m.status : null);
+  row("Location", m.lat != null ? el("span", {}, `${m.lat.toFixed(6)}, ${m.lon.toFixed(6)} `,
+    el("a", { href: `#/map?focus=${m.id}` }, "on the map →")) : "not yet located");
+  wrap.append(dl);
+  const chips = el("div", { class: "chips" });
+  for (const f of ["mode", "distinction", "address", "signifiers", "tags"])
+    (m.topics[f] || []).forEach(v => chips.append(el("a", { href: browseLink(f, v), title: DATA.facets[f] }, v)));
+  if (chips.childNodes.length) wrap.append(chips, m.topics_reviewed ? null : el("div", { class: "unrev" }, "Topics suggested automatically; not yet reviewed."));
+  if (m.description) wrap.append(...m.description.split(/\n{2,}/).map(t => el("p", {}, t)));
+  if (m.lat != null) {
+    const mm = el("div", { class: "mm" }); wrap.append(mm);
+    setTimeout(() => { map = baseMap(mm, { scrollWheelZoom: false }); map.setView([m.lat, m.lon], 16);
+      L.circleMarker([m.lat, m.lon], dot(true)).addTo(map); }, 0);
+  }
+  photoStrips(m, wrap);
+  view.append(wrap);
+  if (TOKEN) editForm(m, wrap);
+}
+
+/* ---------------- Admin ---------------- */
+async function api(method, path, body) {
+  const r = await fetch(API + path, { method, headers: { "Content-Type": "application/json",
+    ...(TOKEN ? { Authorization: "Bearer " + TOKEN } : {}) }, body: body ? JSON.stringify(body) : undefined });
+  let j = {}; try { j = await r.json(); } catch {}
+  if (r.status === 401 && path !== "/login") { setToken(null); }
+  if (!r.ok) throw new Error(j.error || `${r.status} ${r.statusText}`);
+  return j;
+}
+function setToken(t) { TOKEN = t; store.set("mm_token", t); adminBar(); }
+async function checkSession() {
+  if (!TOKEN) return adminBar();
+  try { const s = await api("GET", "/session"); MODE = s.mode || "local"; if (!s.admin) setToken(null); } catch { setToken(null); }
+  adminBar();
+}
+function adminBar() {
+  const b = document.getElementById("adminbar");
+  b.replaceChildren();
+  if (TOKEN) b.append("Admin mode · ", el("a", { href: "#/browse?admin=noloc" }, "needs location"), " · ",
+    MODE === "local" ? el("a", { href: "/tools/sort.html" }, "sorting desk") : null, MODE === "local" ? " · " : null,
+    el("a", { href: "#", onclick: async (e) => { e.preventDefault(); try { await api("POST", "/logout"); } catch {} setToken(null); route(); } }, "log out"));
+}
+document.getElementById("adminlink").onclick = (e) => {
+  e.preventDefault();
+  if (TOKEN) return;
+  document.getElementById("loginmsg").textContent = "";
+  document.getElementById("login").showModal();
+};
+document.getElementById("logincancel").onclick = () => document.getElementById("login").close();
+document.getElementById("loginform").onsubmit = async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById("loginmsg");
+  msg.textContent = "Checking…";
+  try {
+    const r = await api("POST", "/login", { password: document.getElementById("pw").value });
+    setToken(r.token); document.getElementById("pw").value = ""; await checkSession();
+    document.getElementById("login").close(); route();
+  } catch (err) {
+    msg.textContent = /404|405|Failed to fetch|unknown/i.test(err.message)
+      ? "Admin editing isn't available on this copy of the site." : err.message;
+  }
+};
+
+async function editForm(m, wrap) {
+  let rec;
+  try { rec = (await api("GET", `/mural/${m.id}`)).record; }
+  catch (e) { wrap.prepend(el("p", { class: "unrev" }, `Admin: couldn't load ${m.id} for editing (${e.message}).`)); return; }
+  const f = el("form", { class: "edit" });
+  const txt = (name, label, val, attrs = {}) => { const i = el("input", { type: "text", name, value: val ?? "", ...attrs });
+    f.append(el("label", {}, label), i); return i; };
+  f.append(el("strong", {}, `Editing ${m.id}`), el("span", { class: "muted" }, " — saves straight into this mural's mural.json"));
+  const name = txt("name", "Title", rec.name, { required: true });
+  const nameKo = txt("name_ko", "Korean title", rec.name_ko);
+  const artist = txt("artist", "Artist", rec.artist);
+  const status = el("select", { name: "status" }, ...["unknown", "extant", "altered", "faded", "destroyed"]
+    .map(s => el("option", { value: s, selected: (rec.status || "unknown") === s }, s)));
+  f.append(el("label", {}, "Status"), status);
+  const desc = el("textarea", { name: "description" }); desc.value = rec.description || "";
+  f.append(el("label", {}, "Description (public)"), desc);
+  const notes = el("textarea", { name: "notes" }); notes.value = rec.notes || "";
+  if (MODE === "live") { notes.disabled = true; notes.value = ""; notes.placeholder = "Private notes can only be edited on the local copy (they never leave your drive)."; }
+  f.append(el("label", {}, "Private notes (never published)"), notes);
+
+  const topicInputs = {};
+  for (const k of ["mode", "distinction", "address", "signifiers"]) {
+    const cur = rec.topics?.[k] || [];
+    const box = el("div", { class: "checks" });
+    const vocab = [...new Set([...(DATA.vocab[k] || []), ...cur])];
+    topicInputs[k] = vocab.map(v => { const c = el("input", { type: "checkbox", value: v, checked: cur.includes(v) });
+      box.append(el("label", {}, c, " ", v)); return c; });
+    f.append(el("label", {}, DATA.facets[k]), box);
+  }
+  const extraSig = txt("sig_extra", "Other signifiers (comma separated, added to the list above)", "");
+  const tags = txt("tags", "Tags (comma separated)", (rec.topics?.tags || []).join(", "));
+  if (!("topics" in rec) || !m.topics_reviewed)
+    f.append(el("p", { class: "unrev" }, "These topics are automatic suggestions. Saving marks them reviewed."));
+
+  const loc = rec.location || {};
+  const lat = el("input", { type: "number", step: "any", value: loc.lat ?? "" });
+  const lon = el("input", { type: "number", step: "any", value: loc.lon ?? "" });
+  f.append(el("label", {}, "Location (latitude, longitude) — or click the map below"),
+    el("div", { class: "two" }, lat, lon));
+  if (rec.location_suggestion && loc.lat == null)
+    f.append(el("p", { class: "muted" }, `Suggestion: ${rec.location_suggestion.lat}, ${rec.location_suggestion.lon} — `,
+      el("a", { href: "#", onclick: (e) => { e.preventDefault(); lat.value = rec.location_suggestion.lat; lon.value = rec.location_suggestion.lon; pin(); } }, "use it"),
+      el("br"), rec.location_suggestion.basis));
+  const pm = el("div", { class: "mm" }); f.append(pm);
+  let pmap, pmark;
+  const pin = () => { if (!pmap) return; const a = parseFloat(lat.value), b = parseFloat(lon.value);
+    if (isNaN(a) || isNaN(b)) return; pmark ? pmark.setLatLng([a, b]) : (pmark = L.marker([a, b]).addTo(pmap)); pmap.setView([a, b], Math.max(pmap.getZoom(), 15)); };
+  lat.onchange = lon.onchange = pin;
+  setTimeout(() => { pmap = baseMap(pm); pmap.on("click", e => { lat.value = e.latlng.lat.toFixed(6); lon.value = e.latlng.lng.toFixed(6); pin(); }); pin(); }, 0);
+
+  // photos: hide / caption
+  const ph = el("div", { class: "ph" }), photoState = {};
+  for (const i of rec.instances || []) {
+    if (!["photo", "reference"].includes(i.kind) || i.duplicate_of) continue;
+    const t = px(`img/${m.id}/${stemFor(i.file)}-t.webp`);
+    const hide = el("input", { type: "checkbox", checked: !!i.hide });
+    const cap = el("input", { type: "text", value: i.caption || "", placeholder: "caption" });
+    const fig = el("figure", { class: i.hide ? "hidden" : "" }, el("img", { src: t, alt: "", loading: "lazy", onerror: (e) => { e.target.replaceWith(el("div", { class: "muted" }, "(not built yet)")); } }),
+      el("div", {}, `${i.year || "—"} · ${i.kind}`), el("label", {}, hide, " hide"), cap);
+    hide.onchange = () => fig.classList.toggle("hidden", hide.checked);
+    photoState[i.file] = { hide, cap, was: { hide: !!i.hide, caption: i.caption || "" } };
+    ph.append(fig);
+  }
+  if (ph.childNodes.length) f.append(el("label", {}, "Photos"), ph);
+
+  const msg = el("span", { class: "muted" });
+  f.append(el("div", { class: "savebar" }, el("button", { type: "submit" }, "Save"), " ", msg));
+  f.onsubmit = async (e) => {
+    e.preventDefault(); msg.textContent = "Saving…";
+    const topics = {};
+    for (const [k, boxes] of Object.entries(topicInputs)) topics[k] = boxes.filter(c => c.checked).map(c => c.value);
+    topics.signifiers.push(...extraSig.value.split(",").map(s => s.trim()).filter(Boolean));
+    topics.tags = tags.value.split(",").map(s => s.trim()).filter(Boolean);
+    const photos = {};
+    for (const [file, s] of Object.entries(photoState))
+      if (s.hide.checked !== s.was.hide || s.cap.value.trim() !== s.was.caption)
+        photos[file] = { hide: s.hide.checked, caption: s.cap.value };
+    const body = { name: name.value, name_ko: nameKo.value, artist: artist.value, status: status.value,
+      description: desc.value, ...(MODE === "live" ? {} : { notes: notes.value }), topics, photos,
+      location: { lat: lat.value, lon: lon.value } };
+    try {
+      const r = await api("PUT", `/mural/${m.id}`, body);
+      const i = DATA.murals.findIndex(x => x.id === m.id);
+      DATA.murals[i] = BY[m.id] = fixPaths(r.mural);
+      msg.textContent = r.changed.length ? `Saved: ${r.changed.join(", ")}` : "Nothing changed.";
+      if (r.changed.length) setTimeout(route, 600);
+    } catch (err) { msg.textContent = "Not saved: " + err.message; }
+  };
+  wrap.append(f);
+}
+
+/* ---------------- photo viewer ---------------- */
+const dlg = document.getElementById("viewer");
+let cur = null;
+function openViewer(title, items, i) { cur = { title, items, i }; show(); dlg.showModal(); }
+function show() { const it = cur.items[cur.i]; dlg.querySelector("img").src = it.d;
+  dlg.querySelector("figcaption").textContent = `${cur.title} — ${it.label}`; }
+dlg.querySelector(".close").onclick = () => dlg.close();
+dlg.querySelector(".prev").onclick = () => { cur.i = (cur.i - 1 + cur.items.length) % cur.items.length; show(); };
+dlg.querySelector(".next").onclick = () => { cur.i = (cur.i + 1) % cur.items.length; show(); };
+dlg.addEventListener("keydown", e => { if (e.key === "ArrowLeft") dlg.querySelector(".prev").click();
+  if (e.key === "ArrowRight") dlg.querySelector(".next").click(); });

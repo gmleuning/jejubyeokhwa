@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Muralmap — sorting desk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../site/vendor/leaflet/leaflet.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.4 system-ui, "Malgun Gothic", sans-serif; display: grid; grid-template-columns: 300px 1fr;
+         grid-template-rows: auto 1fr; height: 100vh; color: #222; }
+  header { grid-column: 1/3; display: flex; gap: 1rem; align-items: center; padding: .4rem .8rem; border-bottom: 1px solid #ddd; }
+  header h1 { font-size: 1rem; margin: 0; }
+  header a { color: #1a5fb4; }
+  #queue { overflow: auto; border-right: 1px solid #ddd; }
+  #queue .tools { padding: .4rem; display: flex; flex-direction: column; gap: .3rem; position: sticky; top: 0; background: #fff; border-bottom: 1px solid #eee; }
+  #queue .row { padding: .3rem .5rem; border-bottom: 1px solid #f2f2f2; cursor: pointer; font-size: .85rem; }
+  #queue .row:hover { background: #f3f6fb; } #queue .row.on { background: #dde8f7; }
+  #queue .row small { color: #777; display: block; }
+  main { overflow: auto; padding: .6rem 1rem 3rem; }
+  .muted { color: #777; } .warn { color: #a15c00; } .err { color: #b00020; } .ok { color: #2f6b3a; }
+  input[type=text], select { font: inherit; padding: .25rem .4rem; width: 100%; }
+  button { font: inherit; padding: .3rem .7rem; cursor: pointer; }
+  .top { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  #map { height: 330px; border: 1px solid #ddd; }
+  .near { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-top: .4rem; }
+  .near .c { border: 2px solid #ddd; padding: .3rem; font-size: .85rem; }
+  .near .c.in { border-color: #2f6b3a; } .near .c img { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: #eee; display: block; }
+  .near .c button { width: 100%; margin-top: .3rem; }
+  .box { border: 1px solid #ddd; padding: .5rem .7rem; margin: .5rem 0; }
+  .box.hi { border: 2px solid #2f6b3a; background: #f4faf5; }
+  .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin-top: .5rem; }
+  .photos figure { margin: 0; font-size: .78rem; border: 3px solid transparent; position: relative; cursor: pointer; opacity: .55; }
+  .photos .fn { word-break: break-all; }
+  .photos .noimg { aspect-ratio: 4/3; background: #eee; display: flex; align-items: center; justify-content: center; }
+  .photos .zoom { position: absolute; top: 4px; right: 4px; padding: 0 .3rem; background: #fffc; border: 1px solid #999; }
+  .selbar { display: flex; gap: .5rem; align-items: center; margin: .3rem 0; }
+  .actionbar { position: sticky; bottom: 0; background: #fff; border-top: 2px solid #1a5fb4; padding: .5rem 0; margin-top: .8rem;
+               display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; z-index: 1000; }
+  .actionbar .notmural { margin-left: auto; color: #8a1c1c; }
+  .near .c strong { display: block; }
+  .photos figure.sel { border-color: #1a5fb4; opacity: 1; }
+  .photos img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; background: #eee; }
+
+  dialog { padding: 0; border: 0; } dialog img { max-width: 94vw; max-height: 92vh; display: block; }
+  .src label { display: block; margin: .15rem 0; }
+  kbd { border: 1px solid #ccc; border-radius: 3px; padding: 0 .3rem; font-size: .8em; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Muralmap · sorting desk</h1>
+  <span class="muted">Pick a folder → tick the photos of one mural → attach (<kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>), make a new mural, or set aside as not a mural. Repeat until the folder is empty.</span>
+  <a href="/site/" style="margin-left:auto">site</a> <a href="/tools/gps-tool.html">GPS tool</a>
+</header>
+<aside id="queue">
+  <div class="tools">
+    <select id="qfilter">
+      <option value="gps">With GPS in metadata or name</option>
+      <option value="nogps">Without GPS</option>
+      <option value="all">All unassigned folders</option>
+    </select>
+    <input type="text" id="qsearch" placeholder="Filter folder names">
+    <span id="qstatus" class="muted"></span>
+  </div>
+  <div id="qlist"></div>
+</aside>
+<main id="main"><p class="muted">Loading…</p></main>
+<dialog id="big"><img alt=""></dialog>
+
+<script src="../site/vendor/leaflet/leaflet.js"></script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (v == null || v === false) continue;
+    if (k.startsWith("on")) n[k] = v; else n.setAttribute(k, v === true ? "" : v); }
+  for (const k of kids.flat()) if (k != null && k !== false) n.append(k);
+  return n;
+}
+let TOKEN = null; try { TOKEN = sessionStorage.getItem("mm_token"); } catch {}
+let MURALS = [], QUEUE = [], CUR = null, POINT = null, map, layers;
+const NEAR_M = 100, CLUSTER_M = 30;
+
+async function api(method, path, body) {
+  const r = await fetch("/api" + path, { method, headers: { "Content-Type": "application/json", ...(TOKEN ? { Authorization: "Bearer " + TOKEN } : {}) },
+    body: body ? JSON.stringify(body) : undefined });
+  let j = {}; try { j = await r.json(); } catch {}
+  if (r.status === 401) { TOKEN = null; try { sessionStorage.removeItem("mm_token"); } catch {} showLogin(); throw new Error("Log in first"); }
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+function showLogin() {
+  const pw = el("input", { type: "password", placeholder: "Admin password" }), msg = el("p", { class: "err" });
+  $("main").replaceChildren(el("h2", {}, "Log in"), pw, el("button", { onclick: async () => {
+    try { const r = await api("POST", "/login", { password: pw.value }); TOKEN = r.token;
+      try { sessionStorage.setItem("mm_token", TOKEN); } catch {} start(); } catch (e) { msg.textContent = e.message; } } }, "Log in"), msg);
+}
+
+/* ---------- data ---------- */
+async function loadMurals() { MURALS = (await (await fetch("/site/data/murals.json", { cache: "no-cache" })).json()).murals; }
+async function loadQueue() {
+  const q = await api("GET", "/sort/queue");
+  QUEUE = q.folders;
+  $("qstatus").textContent = q.scanning ? `Reading photo metadata… ${q.done} of ${q.total} folders` : `${q.total || QUEUE.length} unassigned folders`;
+  renderQueue();
+  if (q.scanning) setTimeout(loadQueue, 2000);
+}
+const hasGps = (f) => !!(f.gps || f.name_gps);
+function renderQueue() {
+  const flt = $("qfilter").value, s = $("qsearch").value.toLowerCase();
+  const rows = QUEUE.filter(f => (flt === "all" || (flt === "gps") === hasGps(f)) && (!s || f.name.toLowerCase().includes(s)));
+  $("qlist").replaceChildren(...rows.map(f => el("div", { class: "row" + (CUR && CUR.name === f.name ? " on" : ""), onclick: () => openFolder(f.name) },
+    f.name, el("small", {}, `${f.n} file(s) · ` + (f.gps ? `GPS in ${f.gps_n} photo(s)` : f.name_gps ? "GPS in folder name" : "no GPS")))));
+}
+$("qfilter").onchange = renderQueue; $("qsearch").oninput = renderQueue;
+
+/* ---------- geometry ---------- */
+function dist(a, b) { const R = 6371008.8, r = Math.PI / 180, dLa = (b[0] - a[0]) * r, dLo = (b[1] - a[1]) * r;
+  const h = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
+const fmt = (d) => d < 1000 ? `${Math.round(d)} m` : `${(d / 1000).toFixed(1)} km`;
+const median = (xs) => { const s = [...xs].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+function parseCoord(s) {
+  s = (s || "").trim(); if (!s) return null; try { s = decodeURIComponent(s); } catch {}
+  let m;
+  if ((m = /!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/.exec(s))) return [+m[1], +m[2]];
+  if ((m = /[?&](?:q|query|ll)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/.exec(s))) return [+m[1], +m[2]];
+  if ((m = /@(-?\d+\.\d+),(-?\d+\.\d+)/.exec(s))) return [+m[1], +m[2]];
+  if ((m = /kakao\.com\/link\/(?:map|roadview|to)\/(?:[^,]*,)?(-?\d+\.\d+),(-?\d+\.\d+)/.exec(s))) return [+m[1], +m[2]];
+  const dms = [...s.matchAll(/(\d+(?:\.\d+)?)\s*°\s*(\d+(?:\.\d+)?)?\s*['′]?\s*(\d+(?:\.\d+)?)?\s*(?:"|″|'')?\s*([NSEW])/gi)];
+  if (dms.length >= 2) { const v = dms.slice(0, 2).map(d => (/[SW]/i.test(d[4]) ? -1 : 1) * (+d[1] + (+d[2] || 0) / 60 + (+d[3] || 0) / 3600));
+    return /[NS]/i.test(dms[0][4]) ? v : [v[1], v[0]]; }
+  if ((m = /(-?\d{1,3}\.\d+)\s*[,\s]\s*(-?\d{1,3}\.\d+)/.exec(s))) { let a = +m[1], b = +m[2]; return a > 90 ? [b, a] : [a, b]; }
+  return null;
+}
+
+/* ---------- one folder ---------- */
+async function openFolder(name, selectNone = false) {
+  const keepScroll = selectNone && CUR && CUR.name === name;
+  if (!keepScroll) $("main").replaceChildren(el("p", { class: "muted" }, "Reading " + name + " …"));
+  const f = await api("GET", "/sort/folder?name=" + encodeURIComponent(name));
+  CUR = { name: f.name, files: f.files, name_gps: f.name_gps, manual: null, last: null,
+          sel: selectNone ? new Set() : new Set(f.files.map(x => x.file)) };
+  CUR.source = f.files.some(x => x.gps) ? "meta" : namePoint() ? "name" : "manual";
+  renderQueue(); render();
+}
+function metaPoint() {
+  const pts = CUR.files.filter(x => CUR.sel.has(x.file) && x.gps).map(x => x.gps);
+  if (!pts.length) return null;
+  const p = [median(pts.map(x => x[0])), median(pts.map(x => x[1]))];
+  return { p, n: pts.length, spread: Math.max(...pts.map(x => dist(p, x))) };
+}
+function namePoint() { return CUR.name_gps || (CUR.files.find(x => x.name_gps) || {}).name_gps || null; }
+function currentPoint() {          // falls back: metadata → name → typed
+  let s = CUR.source;
+  if (s === "meta" && !metaPoint()) s = namePoint() ? "name" : "manual";
+  if (s === "name" && !namePoint()) s = "manual";
+  CUR.used = s;
+  if (s === "meta") return metaPoint().p;
+  if (s === "name") return namePoint();
+  return CUR.manual || null;
+}
+const thumbUrl = (x, big) => `/api/sort/thumb?folder=${encodeURIComponent(CUR.name)}&file=${encodeURIComponent(x.file)}&t=${TOKEN}${big ? "&big=1" : ""}`;
+
+// built once per folder; refresh() updates everything that depends on the selection
+function render() {
+  const main = $("main"); main.replaceChildren();
+  CUR.count = el("span", { class: "muted" });
+  main.append(el("h2", { style: "margin:.2rem 0" }, CUR.name),
+    el("div", { class: "selbar" },
+      el("button", { onclick: () => { CUR.files.forEach(x => CUR.sel.add(x.file)); refresh(); } }, "Select all"),
+      el("button", { onclick: () => { CUR.sel.clear(); refresh(); } }, "Uncheck all"), " ", CUR.count,
+      el("span", { class: "muted" }, " · click a photo to tick it, shift-click to tick a range, 🔍 to enlarge")));
+  const grid = el("div", { class: "photos" });
+  CUR.figs = CUR.files.map((x, i) => {
+    const lab = el("div", { class: "muted" });
+    const fig = el("figure", {},
+      x.image ? el("img", { src: thumbUrl(x), loading: "lazy", alt: "" })
+              : el("div", { class: "noimg" }, x.kind),
+      el("button", { class: "zoom", title: "Enlarge", onclick: (e) => { e.stopPropagation();
+        if (x.image) { $("big").querySelector("img").src = thumbUrl(x, true); $("big").showModal(); } } }, "🔍"),
+      el("div", { class: "fn" }, x.file), lab);
+    fig.onclick = (e) => {
+      if (e.shiftKey && CUR.last != null) {
+        const [a, b] = [Math.min(CUR.last, i), Math.max(CUR.last, i)], on = !CUR.sel.has(x.file);
+        for (let k = a; k <= b; k++) on ? CUR.sel.add(CUR.files[k].file) : CUR.sel.delete(CUR.files[k].file);
+      } else CUR.sel.has(x.file) ? CUR.sel.delete(x.file) : CUR.sel.add(x.file);
+      CUR.last = i; refresh();
+    };
+    grid.append(fig);
+    return { fig, lab, x };
+  });
+  main.append(grid);
+  CUR.lower = el("div", { class: "top" });
+  main.append(CUR.lower);
+  CUR.bar = el("div", { class: "actionbar" });
+  main.append(CUR.bar);
+  refresh();
+}
+
+function refresh() {
+  POINT = currentPoint();
+  const located = MURALS.filter(x => x.lat != null);
+  CUR.near = POINT ? located.map(x => ({ x, d: dist(POINT, [x.lat, x.lon]) })).sort((a, b) => a.d - b.d).slice(0, 3) : [];
+  CUR.count.textContent = `${CUR.sel.size} of ${CUR.files.length} selected`;
+  for (const { fig, lab, x } of CUR.figs) {
+    fig.classList.toggle("sel", CUR.sel.has(x.file));
+    let t = `${x.kind} · ${x.captured || x.year || "undated"}`;
+    if (x.gps) {
+      t += POINT ? ` · ${fmt(dist(POINT, x.gps))} from point` : " · GPS";
+      if (CUR.near.length) { const b = CUR.near.map((n, i) => ({ i, d: dist(x.gps, [n.x.lat, n.x.lon]) })).sort((a, c) => a.d - c.d)[0];
+        t += ` · closest to ${b.i + 1} (${fmt(b.d)})`; }
+    }
+    lab.textContent = t;
+  }
+  // location + nearest (below the photos) and map
+  const m = metaPoint(), np = namePoint();
+  const src = el("div", { class: "box src" }, el("strong", {}, "Location"));
+  const radio = (val, label, enabled) => { const r = el("input", { type: "radio", name: "src", value: val, checked: CUR.used === val, disabled: !enabled });
+    r.onchange = () => { CUR.source = val; refresh(); }; return el("label", { class: enabled ? "" : "muted" }, r, " ", label); };
+  src.append(radio("meta", m ? `Photo metadata: ${m.p[0].toFixed(6)}, ${m.p[1].toFixed(6)} (median of ${m.n} selected, spread ${fmt(m.spread)})` : "Photo metadata: none of the selected photos has GPS", !!m),
+    radio("name", np ? `Coordinates in a file or folder name: ${np[0]}, ${np[1]}` : "Coordinates in a name: none", !!np),
+    radio("manual", "Typed, pasted or clicked (read it off a screenshot, a map link, or click the map):", true));
+  const inp = el("input", { type: "text", placeholder: "33.5152, 126.5263 · Google or Kakao map link · 33°30'54\"N 126°31'34\"E",
+    value: CUR.manual ? CUR.manual.join(", ") : "" });
+  inp.onchange = () => { const r = parseCoord(inp.value); if (r) { CUR.manual = r; CUR.source = "manual"; refresh(); } else inp.style.outline = "2px solid #b00020"; };
+  src.append(inp);
+  if (CUR.used === "name") src.append(el("p", { class: "warn" }, "This is the folder's cluster point, shared by everything in the folder. Refine it by typing or clicking if the murals are spread out."));
+  if (m && CUR.used === "meta" && m.spread > 60) src.append(el("p", { class: "warn" }, `The selected photos are up to ${fmt(m.spread)} apart: they may show more than one mural.`));
+  const near = el("div", { class: "box" });
+  if (!POINT) near.append(el("strong", {}, "Nearest murals"), el("p", { class: "muted" }, "No location yet. Paste one, click the map, or enlarge a screenshot and read it off."));
+  else {
+    const within = CUR.near.filter(n => n.d <= NEAR_M).length;
+    near.append(el("strong", {}, "Nearest three murals"));
+    if (within >= 2) near.append(el("p", { class: "warn" }, `Cluster site: ${within} murals within ${NEAR_M} m. A match is only likely within about ${CLUSTER_M} m; compare the photos.`));
+    else if (!within) near.append(el("p", { class: "ok" }, `Nothing within ${NEAR_M} m, so probably a new mural.`));
+    const cards = el("div", { class: "near" });
+    CUR.near.forEach((n, i) => { const img = n.x.cover?.t || n.x.photos?.[0]?.t;
+      cards.append(el("div", { class: "c" + (n.d <= (within >= 2 ? CLUSTER_M : NEAR_M) ? " in" : "") },
+        img ? el("img", { src: "/site/" + img, alt: "" }) : el("div", { style: "aspect-ratio:4/3;background:#eee" }),
+        el("strong", {}, `${i + 1}. ${n.x.name}`), el("div", { class: "muted" }, `${n.x.id} · ${fmt(n.d)}`))); });
+    near.append(cards);
+  }
+  CUR.lower.replaceChildren(el("div", {}, src, near), el("div", {}, el("div", { id: "map" })));
+  // action bar
+  const none = POINT && !CUR.near.some(n => n.d <= NEAR_M);
+  const other = el("input", { type: "text", placeholder: "M0000", style: "width:5.5rem" });
+  const nm = el("input", { type: "text", id: "newname", placeholder: "Name for a new mural", style: "width:16rem" + (none ? ";outline:2px solid #2f6b3a" : "") });
+  nm.onkeydown = (e) => { if (e.key === "Enter") doAttach("new", nm.value); };
+  CUR.bar.replaceChildren(el("strong", {}, `${CUR.sel.size} selected →`),
+    ...CUR.near.map((n, i) => el("button", { onclick: () => doAttach(n.x.id), title: n.x.name }, `${i + 1}. ${n.x.name.slice(0, 22)} (${fmt(n.d)})`)),
+    el("span", {}, other, el("button", { onclick: () => doAttach(other.value.trim()) }, "Attach")),
+    el("span", {}, nm, el("button", { onclick: () => doAttach("new", nm.value) }, "New mural")),
+    el("button", { class: "notmural", onclick: () => doAttach("notmural") }, "Not a mural"));
+  setTimeout(drawMap, 0);
+}
+
+function drawMap() {
+  if (map) map.remove();
+  if (!$("map")) return;
+  map = L.map("map");
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap" }).addTo(map);
+  for (const x of MURALS.filter(x => x.lat != null))
+    L.circleMarker([x.lat, x.lon], { radius: 5, weight: 1, color: "#333", fillColor: "#fff", fillOpacity: .9 }).bindTooltip(`${x.id} ${x.name}`).addTo(map);
+  for (const f of CUR.files.filter(f => f.gps))
+    L.circleMarker(f.gps, { radius: 3, color: CUR.sel.has(f.file) ? "#1a5fb4" : "#aaa", weight: 2 }).bindTooltip(f.file).addTo(map);
+  (CUR.near || []).forEach((n, i) => L.marker([n.x.lat, n.x.lon], { title: n.x.name }).bindTooltip(String(i + 1), { permanent: true, direction: "top" }).addTo(map));
+  if (POINT) { L.circle(POINT, { radius: NEAR_M, color: "#2f6b3a", weight: 1, fill: false }).addTo(map);
+    L.circleMarker(POINT, { radius: 8, color: "#b00020", weight: 3 }).addTo(map); map.setView(POINT, 17); }
+  else map.setView([33.38, 126.55], 10);
+  map.on("click", e => { CUR.manual = [+e.latlng.lat.toFixed(6), +e.latlng.lng.toFixed(6)]; CUR.source = "manual"; refresh(); });
+}
+
+async function doAttach(target, name) {
+  if (!CUR || !CUR.sel.size) return alert("No files selected.");
+  if (!["new", "notmural"].includes(target)) {                // accept 45, M45, M045 or M0045
+    const n = /^M?0*(\d{1,4})$/i.exec(String(target).trim());
+    if (!n) return alert("Give a mural id like M0045.");
+    target = "M" + n[1].padStart(4, "0");
+  }
+  if (target === "new" && !(name || "").trim()) { $("newname").focus(); return alert("Give the new mural a name."); }
+  const label = target === "new" ? `a NEW mural "${name}"` : target === "notmural" ? `the "Not murals" folder` : target.toUpperCase();
+  if (!confirm(`Move ${CUR.sel.size} file(s) from "${CUR.name}" into ${label}?`)) return;
+  try {
+    const r = await api("POST", "/sort/attach", { folder: CUR.name, files: [...CUR.sel],
+      target: ["new", "notmural"].includes(target) ? target : target.toUpperCase(), name,
+      point: POINT && target !== "notmural" ? { lat: POINT[0], lon: POINT[1],
+        source: CUR.used === "meta" ? "photo metadata" : CUR.used === "name" ? "coordinates in folder name" : "typed or clicked" } : null });
+    await loadMurals();
+    const note = el("p", { class: "ok" }, `Moved ${r.moved.length} file(s) into ${r.folder}.` + (r.skipped.length ? ` Skipped ${r.skipped.length} (already there).` : ""),
+      " ", r.mural ? el("a", { href: `/site/#/m/${r.mural}`, target: "_blank" }, "open mural") : null, " · ", el("span", { class: "muted" }, "undo: " + r.undo_script));
+    await loadQueue();
+    if (r.source_left) {                           // stay on this folder, nothing ticked, ready for the next group
+      await openFolder(CUR.name, true); $("main").prepend(note);
+    } else {
+      const i = QUEUE.findIndex(f => f.name > CUR.name); CUR = null;
+      $("main").replaceChildren(note, el("p", {}, "Folder emptied and removed. ", i >= 0 ? el("a", { href: "#", onclick: (e) => { e.preventDefault(); openFolder(QUEUE[i].name); } }, "Next folder →") : ""));
+    }
+  } catch (e) { alert("Not moved: " + e.message); }
+}
+addEventListener("keydown", (e) => {
+  if (!CUR || e.target.tagName === "INPUT") return;
+  if (["1", "2", "3"].includes(e.key) && CUR.near?.[+e.key - 1]) doAttach(CUR.near[+e.key - 1].x.id);
+  if (e.key === "n") { e.preventDefault(); $("newname")?.focus(); }
+});
+$("big").onclick = () => $("big").close();
+
+async function start() {
+  if (!TOKEN) return showLogin();
+  try { const s = await api("GET", "/session"); if (!s.admin) return showLogin(); } catch { return; }
+  await loadMurals(); await loadQueue();
+  $("main").replaceChildren(el("p", { class: "muted" }, "Pick a folder on the left."));
+}
+start();
+</script>
+</body>
+</html>

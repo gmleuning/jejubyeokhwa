@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeju Byeokhwa — Murals of Jeju Island</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="#/map" class="brand">Jeju Byeokhwa <span>제주 벽화</span></a>
+  <nav>
+    <a href="#/map" data-r="map">Map</a>
+    <a href="#/murals" data-r="murals">Murals</a>
+    <a href="#/browse" data-r="browse">Browse</a>
+    <a href="#/topics" data-r="topics">Topics</a>
+    <a href="#/about" data-r="about">About</a>
+  </nav>
+  <span id="adminbar"></span>
+</header>
+<main id="view"></main>
+<footer><a href="#" id="adminlink">Admin</a></footer>
+
+<dialog id="login">
+  <form method="dialog" id="loginform">
+    <h3>Admin login</h3>
+    <input type="password" id="pw" placeholder="Password" autocomplete="current-password" required>
+    <p id="loginmsg" class="muted"></p>
+    <button type="submit">Log in</button> <button type="button" id="logincancel">Cancel</button>
+  </form>
+</dialog>
+<dialog id="viewer">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="close" aria-label="Close">×</button>
+  <button class="prev" aria-label="Previous">‹</button>
+  <button class="next" aria-label="Next">›</button>
+</dialog>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

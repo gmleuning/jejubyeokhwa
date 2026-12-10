@@ -1,0 +1,5 @@
+tools/admin.json
+__pycache__/
+*.tmp
+site/img/
+*.bak-*
