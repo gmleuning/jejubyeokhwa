@@ -82,6 +82,15 @@ def push_list(note):
         g("pull", "-q", "--rebase", "origin", "main")
     return False
 
+def bar(done, total, t0, what, errs=0):
+    """One-line progress bar, redrawn in place."""
+    frac = done / total if total else 1
+    el = time.time() - t0; left = el / done * (total - done) / 60 if done else 0
+    filled = int(30 * frac)
+    sys.stdout.write(f"\r[{'#' * filled}{'-' * (30 - filled)}] {frac*100:5.1f}%  {done}/{total} photos  "
+                     f"{what}  {el/60:4.1f} min gone, ~{left:4.0f} min left" + (f"  ({errs} unreadable)" if errs else "") + "  ")
+    sys.stdout.flush()
+
 def upload():
     return subprocess.run(["rclone", "copy", str(OUT), "r2:jejubyeokhwa/p", "--transfers", "32", "--checkers", "32",
                            "--size-only", "--stats-one-line", "-q"]).returncode
@@ -114,7 +123,10 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(max_workers=max(2, (os.cpu_count() or 4))) as pool, open(LIST, "a", encoding="utf-8") as out:
         for b in range(0, len(files), a.batch):
             batch = files[b:b + a.batch]
-            recs = list(pool.map(work, batch, chunksize=4))
+            recs = []
+            for r in pool.map(work, batch, chunksize=2):
+                recs.append(r); bar(n + len(recs), len(files), t0, "making web copies")
+            bar(n + len(recs), len(files), t0, "uploading batch  ")
             if not a.no_upload and upload() != 0:
                 print("!! upload of this batch failed; it will be retried with the next one", flush=True)
             for r in recs:
@@ -122,8 +134,6 @@ if __name__ == "__main__":
                 out.write(json.dumps(r, ensure_ascii=False) + "\n")
             out.flush(); n += len(batch)
             if (b // a.batch) % 10 == 9 and not a.no_upload: push_list(f"{n} of {len(files)} photos")
-            el = time.time() - t0
-            print(f"  {n}/{len(files)} photos done and uploaded ({errs} unreadable), "
-                  f"{el/60:.1f} min so far, about {el/n*(len(files)-n)/60:.0f} min left", flush=True)
+            bar(n, len(files), t0, "uploaded         ", errs)
     if not a.no_upload: print("photo list saved to GitHub" if push_list("all photos") else "!! couldn't push the photo list; it is in site\\data\\photos.jsonl")
-    print("FINISHED: all photos uploaded")
+    print("\nFINISHED: all photos uploaded")
