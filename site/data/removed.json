@@ -649,5 +649,47 @@
       "photos": [],
       "edited_at": "2026-12-10T14:40:19.615Z"
     }
+  },
+  {
+    "id": "M0239",
+    "name": "Near M0120 Confucian Academy (2019-06-21)",
+    "removed_on": "2026-12-10",
+    "entry": {
+      "id": "M0239",
+      "name": "Near M0120 Confucian Academy (2019-06-21)",
+      "name_ko": null,
+      "lat": 33.506949,
+      "lon": 126.513938,
+      "region": "Jeju City",
+      "status": "unknown",
+      "artist": null,
+      "description": "",
+      "topics": {
+        "mode": [],
+        "distinction": [],
+        "address": [],
+        "signifiers": [],
+        "tags": []
+      },
+      "topics_reviewed": false,
+      "years": [
+        2019
+      ],
+      "photo_count": 1,
+      "cover": null,
+      "photos": [
+        {
+          "f": "2019-06-21_172736_IMG_20190621_172735801.jpg",
+          "t": "img/M0239/2019-06-21_172736_IMG_20190621_172735801-t.webp",
+          "d": "img/M0239/2019-06-21_172736_IMG_20190621_172735801-d.webp",
+          "year": 2019,
+          "date": "2019-06-21",
+          "kind": "photo",
+          "caption": "",
+          "credit": null
+        }
+      ],
+      "edited_at": null
+    }
   }
 ]
