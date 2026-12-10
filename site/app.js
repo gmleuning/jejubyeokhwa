@@ -31,7 +31,7 @@ const years = (m) => m.years.length ? (m.years.length > 1 ? `${m.years[0]}–${m
 const located = () => DATA.murals.filter(m => m.lat != null);
 const stemFor = (f) => f.replace(/\.[^.]+$/, "").replace(/[^A-Za-z0-9_-]+/g, "_");
 function facetValues(m, f) {
-  if (f === "region") return [m.region];
+  if (f === "region") return [m.region || "Location unknown"];
   if (f === "status") return [m.status];
   if (f === "years") return m.years.map(String);
   return m.topics[f] || [];
@@ -283,7 +283,7 @@ function adminBar() {
   const b = document.getElementById("adminbar");
   b.replaceChildren();
   if (TOKEN) b.append("Admin mode · ", el("a", { href: "#/browse?admin=noloc" }, "needs location"), " · ",
-    MODE === "local" ? el("a", { href: "/tools/sort.html" }, "sorting desk") : null, MODE === "local" ? " · " : null,
+    ...(MODE === "local" ? [el("a", { href: "/tools/sort.html" }, "sorting desk"), " · "] : []),
     el("a", { href: "#", onclick: async (e) => { e.preventDefault(); try { await api("POST", "/logout"); } catch {} setToken(null); route(); } }, "log out"));
 }
 document.getElementById("adminlink").onclick = (e) => {
