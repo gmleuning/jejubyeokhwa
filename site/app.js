@@ -3,7 +3,7 @@
 // Routes: #/map  #/murals  #/browse?mode=Tourism&q=…  #/topics  #/about  #/m/M005
 "use strict";
 
-let DATA = null, BY = {}, TOKEN = null, MODE = "local", FLASH = null;
+let DATA = null, BY = {}, TOKEN = null, MODE = "local", FLASH = null, SPLIT_AGAIN = null;
 const view = document.getElementById("view");
 const API = "/api";
 // Web photos: served from the R2 bucket on the public site, from site\img on this PC.
@@ -455,6 +455,8 @@ async function editForm(m, wrap) {
     tiles.forEach(paint); splitMsg.textContent = ""; count();
   };
   splitBtn.onclick = () => setSplit(true);
+  if (SPLIT_AGAIN === m.id) {               // just split something off: stay in split mode for the next group
+    SPLIT_AGAIN = null; setSplit(true); setTimeout(() => splitBar.scrollIntoView({ block: "start" }), 50); }
   for (const inp of [newName, oldId])                 // Enter here means Split, not Save
     inp.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); splitGo.click(); } };
 
@@ -542,6 +544,7 @@ async function editForm(m, wrap) {
         el("br"), el("small", { class: "muted" }, live
           ? "Everyone sees it once the site redeploys, in a minute or two. The files on M: follow at your next build."
           : `Undo: ${r.undo_script}`)] };
+      if (r.left > 1) SPLIT_AGAIN = m.id;
       route();
     } catch (err) { splitGo.disabled = false; splitMsg.textContent = "Not split: " + err.message; }
   };

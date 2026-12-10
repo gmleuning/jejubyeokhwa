@@ -116,7 +116,7 @@ def split(ARCH, SITE, mid, body):
         if target == "new":
             undo_lines.append(f"Remove-Item -LiteralPath {ps(dest / 'mural.json')}")
             undo_lines.append(f"Remove-Item -LiteralPath {ps(dest)}   # only succeeds once the folder is empty")
-        undo = LOGS / f"undo_split_{stamp}.ps1"
+        undo = LOGS / f"undo_split_{mid}_to_{tid}_{stamp}.ps1"
         with open(undo, "w", encoding="utf-8-sig") as u:
             u.write("\n".join(undo_lines) + "\n")
     print(f"  split {len(moved)} file(s) off {mid} -> {dest.name}" + (f" ({len(skipped)} skipped)" if skipped else ""))
@@ -146,7 +146,7 @@ def remove(ARCH, mid):
             raise ValueError(f"couldn't move the folder ({e}). Close any Explorer window or program using it and try again.")
         with open(LOGS / "sortdesk_journal.tsv", "a", encoding="utf-8") as jf:
             jf.write(f"{stamp}\t{src}\t{dest}\tremoved {mid}\n")
-        undo = LOGS / f"undo_remove_{stamp}.ps1"
+        undo = LOGS / f"undo_remove_{mid}_{stamp}.ps1"
         with open(undo, "w", encoding="utf-8-sig") as u:
             u.write("\n".join(undo_lines) + "\n")
     print(f"  removed {mid}: {src.name} -> {dest}")
