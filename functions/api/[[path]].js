@@ -7,6 +7,7 @@
 //   ADMIN_PASSWORD   the admin password
 //   SESSION_SECRET   any long random string (signs login tokens)
 //   GITHUB_TOKEN     fine-grained token with Contents: read & write on the repository only
+//   (SESSION_SECRET is optional; it falls back to ADMIN_PASSWORD)
 //   GITHUB_REPO      "owner/name"        GITHUB_BRANCH  (optional, default "main")
 //   DATA_PATH        (optional, default "site/data")
 // Private notes are never sent to GitHub: they stay editable only on the local copy.
@@ -114,8 +115,11 @@ export async function onRequest({ request, env, params }) {
   const path = "/" + [].concat(params.path || []).join("/");
   const method = request.method;
   const dataPath = env.DATA_PATH || "site/data";
+  // SESSION_SECRET is optional: without it, logins are signed with the admin password itself
+  // (changing the password then simply logs everyone out).
+  if (!env.SESSION_SECRET && env.ADMIN_PASSWORD) env = { ...env, SESSION_SECRET: "session-key:" + env.ADMIN_PASSWORD };
   try {
-    if (!env.ADMIN_PASSWORD || !env.SESSION_SECRET)
+    if (!env.ADMIN_PASSWORD)
       return json({ error: "Admin editing is not configured on this site." }, 404);
     if (path === "/session") return json({ admin: await validToken(env, request), mode: "live" });
     if (path === "/login" && method === "POST") {
