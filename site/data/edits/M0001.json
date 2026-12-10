@@ -22,5 +22,29 @@
       "lon": "126.4379187"
     },
     "edited_on_live_site": "2026-12-10T13:56:58.061Z"
+  },
+  {
+    "name": "Naedodong Port ",
+    "name_ko": "",
+    "artist": "",
+    "status": "unknown",
+    "description": "제주특별자치도 제주시 내도동 533-8",
+    "topics": {
+      "mode": [
+        "Infrastructure"
+      ],
+      "distinction": [],
+      "address": [],
+      "signifiers": [
+        "Port Tanks"
+      ],
+      "tags": []
+    },
+    "photos": {},
+    "location": {
+      "lat": "33.495826",
+      "lon": "126.437919"
+    },
+    "edited_on_live_site": "2026-12-10T13:58:50.558Z"
   }
 ]
