@@ -1,0 +1,31 @@
+[
+  {
+    "name": "Island Portraits",
+    "name_ko": "",
+    "artist": "",
+    "status": "unknown",
+    "description": "",
+    "topics": {
+      "mode": [],
+      "distinction": [],
+      "address": [],
+      "signifiers": [],
+      "tags": []
+    },
+    "photos": {
+      "2013-06-08_173759_IMG_3796.JPG": {
+        "hide": true,
+        "caption": ""
+      },
+      "2013-06-08_173804_IMG_3797.JPG": {
+        "hide": true,
+        "caption": ""
+      }
+    },
+    "location": {
+      "lat": "33.3948822",
+      "lon": "126.9062656"
+    },
+    "edited_on_live_site": "2026-12-10T14:03:36.727Z"
+  }
+]
