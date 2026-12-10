@@ -617,5 +617,37 @@
       ],
       "edited_at": null
     }
+  },
+  {
+    "id": "M0766",
+    "name": "첫사랑",
+    "removed_on": "2026-12-10",
+    "entry": {
+      "id": "M0766",
+      "name": "첫사랑",
+      "name_ko": null,
+      "lat": null,
+      "lon": null,
+      "region": "Location unknown",
+      "status": "unknown",
+      "artist": null,
+      "description": "",
+      "topics": {
+        "mode": [],
+        "distinction": [],
+        "address": [],
+        "signifiers": [],
+        "tags": []
+      },
+      "topics_reviewed": false,
+      "years": [],
+      "photo_count": 0,
+      "cover": {
+        "t": "img/M0090/2019-06-18_142955_IMG_0045-t.webp",
+        "d": "img/M0090/2019-06-18_142955_IMG_0045-d.webp"
+      },
+      "photos": [],
+      "edited_at": "2026-12-10T14:40:19.615Z"
+    }
   }
 ]
