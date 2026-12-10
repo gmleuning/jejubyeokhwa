@@ -1,0 +1,138 @@
+"""
+Attach Canon photos (which carry no GPS) to the mural where you were at the time.
+
+For each Canon photo still in an unassigned folder in By Mural, find the GPS-tagged photo already in a
+mural that was taken closest in time (same day, within --window minutes, default 15). If one mural is
+clearly nearest, the Canon photo moves into that mural's folder and is added to its mural.json.
+
+    python tools\\attach_by_time.py            report only: _sort_logs\\attach_by_time_<time>.md
+    python tools\\attach_by_time.py --apply    move the files (writes an undo script to _sort_logs)
+
+Ambiguous cases (two murals about equally close in time) and photos with nothing within the window are
+left where they are and listed in the report.
+"""
+import argparse, bisect, json, re, shutil, sys, time
+from datetime import datetime
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import muralmap_lib as lib
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--archive", default=r"M:\Jeju\Mural Map\By Mural")
+ap.add_argument("--window", type=float, default=15, help="minutes")
+ap.add_argument("--apply", action="store_true")
+a = ap.parse_args()
+ARCH = Path(a.archive); LOGS = ARCH.parent / "_sort_logs"; LOGS.mkdir(exist_ok=True)
+WIN = a.window * 60
+stamp = time.strftime("%Y%m%d_%H%M%S"); today = time.strftime("%Y-%m-%d")
+ps = lambda s: "'" + str(s).replace("'", "''") + "'"
+T = lambda s: datetime.strptime(s, "%Y-%m-%d %H:%M:%S").timestamp()
+
+def make_of(p):
+    try:
+        from PIL import Image
+        with Image.open(p) as im:
+            return str(im.getexif().get(0x010F) or "").strip("\x00 ")
+    except Exception:
+        return ""
+
+# 1. anchors: GPS-tagged photos already in murals, by capture time
+archive = lib.load_archive(ARCH)
+anchors = []                                   # (epoch, mural id, file)
+for mid, (folder, rec) in archive.items():
+    for i in rec.get("instances", []):
+        if i.get("gps") and i.get("captured") and not i.get("duplicate_of"):
+            try: anchors.append((T(i["captured"]), mid, i["file"]))
+            except ValueError: pass
+anchors.sort(); times = [x[0] for x in anchors]
+print(f"{len(anchors)} GPS-tagged photos in {len(archive)} murals to match against")
+
+# 2. Canon photos in unassigned folders
+unassigned = [f for f in sorted(ARCH.iterdir()) if f.is_dir() and not re.match(r"M\d{3,4} ", f.name) and not f.name.startswith("_")]
+plan, ambiguous, none_near, undated = [], [], [], []
+for f in unassigned:
+    for p in sorted(f.iterdir()):
+        if p.suffix.lower() not in lib.IMG_EXT or "canon" not in make_of(p).lower():
+            continue
+        when, gps = lib.read_exif(p)
+        if gps:            # a Canon photo with real GPS is placed by the GPS tools, not here
+            continue
+        if not when:
+            undated.append(p); continue
+        t = T(when)
+        lo, hi = bisect.bisect_left(times, t - WIN), bisect.bisect_right(times, t + WIN)
+        best = {}
+        for k in range(lo, hi):
+            at, mid, af = anchors[k]
+            dd = abs(at - t)
+            if mid not in best or dd < best[mid][0]: best[mid] = (dd, af)
+        if not best:
+            none_near.append((p, when)); continue
+        ranked = sorted(best.items(), key=lambda kv: kv[1][0])
+        if len(ranked) > 1 and ranked[1][1][0] <= 2 * ranked[0][1][0] + 60:
+            ambiguous.append((p, when, ranked[:2])); continue
+        mid, (dd, af) = ranked[0]
+        plan.append((p, when, mid, dd, af))
+
+# 3. report
+rep = LOGS / f"attach_by_time_{stamp}.md"
+by_mural = {}
+for p, when, mid, dd, af in plan: by_mural.setdefault(mid, []).append((p, when, dd, af))
+lines = [f"# Canon photos attached by time ({'applied' if a.apply else 'report only'}, window {a.window:g} min)", "",
+         f"- To attach: **{len(plan)}** photos to {len(by_mural)} murals",
+         f"- Two murals about equally close (left in place): {len(ambiguous)}",
+         f"- Nothing within {a.window:g} min (left in place): {len(none_near)}",
+         f"- No capture time (left in place): {len(undated)}", "", "## To attach"]
+for mid in sorted(by_mural):
+    rows = by_mural[mid]
+    lines.append(f"\n### {mid} {archive[mid][1].get('name', '')} ({len(rows)})")
+    for p, when, dd, af in rows:
+        lines.append(f"- {p.parent.name}\\{p.name}  {when}  ({dd/60:.1f} min from {af})")
+lines.append("\n## Two murals about equally close")
+for p, when, r in ambiguous:
+    lines.append(f"- {p.parent.name}\\{p.name}  {when}: {r[0][0]} ({r[0][1][0]/60:.1f} min) or {r[1][0]} ({r[1][1][0]/60:.1f} min)")
+lines.append(f"\n## Nothing within {a.window:g} minutes")
+for p, when in none_near: lines.append(f"- {p.parent.name}\\{p.name}  {when}")
+lines.append("\n## No capture time")
+for p in undated: lines.append(f"- {p.parent.name}\\{p.name}")
+rep.write_text("\n".join(lines) + "\n", encoding="utf-8")
+print(f"to attach {len(plan)} -> {len(by_mural)} murals; ambiguous {len(ambiguous)}; nothing near {len(none_near)}; undated {len(undated)}")
+print(f"report: {rep}")
+if not a.apply:
+    sys.exit()
+
+# 4. apply
+undo_lines = [f"# --- {stamp}: attach Canon photos by time (run newest undo first)"]
+bdir = LOGS / "mural_json_backups"; bdir.mkdir(exist_ok=True)
+moved_from = set()
+with open(LOGS / "sortdesk_journal.tsv", "a", encoding="utf-8") as jf:
+    for mid, rows in by_mural.items():
+        folder, rec = archive[mid]
+        backup = bdir / f"{mid}_{stamp}.json"; shutil.copy2(folder / "mural.json", backup)
+        undo_lines.append(f"Copy-Item -LiteralPath {ps(backup)} -Destination {ps(folder / 'mural.json')} -Force")
+        listed = {i["file"] for i in rec.get("instances", [])}
+        for p, when, dd, af in rows:
+            d = folder / p.name
+            if d.exists() or p.name in listed:
+                print(f"  skipped {p.name}: a file of that name is already in {mid}"); continue
+            shutil.move(str(p), str(d)); moved_from.add(p.parent)
+            undo_lines.append(f"Move-Item -LiteralPath {ps(d)} -Destination {ps(p)}")
+            jf.write(f"{stamp}\t{p}\t{d}\t{mid} (Canon, by time)\n")
+            rec.setdefault("instances", []).append({"file": p.name, "kind": "photo", "year": int(when[:4]), "captured": when,
+                "note": f"Canon, no GPS: attached by time, {dd/60:.1f} min from {af} ({p.parent.name}, {today})"})
+        rec["edited_at"] = lib.now_iso()
+        lib.save_record(folder, rec)
+# emptied source folders: park their cover leftovers and remove them
+for src in sorted(moved_from):
+    if any(q.suffix.lower() in lib.IMG_EXT | {".mp4", ".mov", ".m4a", ".wav", ".mp3"} for q in src.iterdir()):
+        continue
+    park = LOGS / "emptied_folders" / src.name; park.mkdir(parents=True, exist_ok=True)
+    for q in list(src.iterdir()):
+        shutil.move(str(q), str(park / q.name))
+        undo_lines.append(f"Move-Item -LiteralPath {ps(park / q.name)} -Destination {ps(q)}")
+    src.rmdir()
+    undo_lines.insert(1, f"New-Item -ItemType Directory -Path {ps(src)} -Force | Out-Null")
+undo = LOGS / f"undo_attach_by_time_{stamp}.ps1"
+undo.write_text("\n".join(undo_lines) + "\n", encoding="utf-8-sig")
+print(f"done. undo: {undo}")
