@@ -57,13 +57,13 @@ The topic vocabulary comes from "Byeokhwa on Jeju Island: Four Modes of Located 
 
 **Why no database.** 181 murals (more later) with a few thousand photos is a ~1 MB JSON file the browser loads once, and search, filters and the year headers all run in the browser. The only server code is the small admin function, which runs only on `/api/*` and stores edits as commits to the repository, so there is still nothing to host or pay for.
 
-### Going live (after the test)
-1. Create a GitHub repository and push this folder (without `site\img`). The `.gitignore` already keeps your local admin password file out.
-2. Create an R2 bucket (e.g. `jeju-byeokhwa`), give it a public custom domain or the r2.dev URL, and upload `site\img\…` with the same paths.
-3. In `app.js`, prefix image paths with the R2 address (one constant).
-4. Connect the repository to Cloudflare Pages: no build command, output folder `site`. The `functions\` folder at the top is picked up automatically and provides `/api/…` for admin. `site\_routes.json` limits it to `/api/*`, so ordinary page views stay plain static hosting.
-5. In the Pages project settings, add `ADMIN_PASSWORD`, `SESSION_SECRET`, `GITHUB_TOKEN` (a fine-grained token with read/write on this one repository's contents) and `GITHUB_REPO`. Without them, admin login on the live site says editing isn't available, and the site still works.
-6. Swap the OSM tile layer in `app.js` for the PMTiles basemap.
+### Live setup (done 10 December 2026)
+- **Code:** GitHub repository `gmleuning/jejubyeokhwa`, working copy at `B:\0_ReSource\jejubyeokhwa`. The originals stay on M:, and the tools still read and write there, so M: must be plugged in to build, sort or edit locally.
+- **Photos:** R2 bucket `jejubyeokhwa`, public at `https://pub-5bc0dd1388294453b45e00f7a60bc4e5.r2.dev/img/…`. `app.js` (`IMG_BASE`) uses that address on the web and `site\img` on this PC. After a build that adds or changes photos, run **`upload-r2.bat`**: it sends only new or changed files.
+- **Site:** a Cloudflare **Worker** with static assets (Cloudflare's current replacement for Pages), at `https://jejubyeokhwa.gmleuning.workers.dev`. Every push to `main` redeploys it. `wrangler.jsonc` holds the settings. Static files are served directly, and only `/api/*` runs code (`worker\index.js`, which calls `functions\api\[[path]].js`), so ordinary visits stay free and unlimited.
+- **Live admin:** Worker → Settings → Variables and Secrets holds `ADMIN_PASSWORD`, `SESSION_SECRET` and `GITHUB_TOKEN` (a fine-grained token with Contents read/write on this one repository). `GITHUB_REPO` is in `wrangler.jsonc`. Without the secrets, admin login on the live site says editing isn't available, and the site still works.
+- **To publish:** after a build, run `upload-r2.bat`, then commit and push from the B: folder.
+- **Still to do:** swap the OSM tile layer in `app.js` for the PMTiles basemap.
 
 ---
 
@@ -147,7 +147,7 @@ python tools\build_site.py --only M0002,M0003,M0004,M0005,M0006,M0007,M0022,M004
 
 **On the live site** (after going live, using `functions\api\[[path]].js`):
 - The same login and form are used.
-- Each save becomes one commit to the GitHub repository. It updates `site\data\murals.json`, so the edit appears after Pages redeploys, usually within a minute or two.
+- Each save becomes one commit to the GitHub repository. It updates `site\data\murals.json`, so the edit appears after the site redeploys, usually within a minute or two.
 - It also queues the edit in `site\data\edits\M0000.json`.
 - The next time you run `build_site.py` on your PC, the queued edits are applied to the matching `mural.json` files on M: and the queue is cleared. Pull from GitHub first, so the queue is on your PC.
 - Private notes can't be edited on the live site and are never sent to GitHub.
@@ -292,6 +292,9 @@ muralmap\
   tools\ingest.py           ingest: dedupe, replace updated versions, place GPS photos, cluster, renumber
   tools\number_clusters.py  GPS cluster folders -> numbered murals
   tools\accession.py        _inbox -> mural folders (see 5d)
-  functions\api\[[path]].js admin for the live site (Cloudflare Pages Function)
+  functions\api\[[path]].js admin for the live site (run by worker\index.js)
+  worker\index.js           Worker entry: serves site\, runs /api/* admin
+  wrangler.jsonc            Cloudflare deploy settings
+  upload-r2.bat             sends new/changed web photos to the R2 bucket
   site\                     the static site (all 181 murals; full photos for the ten test murals)
 ```
