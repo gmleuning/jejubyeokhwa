@@ -9,5 +9,15 @@
     "new_id": "M0768",
     "name": "Big Face Family",
     "edited_on_live_site": "2026-12-10T14:58:49.609Z"
+  },
+  {
+    "op": "split",
+    "files": [
+      "2019-06-18_184716_IMG_20190618_184715943.jpg"
+    ],
+    "target": "new",
+    "new_id": "M0769",
+    "name": "Family Inset",
+    "edited_on_live_site": "2026-12-10T14:59:46.993Z"
   }
 ]
