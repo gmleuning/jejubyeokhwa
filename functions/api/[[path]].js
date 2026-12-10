@@ -185,6 +185,7 @@ export async function onRequest({ request, env, params }) {
       }
       const body = await request.json();
       const want = new Set(body.files || []);
+      if (body.all) src.photos.forEach(ph => want.add(ph.f));        // merge: every photo
       const moving = src.photos.filter(ph => want.has(ph.f));
       if (!moving.length) return json({ error: "no photos marked" }, 400);
       const tidy = (m) => {                     // keep the summary fields in step with the photos
@@ -215,7 +216,7 @@ export async function onRequest({ request, env, params }) {
       tgt.photos.push(...moving);
       src.photos = src.photos.filter(ph => !want.has(ph.f));
       tidy(src); tidy(tgt);
-      queue.push({ op: "split", files: moving.map(ph => ph.f), target: isNew ? "new" : tgt.id,
+      queue.push({ op: "split", files: moving.map(ph => ph.f), all: body.all ? true : undefined, target: isNew ? "new" : tgt.id,
         new_id: isNew ? tgt.id : undefined, name: isNew ? tgt.name : undefined, edited_on_live_site: now });
       await repo.commit({ [`${dataPath}/murals.json`]: JSON.stringify(data), [qPath]: JSON.stringify(queue, null, 2) + "\n" },
         `Split ${moving.length} photo(s) off ${id} into ${tgt.id} on the live site`);

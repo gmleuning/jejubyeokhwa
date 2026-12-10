@@ -4,6 +4,10 @@ Shared logic for the Muralmap build script and the local admin server.
 Source of truth: one  mural.json  per  By Mural\\M### …  folder.
 Public data:     site\\data\\murals.json  (derived; never edit by hand).
 """
+import sys as _sys
+for _s in (_sys.stdout, _sys.stderr):          # Korean names must not crash printing on Windows
+    try: _s.reconfigure(encoding="utf-8", errors="replace")
+    except Exception: pass
 import json, math, re
 from datetime import datetime, timezone
 from pathlib import Path

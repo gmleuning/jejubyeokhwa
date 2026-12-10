@@ -45,7 +45,7 @@ def split(ARCH, SITE, mid, body):
         rec = json.loads((src / "mural.json").read_text(encoding="utf-8"))
         insts = rec.get("instances", [])
         listed = {i["file"] for i in insts}
-        want = {f for f in body.get("files") or [] if f in listed}
+        want = set(listed) if body.get("all") else {f for f in body.get("files") or [] if f in listed}
         if not want: raise ValueError("no photos marked")
         want |= {i["file"] for i in insts if i.get("duplicate_of") in want}     # copies go with their original
         target = str(body.get("target") or "")

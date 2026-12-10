@@ -90,9 +90,9 @@ function viewMap(q) {
     const pop = el("div", { class: "pop" }, img(m) ? el("img", { src: img(m), alt: "" }) : null,
       el("strong", {}, m.name), el("br"), el("a", { href: `#/m/${m.id}` }, "Open →"));
     marks[m.id] = L.circleMarker([m.lat, m.lon], dot(false)).addTo(map).bindPopup(pop, { minWidth: 200 })
-      .on("click", () => pick(m.id, false));
+      .on("click", () => (pickHook || pick)(m.id, false));
     pts.push([m.lat, m.lon]);
-    rows[m.id] = el("div", { class: "row", onclick: () => pick(m.id, true) },
+    rows[m.id] = el("div", { class: "row", onclick: () => (pickHook || pick)(m.id, true) },
       el("img", { src: img(m) || "", alt: "", loading: "lazy" }),
       el("div", {}, el("strong", {}, m.name), el("small", {}, [m.id, years(m), m.region].filter(Boolean).join(" · "))));
     list.append(rows[m.id]);
@@ -100,9 +100,20 @@ function viewMap(q) {
   const missing = DATA.murals.length - pts.length;
   list.prepend(el("div", { class: "row muted", style: "cursor:default" },
     `${pts.length} murals on the map. ${missing} more without a location yet are in Browse.`));
-  if (pts.length) map.fitBounds(pts, { padding: [30, 30] });
-  if (q.get("focus") && marks[q.get("focus")]) setTimeout(() => pick(q.get("focus"), true), 50);
+  const v = (q.get("v") || "").split(",").map(Number);
+  if (v.length === 3 && v.every(n => !isNaN(n))) map.setView([v[0], v[1]], v[2]);
+  else if (pts.length) map.fitBounds(pts, { padding: [30, 30] });
+  const f = q.get("focus");
+  if (f && marks[f]) setTimeout(() => pick(f, v.length !== 3), 50);
+  // keep the current view and selection in the address, so Back from a mural page returns here
+  const remember = () => { if (!map) return; const c = map.getCenter();
+    const p = new URLSearchParams({ v: `${c.lat.toFixed(5)},${c.lng.toFixed(5)},${map.getZoom()}` });
+    if (active) p.set("focus", active);
+    history.replaceState(null, "", "#/map?" + p); };
+  map.on("moveend", remember);
+  const pick0 = pick; pickHook = (id, fly) => { pick0(id, fly); remember(); };
 }
+let pickHook = null;
 
 /* ---------------- Murals (scrolling archive) ---------------- */
 function photoStrips(m, parent) {
@@ -326,18 +337,52 @@ function removeBar(m) {
     const umsg = el("span", { class: "muted" });
     const undo = el("button", { type: "button", onclick: async () => {
       undo.disabled = true; umsg.textContent = " Restoring…";
-      try {
-        const r = await api("POST", `/mural/${m.id}/restore`);
-        if (live) { const e = fixPaths(r.entry); BY[e.id] = e; DATA.murals.push(e); DATA.murals.sort((a, b) => a.id.localeCompare(b.id)); }
-        else await load();
-        location.hash = `#/m/${m.id}`; route();
-      } catch (err) { undo.disabled = false; umsg.textContent = " Not restored: " + err.message; }
+      try { await restoreEntry(m.id); go(`#/m/${m.id}`); }
+      catch (err) { undo.disabled = false; umsg.textContent = " Not restored: " + err.message; }
     } }, "Undo");
     view.replaceChildren(el("div", { class: "pad" }, el("h1", {}, `${m.id} removed`),
       el("p", {}, `“${m.name}” is off the site. `, undo, umsg),
       el("p", {}, el("a", { href: "#/browse" }, "← Browse"))));
   } }, "Remove this mural");
-  return el("div", { class: "admintop" }, btn, msg);
+  // Merge: every photo goes to the other mural, and this one is removed (its number retired)
+  const into = el("input", { type: "text", placeholder: "M0000", size: 7 });
+  const merge = el("button", { type: "button", onclick: async () => {
+    const t = into.value.trim(); if (!t) { into.focus(); return; }
+    merge.disabled = true; msg.textContent = " Merging…";
+    let r = null;
+    try {
+      if (m.photos.length || !live) r = await api("POST", `/mural/${m.id}/split`, { all: true, target: t });
+      await api("POST", `/mural/${m.id}/remove`);
+    } catch (err) { merge.disabled = false; msg.textContent = " Not merged: " + err.message; if (!live) await load(); return; }
+    const tid = r ? r.mural : t.toUpperCase();
+    if (live) {
+      DATA.murals = DATA.murals.filter(x => x.id !== m.id); delete BY[m.id];
+      if (r) { const e = fixPaths(r.target); BY[e.id] = e; DATA.murals[DATA.murals.findIndex(x => x.id === e.id)] = e; }
+    } else await load();
+    const moved = r ? r.moved : [];
+    const undo = el("button", { type: "button", onclick: async () => {
+      undo.disabled = true;
+      try {
+        await restoreEntry(m.id);
+        if (moved.length) { const b = await api("POST", `/mural/${tid}/split`, { files: moved, target: m.id });
+          if (live) for (const e of [b.src, b.target]) { fixPaths(e); BY[e.id] = e; DATA.murals[DATA.murals.findIndex(x => x.id === e.id)] = e; }
+          else await load(); }
+        go(`#/m/${m.id}`);
+      } catch (err) { undo.disabled = false; undo.after(" Not undone: " + err.message); }
+    } }, "Undo");
+    FLASH = { id: tid, msg: [`Merged ${m.id} “${m.name}” into this mural (${moved.length} photos moved). `, undo] };
+    go(`#/m/${tid}`);
+  } }, "Merge");
+  into.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); merge.click(); } };
+  return el("div", { class: "admintop" }, btn, " · Merge into ", into, " ", merge, msg);
+}
+
+function go(h) { if (location.hash === h) route(); else location.hash = h; }   // hashchange does the route
+
+async function restoreEntry(id) {
+  const r = await api("POST", `/mural/${id}/restore`);
+  if (MODE === "live") { const e = fixPaths(r.entry); BY[e.id] = e; DATA.murals.push(e); DATA.murals.sort((a, b) => a.id.localeCompare(b.id)); }
+  else await load();
 }
 
 async function editForm(m, wrap) {
