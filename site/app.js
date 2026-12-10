@@ -3,7 +3,8 @@
 // Routes: #/map  #/murals  #/browse?mode=Tourism&q=…  #/topics  #/about  #/m/M005
 "use strict";
 
-let DATA = null, BY = {}, TOKEN = null, MODE = "local";
+let DATA = null, BY = {}, TOKEN = null, MODE = "local", FLASH = null;
+const ONLY_PC = "Only on the copy on your PC (start-muralmap.bat), where the original files are.";
 const view = document.getElementById("view");
 const API = "/api";
 // Web photos: served from the R2 bucket on the public site, from site\img on this PC.
@@ -240,6 +241,8 @@ async function viewMural(id) {
   const wrap = el("div", { class: "pad" });
   wrap.append(el("p", { class: "muted" }, el("a", { href: "#/browse" }, "← Browse")),
     el("h1", {}, m.name, m.name_ko ? el("span", { class: "muted" }, ` · ${m.name_ko}`) : null));
+  if (TOKEN) wrap.append(removeBar(m));
+  if (FLASH && FLASH.id === m.id) { wrap.append(el("p", { class: "flash" }, ...FLASH.msg)); FLASH = null; }
   const dl = el("dl", { class: "meta" });
   const row = (k, v) => v && dl.append(el("dt", {}, k), el("dd", {}, v));
   row("ID", m.id); row("Artist", m.artist); row("Photographed", years(m));
@@ -305,14 +308,107 @@ document.getElementById("loginform").onsubmit = async (e) => {
   }
 };
 
+function removeBar(m) {
+  const bar = el("div", { class: "admintop" });
+  const live = MODE === "live";
+  const ask = () => {
+    const msg = el("span", { class: "muted" });
+    const yes = el("button", { type: "button", class: "danger", onclick: async () => {
+      yes.disabled = true; msg.textContent = "Removing…";
+      try {
+        const r = await api("POST", `/mural/${m.id}/remove`);
+        await load();
+        view.replaceChildren(el("div", { class: "pad" }, el("h1", {}, `${m.id} removed`),
+          el("p", {}, `“${m.name}” is off the site. Its folder is now ${r.folder}, and ${m.id} won't be given to another mural.`),
+          el("p", { class: "muted" }, `To bring it back, run ${r.undo_script}`),
+          el("p", {}, el("a", { href: "#/browse" }, "← Browse"))));
+      } catch (err) { yes.disabled = false; msg.textContent = "Not removed: " + err.message; }
+    } }, "Yes, remove it");
+    bar.replaceChildren(`Remove ${m.id} “${m.name}”? Its whole folder moves to _removed murals on M: and it leaves the site. `,
+      yes, " ", el("button", { type: "button", onclick: () => bar.replaceWith(removeBar(m)) }, "Cancel"), " ", msg);
+  };
+  bar.append(el("button", { type: "button", class: "danger", disabled: live, title: live ? ONLY_PC : null, onclick: ask },
+    "Remove this mural"), ...(live ? [el("span", { class: "muted" }, " " + ONLY_PC)] : []));
+  return bar;
+}
+
 async function editForm(m, wrap) {
-  let rec;
-  try { rec = (await api("GET", `/mural/${m.id}`)).record; }
+  let rec, folder;
+  try { const got = await api("GET", `/mural/${m.id}`); rec = got.record; folder = got.folder; }
   catch (e) { wrap.prepend(el("p", { class: "unrev" }, `Admin: couldn't load ${m.id} for editing (${e.message}).`)); return; }
   const f = el("form", { class: "edit" });
   const txt = (name, label, val, attrs = {}) => { const i = el("input", { type: "text", name, value: val ?? "", ...attrs });
     f.append(el("label", {}, label), i); return i; };
   f.append(el("strong", {}, `Editing ${m.id}`), el("span", { class: "muted" }, " — saves straight into this mural's mural.json"));
+
+  // ---- photos first: click to show / hide; or mark photos to split off
+  const live = MODE === "live";
+  const files = (rec.instances || []).filter(i => !i.duplicate_of).sort((a, b) =>
+    (a.year || 0) - (b.year || 0) || String(a.captured || "").localeCompare(String(b.captured || "")) || a.file.localeCompare(b.file));
+  const tiles = [];                                  // {i, fig, on, mark, cap, was, wasCap}
+  let splitting = false, anchor = null;
+  const ph = el("div", { class: "ph" });
+  const info = el("span", { class: "muted" });
+  const sources = (i) => [
+    ["photo", "reference"].includes(i.kind) ? px(`img/${m.id}/${stemFor(i.file)}-t.webp`) : null,
+    !live && folder && /\.(jpe?g|png|webp)$/i.test(i.file)
+      ? `${API}/sort/thumb?folder=${encodeURIComponent(folder)}&file=${encodeURIComponent(i.file)}&t=${encodeURIComponent(TOKEN)}` : null,
+  ].filter(Boolean);
+  const paint = (t) => { t.fig.classList.toggle("off", !t.on); t.fig.classList.toggle("mark", splitting && t.mark); };
+  const count = () => {
+    const off = tiles.filter(t => !t.on).length, marked = tiles.filter(t => t.mark).length;
+    info.textContent = splitting
+      ? `${marked} of ${tiles.length} marked to split off. Click the photos that belong to a different mural; shift-click for a range.`
+      : `${tiles.length} files · ${tiles.length - off} shown · ${off} hidden. Click a photo to hide or show it; shift-click for a range.`;
+    splitGo.disabled = !marked;
+  };
+  const click = (n, shift) => {
+    const key = splitting ? "mark" : "on", val = !tiles[n][key];
+    const [a, b] = shift && anchor != null ? [Math.min(anchor, n), Math.max(anchor, n)] : [n, n];
+    for (let k = a; k <= b; k++) { tiles[k][key] = val; paint(tiles[k]); }
+    anchor = n; count();
+  };
+  files.forEach((i, n) => {
+    const box = el("div", { class: "pic", title: i.file, onclick: (e) => click(n, e.shiftKey) });
+    const srcs = sources(i);
+    const showNext = () => {
+      const u = srcs.shift();
+      if (u) box.replaceChildren(el("img", { src: u, alt: "", loading: "lazy", onerror: showNext }));
+      else box.replaceChildren(el("div", { class: "nopic" }, i.kind, el("br"), i.file));
+    };
+    showNext();
+    const cap = el("input", { type: "text", value: i.caption || "", placeholder: "caption" });
+    const fig = el("figure", {}, box, el("div", {}, `${i.captured ? i.captured.slice(0, 10) : i.year || "—"} · ${i.kind}`), cap);
+    const t = { i, fig, on: !i.hide, mark: false, cap, was: !!i.hide, wasCap: i.caption || "" };
+    tiles.push(t); paint(t); ph.append(fig);
+  });
+
+  const splitBtn = el("button", { type: "button", disabled: live || tiles.length < 2, title: live ? ONLY_PC : null }, "Split off photos…");
+  const toNew = el("input", { type: "radio", name: "splitto", checked: true });
+  const toOld = el("input", { type: "radio", name: "splitto" });
+  const newName = el("input", { type: "text", placeholder: "name of the new mural", onfocus: () => toNew.checked = true });
+  const oldId = el("input", { type: "text", placeholder: "M0000", size: 7, onfocus: () => toOld.checked = true });
+  const splitMsg = el("span", { class: "muted" });
+  const splitGo = el("button", { type: "button", class: "go" }, "Split");
+  const splitBar = el("div", { class: "splitbar", hidden: true },
+    el("span", {}, "Move the marked photos to "),
+    el("label", {}, toNew, " a new mural: "), newName,
+    el("label", {}, toOld, " or existing mural "), oldId, " ",
+    splitGo, " ", el("button", { type: "button", onclick: () => setSplit(false) }, "Cancel"), " ", splitMsg);
+  const setSplit = (on) => {
+    splitting = on; anchor = null; splitBar.hidden = !on; splitBtn.hidden = on;
+    ph.classList.toggle("splitting", on);
+    if (!on) tiles.forEach(t => t.mark = false);
+    tiles.forEach(paint); splitMsg.textContent = ""; count();
+  };
+  splitBtn.onclick = () => setSplit(true);
+  for (const inp of [newName, oldId])                 // Enter here means Split, not Save
+    inp.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); splitGo.click(); } };
+
+  f.append(el("div", { class: "phhead" }, el("label", {}, "Photos"), splitBtn, live ? el("span", { class: "muted" }, ONLY_PC) : null),
+    info, splitBar, ph);
+
+  // ---- the rest of the record
   const name = txt("name", "Title", rec.name, { required: true });
   const nameKo = txt("name_ko", "Korean title", rec.name_ko);
   const artist = txt("artist", "Artist", rec.artist);
@@ -322,7 +418,7 @@ async function editForm(m, wrap) {
   const desc = el("textarea", { name: "description" }); desc.value = rec.description || "";
   f.append(el("label", {}, "Description (public)"), desc);
   const notes = el("textarea", { name: "notes" }); notes.value = rec.notes || "";
-  if (MODE === "live") { notes.disabled = true; notes.value = ""; notes.placeholder = "Private notes can only be edited on the local copy (they never leave your drive)."; }
+  if (live) { notes.disabled = true; notes.value = ""; notes.placeholder = "Private notes can only be edited on the local copy (they never leave your drive)."; }
   f.append(el("label", {}, "Private notes (never published)"), notes);
 
   const topicInputs = {};
@@ -355,44 +451,53 @@ async function editForm(m, wrap) {
   lat.onchange = lon.onchange = pin;
   setTimeout(() => { pmap = baseMap(pm); pmap.on("click", e => { lat.value = e.latlng.lat.toFixed(6); lon.value = e.latlng.lng.toFixed(6); pin(); }); pin(); }, 0);
 
-  // photos: hide / caption
-  const ph = el("div", { class: "ph" }), photoState = {};
-  for (const i of rec.instances || []) {
-    if (!["photo", "reference"].includes(i.kind) || i.duplicate_of) continue;
-    const t = px(`img/${m.id}/${stemFor(i.file)}-t.webp`);
-    const hide = el("input", { type: "checkbox", checked: !!i.hide });
-    const cap = el("input", { type: "text", value: i.caption || "", placeholder: "caption" });
-    const fig = el("figure", { class: i.hide ? "hidden" : "" }, el("img", { src: t, alt: "", loading: "lazy", onerror: (e) => { e.target.replaceWith(el("div", { class: "muted" }, "(not built yet)")); } }),
-      el("div", {}, `${i.year || "—"} · ${i.kind}`), el("label", {}, hide, " hide"), cap);
-    hide.onchange = () => fig.classList.toggle("hidden", hide.checked);
-    photoState[i.file] = { hide, cap, was: { hide: !!i.hide, caption: i.caption || "" } };
-    ph.append(fig);
-  }
-  if (ph.childNodes.length) f.append(el("label", {}, "Photos"), ph);
-
-  const msg = el("span", { class: "muted" });
-  f.append(el("div", { class: "savebar" }, el("button", { type: "submit" }, "Save"), " ", msg));
-  f.onsubmit = async (e) => {
-    e.preventDefault(); msg.textContent = "Saving…";
+  const collect = () => {
     const topics = {};
     for (const [k, boxes] of Object.entries(topicInputs)) topics[k] = boxes.filter(c => c.checked).map(c => c.value);
     topics.signifiers.push(...extraSig.value.split(",").map(s => s.trim()).filter(Boolean));
     topics.tags = tags.value.split(",").map(s => s.trim()).filter(Boolean);
     const photos = {};
-    for (const [file, s] of Object.entries(photoState))
-      if (s.hide.checked !== s.was.hide || s.cap.value.trim() !== s.was.caption)
-        photos[file] = { hide: s.hide.checked, caption: s.cap.value };
-    const body = { name: name.value, name_ko: nameKo.value, artist: artist.value, status: status.value,
-      description: desc.value, ...(MODE === "live" ? {} : { notes: notes.value }), topics, photos,
+    for (const t of tiles)
+      if (!t.on !== t.was || t.cap.value.trim() !== t.wasCap) photos[t.i.file] = { hide: !t.on, caption: t.cap.value };
+    return { name: name.value, name_ko: nameKo.value, artist: artist.value, status: status.value,
+      description: desc.value, ...(live ? {} : { notes: notes.value }), topics, photos,
       location: { lat: lat.value, lon: lon.value } };
+  };
+  const initial = JSON.stringify(collect());
+
+  splitGo.onclick = async () => {
+    if (JSON.stringify(collect()) !== initial) { splitMsg.textContent = "Save your other changes first: splitting reloads this mural."; return; }
+    const body = { files: tiles.filter(t => t.mark).map(t => t.i.file) };
+    if (toNew.checked) { body.target = "new"; body.name = newName.value.trim();
+      if (!body.name) { splitMsg.textContent = "Give the new mural a name."; newName.focus(); return; } }
+    else { body.target = oldId.value.trim();
+      if (!body.target) { splitMsg.textContent = "Type the mural's number."; oldId.focus(); return; } }
+    splitGo.disabled = true; splitMsg.textContent = "Moving files…";
     try {
-      const r = await api("PUT", `/mural/${m.id}`, body);
+      const r = await api("POST", `/mural/${m.id}/split`, body);
+      await load();
+      FLASH = { id: m.id, msg: [`Moved ${r.moved.length} file${r.moved.length === 1 ? "" : "s"} to ${r.new ? "new mural " : ""}`,
+        el("a", { href: `#/m/${r.mural}` }, `${r.mural} “${r.name}”`), `. ${r.left} left here.`,
+        r.skipped.length ? ` ${r.skipped.length} skipped (already in ${r.mural}).` : "",
+        r.missing.length ? ` ${r.missing.length} were listed but not on the drive; their entries moved anyway.` : "",
+        el("br"), el("small", { class: "muted" }, `Undo: ${r.undo_script}`)] };
+      route();
+    } catch (err) { splitGo.disabled = false; splitMsg.textContent = "Not split: " + err.message; }
+  };
+
+  const msg = el("span", { class: "muted" });
+  f.append(el("div", { class: "savebar" }, el("button", { type: "submit" }, "Save"), " ", msg));
+  f.onsubmit = async (e) => {
+    e.preventDefault(); msg.textContent = "Saving…";
+    try {
+      const r = await api("PUT", `/mural/${m.id}`, collect());
       const i = DATA.murals.findIndex(x => x.id === m.id);
       DATA.murals[i] = BY[m.id] = fixPaths(r.mural);
       msg.textContent = r.changed.length ? `Saved: ${r.changed.join(", ")}` : "Nothing changed.";
       if (r.changed.length) setTimeout(route, 600);
     } catch (err) { msg.textContent = "Not saved: " + err.message; }
   };
+  count();
   wrap.append(f);
 }
 

@@ -278,9 +278,22 @@ def median_point(points):
     if not points: return None
     return (round(statistics.median(p[0] for p in points), 6), round(statistics.median(p[1] for p in points), 6))
 
+REMOVED_DIR = "_removed murals"          # beside By Mural; murals taken off the site in admin
+
 def next_mural_id(archive):
-    nums = [int(m[1]) for f in Path(archive).iterdir() if (m := re.match(r"M(\d{3,4}) ", f.name))]
+    """Next free number. Removed murals count as taken, so a number is never given to a second mural."""
+    archive = Path(archive)
+    names = [f.name for f in archive.iterdir()]
+    removed = archive.parent / REMOVED_DIR
+    if removed.exists():
+        names += [f.name for f in removed.iterdir()]
+    nums = [int(m[1]) for n in names if (m := re.match(r"M(\d{3,4}) ", n))]
     return f"M{(max(nums) + 1) if nums else 1:04d}"
+
+def photo_gps_point(instances):
+    """(median point, n) of the GPS carried by a mural's own files, or (None, 0)."""
+    pts = [tuple(i["gps"]) for i in instances if i.get("gps") and not i.get("duplicate_of")]
+    return median_point(pts), len(pts)
 
 def new_record(mid, name, lat=None, lon=None, source=None, note=""):
     return {"id": mid, "name": name, "name_ko": None, "catalogued_on": now_iso()[:10], "status": "unknown",

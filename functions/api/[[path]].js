@@ -125,6 +125,8 @@ export async function onRequest({ request, env, params }) {
       return json({ error: "Wrong password" }, 401);
     }
     if (path === "/logout") return json({ ok: true });           // tokens simply expire after 12 h
+    if (/^\/mural\/M\d{4}\/(split|remove)$/i.test(path))
+      return json({ error: "Split and Remove move the original files on M:, so they only work on the copy on your PC (start-muralmap.bat)." }, 400);
     const m = path.match(/^\/mural\/(M\d{4})$/i);
     if (m) {
       if (!(await validToken(env, request))) return json({ error: "Log in first" }, 401);

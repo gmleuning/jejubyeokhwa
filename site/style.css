@@ -66,9 +66,26 @@ form.edit textarea { min-height: 5em; }
 form.edit .checks label { display: inline-block; font-weight: 400; margin: 0 .8rem .2rem 0; }
 form.edit .two { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
 form.edit .ph { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+form.edit .phhead { display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; }
+form.edit .ph { margin-top: .4rem; }
 form.edit .ph figure { margin: 0; font-size: .8rem; }
-form.edit .ph img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; background: #eee; }
-form.edit .ph .hidden img { opacity: .3; }
+form.edit .ph .pic { position: relative; cursor: pointer; user-select: none; outline: 3px solid transparent; outline-offset: -3px; }
+form.edit .ph .pic img, form.edit .ph .nopic { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; background: #eee; }
+form.edit .ph .nopic { font-size: .7rem; color: #777; padding: .4rem; overflow: hidden; word-break: break-all; }
+form.edit .ph .off .pic img, form.edit .ph .off .nopic { opacity: .25; }
+form.edit .ph .off .pic::after { content: "hidden"; position: absolute; left: 4px; top: 4px; font-size: .7rem; background: #000b; color: #fff; padding: 0 .3rem; }
+form.edit .ph.splitting .pic { outline-color: #ddd; }
+form.edit .ph .mark .pic { outline: 4px solid #1a5fb4; outline-offset: -4px; }
+form.edit .ph .mark .pic::before { content: "split off"; position: absolute; right: 4px; top: 4px; font-size: .7rem; background: #1a5fb4; color: #fff; padding: 0 .3rem; z-index: 1; }
+form.edit .splitbar { position: sticky; top: 0; z-index: 2; background: #eaf1fb; border: 1px solid #b6cdee; padding: .5rem .6rem; margin: .4rem 0; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+form.edit .splitbar[hidden] { display: none; }
+form.edit .splitbar label { display: inline; margin: 0; font-weight: 400; }
+form.edit .splitbar input[type=text] { width: auto; flex: 1 1 12rem; }
+form.edit .splitbar input[size] { flex: 0 0 6rem; }
+.admintop { background: #fffdf5; border: 1px solid #e0a800; padding: .4rem .6rem; margin: .4rem 0; font-size: .9rem; }
+button.danger { color: #a01b1b; border: 1px solid #a01b1b; background: #fff; }
+button.danger:disabled { color: #aaa; border-color: #ccc; }
+.flash { background: #eef7ee; border: 1px solid #9bc59b; padding: .4rem .6rem; }
 .savebar { position: sticky; bottom: 0; background: #fffdf5; padding: .5rem 0; border-top: 1px solid #eee; }
 
 dialog#viewer { border: 0; padding: 0; background: #111; color: #eee; max-width: 96vw; max-height: 96vh; }

@@ -54,8 +54,7 @@ def main():
     names_by_id = {mid: rec.get("name") or mid for mid, (_, rec) in archive.items()}
     if any(len(mid) == 4 for mid in archive):
         sys.exit("Mural folders are still numbered M###. Run ingest-execute.bat first.")
-    nums = [int(MID_RE.match(f.name)[1]) for f in ARCH.iterdir() if f.is_dir() and MID_RE.match(f.name)]
-    nxt = max(nums) + 1 if nums else 1
+    nxt = int(lib.next_mural_id(ARCH)[1:])          # skips numbers of removed murals too
 
     todo, skipped = [], []
     for f in sorted(ARCH.iterdir(), key=lambda x: x.name):

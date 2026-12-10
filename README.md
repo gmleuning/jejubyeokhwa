@@ -133,13 +133,29 @@ python tools\build_site.py --only M0002,M0003,M0004,M0005,M0006,M0007,M0022,M004
 
 **On your PC** (`start-muralmap.bat`, which runs `tools\serve.py`):
 - Log in with the password you set on first run. To change it, run `python tools\serve.py --set-password`.
-- Each mural page gets a form. You can edit:
+- Each mural page gets a form. The photos come first:
+  - Click a photo to hide it (it dims and says "hidden"); click again to show it. Shift-click hides or shows a range.
+  - Each photo can have a caption.
+- Below the photos you can edit:
   - the title, Korean title, artist, status and public description;
   - private notes, which are never published;
   - mode, distinction and address (checkboxes), signifiers and tags;
-  - the location, by typing it or clicking the map;
-  - each photo: hide it, or give it a caption.
+  - the location, by typing it or clicking the map.
 - **Save** writes into the mural's `mural.json` on M: and updates the site at once.
+- **Split off photos…** (above the photos) is for a mural whose photos turn out to be of more than one wall.
+  - Click the photos that belong elsewhere; they get a blue frame. Shift-click marks a range.
+  - Then either name a new mural (it gets the next free number) or type an existing mural's number (`M0050`, or just `50`), and press **Split**.
+  - The files move to that mural's folder on M:, with their entries. Copies marked `duplicate_of` go with their original, and each moved entry records `split_from`.
+  - Their web copies move too, so both murals show correctly at once.
+  - If a mural's location was worked out from its photos' GPS ("photo GPS (median of n)"), it is recomputed for both murals. The old location goes into `location_history`.
+  - Save other edits first: Split refuses while the form has unsaved changes.
+  - An undo script is written to `_sort_logs\undo_split_<time>.ps1`.
+- **Remove this mural** (at the top of the page) is for an entry that shouldn't exist at all.
+  - After you confirm, the whole folder moves to `M:\Jeju\Mural Map\_removed murals\`, with its `mural.json` marked `removed_on`. The mural leaves the site.
+  - Its number is never given to another mural: new numbers skip anything in `_removed murals`.
+  - An undo script is written to `_sort_logs\undo_remove_<time>.ps1`.
+  - The web copies stay in `site\img` and R2 but are no longer linked from anywhere.
+- Split and Remove move original files, so they only work on this PC. On the live site the buttons are greyed out.
 - Saving also marks that mural's topics as reviewed.
 - In admin mode, Browse gains two filters: "Needs a location" and "Topics not reviewed".
 - The server only listens on this computer.
@@ -152,6 +168,7 @@ python tools\build_site.py --only M0002,M0003,M0004,M0005,M0006,M0007,M0022,M004
 - The next time you run `build_site.py` on your PC, the queued edits are applied to the matching `mural.json` files on M: and the queue is cleared. Pull from GitHub first, so the queue is on your PC.
 - Private notes can't be edited on the live site and are never sent to GitHub.
 - A photo hidden on the live site can only be un-hidden from the local copy.
+- Split and Remove aren't available on the live site (see above).
 - This function was tested against a simulated GitHub API, not a real Cloudflare deployment. Do one test edit after going live.
 
 ## 5. Sorting desk (`tools\sort.html`): from a location to the right mural
