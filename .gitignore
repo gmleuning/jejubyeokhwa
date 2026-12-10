@@ -3,3 +3,4 @@ __pycache__/
 *.tmp
 site/img/
 *.bak-*
+site/p/
