@@ -10,5 +10,16 @@
     "new_id": "M0763",
     "name": "Umbrella",
     "edited_on_live_site": "2026-12-10T13:48:04.629Z"
+  },
+  {
+    "op": "split",
+    "files": [
+      "2019-06-28_171211_IMG_0835.JPG",
+      "2019-06-28_171222_IMG_0836.JPG"
+    ],
+    "target": "new",
+    "new_id": "M0764",
+    "name": "Flower Children",
+    "edited_on_live_site": "2026-12-10T13:48:49.681Z"
   }
 ]
