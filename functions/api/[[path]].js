@@ -137,6 +137,11 @@ export async function onRequest({ request, env, params }) {
   try {
     if (!env.ADMIN_PASSWORD)
       return json({ error: "Admin editing is not configured on this site." }, 404);
+    if (path === "/db/status") {                 // is the database there? (no data shown)
+      if (!env.DB) return json({ database: false });
+      const t = await env.DB.prepare("SELECT name FROM sqlite_master WHERE type='table'").all();
+      return json({ database: true, tables: t.results.map(r => r.name) });
+    }
     if (path === "/session") return json({ admin: await validToken(env, request), mode: "live" });
     if (path === "/login" && method === "POST") {
       const { password = "" } = await request.json().catch(() => ({}));

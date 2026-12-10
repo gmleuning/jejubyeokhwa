@@ -14,6 +14,8 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   },
+  // The archive's database (Cloudflare D1). No database_id: Cloudflare creates it on the first deploy.
+  "d1_databases": [{ "binding": "DB", "database_name": "jejubyeokhwa" }],
   // Not secret, so kept here. The secrets (ADMIN_PASSWORD, SESSION_SECRET, GITHUB_TOKEN)
   // are set in the dashboard: Worker -> Settings -> Variables and Secrets.
   "vars": { "GITHUB_REPO": "gmleuning/jejubyeokhwa", "GITHUB_BRANCH": "main" }
