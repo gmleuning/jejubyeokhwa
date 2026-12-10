@@ -69,6 +69,14 @@ function baseMap(node, opts = {}) {
     maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(m);
   return m;
 }
+// the other located murals, as small markers linking to their pages (maps inside a mural's page)
+function others(mp, except, link = true) {
+  for (const o of located()) if (o.id !== except) {
+    const mk = L.circleMarker([o.lat, o.lon], { radius: 5, weight: 1, color: "#222", fillColor: "#fff", fillOpacity: .9 })
+      .addTo(mp).bindTooltip(`${o.id} ${o.name}`);
+    if (link) mk.on("click", () => go(`#/m/${o.id}`));     // in the edit form a click only sets the location
+  }
+}
 const dot = (on) => ({ radius: on ? 9 : 6, weight: on ? 3 : 1.5, color: on ? "#c0392b" : "#222",
                        fillColor: on ? "#c0392b" : "#fff", fillOpacity: .95 });
 
@@ -272,7 +280,7 @@ async function viewMural(id) {
   if (m.lat != null) {
     const mm = el("div", { class: "mm" }); wrap.append(mm);
     setTimeout(() => { map = baseMap(mm, { scrollWheelZoom: false }); map.setView([m.lat, m.lon], 16);
-      L.circleMarker([m.lat, m.lon], dot(true)).addTo(map); }, 0);
+      others(map, m.id); L.circleMarker([m.lat, m.lon], dot(true)).addTo(map); }, 0);
   }
   photoStrips(m, wrap);
   view.append(wrap);
@@ -504,7 +512,7 @@ async function editForm(m, wrap) {
   const pin = () => { if (!pmap) return; const a = parseFloat(lat.value), b = parseFloat(lon.value);
     if (isNaN(a) || isNaN(b)) return; pmark ? pmark.setLatLng([a, b]) : (pmark = L.marker([a, b]).addTo(pmap)); pmap.setView([a, b], Math.max(pmap.getZoom(), 15)); };
   lat.onchange = lon.onchange = pin;
-  setTimeout(() => { pmap = baseMap(pm); pmap.on("click", e => { lat.value = e.latlng.lat.toFixed(6); lon.value = e.latlng.lng.toFixed(6); pin(); }); pin(); }, 0);
+  setTimeout(() => { pmap = baseMap(pm); others(pmap, m.id, false); pmap.on("click", e => { lat.value = e.latlng.lat.toFixed(6); lon.value = e.latlng.lng.toFixed(6); pin(); }); pin(); }, 0);
 
   const collect = () => {
     const topics = {};
