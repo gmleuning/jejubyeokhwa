@@ -113,7 +113,7 @@ function route() {
   const [path, qs] = h.slice(1).split("?");
   const q = new URLSearchParams(qs || "");
   const parts = path.split("/").filter(Boolean);
-  if (parts[0] !== "m") LAST_LIST = h;         // where Save takes you back to
+  if (parts[0] !== "m") LAST_LIST = h;         // where Remove and the end of a review queue take you back to
   document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.dataset.r === (parts[0] || "map")));
   if (map) { map.remove(); map = null; }
   view.replaceChildren(); view.scrollTop = 0;
@@ -576,12 +576,15 @@ async function removedMural(id) {
     el("p", {}, `Removed ${m.removed_at.slice(0, 10)}. It has ${plural(r.photos.length, "photo")}. `, btn, msg));
 }
 
-// A message at the bottom of the screen that stays when the page changes (Saved … Undo).
+// A message in the bar at the bottom that stays when the page changes (Saved … Undo). It sits in the page's
+// own layout, above the Admin link, so the page shrinks to make room and nothing is covered.
 const toastBox = el("div", { id: "toast", role: "status" });
-document.body.append(toastBox);
+document.querySelector("footer").prepend(toastBox);
+const toastRoom = () => document.body.style.setProperty("--toast", toastBox.offsetHeight + "px");
 function toast(...parts) {
   toastBox.replaceChildren(el("div", {}, ...parts, " ",
-    el("button", { type: "button", class: "x", title: "Close", onclick: () => toastBox.replaceChildren() }, "×")));
+    el("button", { type: "button", class: "x", title: "Close", onclick: () => { toastBox.replaceChildren(); toastRoom(); } }, "×")));
+  toastRoom();
 }
 const undoneThenReload = () => { toast("Undone."); route(); };
 
@@ -686,7 +689,7 @@ function adminMural(d, got, { page, h1, photoBox, chips }) {
   let nameVal = rec.name, cover = rec.cover_key || d.cover, splitting = false, anchor = null, saving = false;
   const tiles = got.photos.map((p, n) => ({ p, n, on: !p.hidden, mark: false, cap: p.caption || "", fig: null, badge: null }));
 
-  // ---- the title: click to rename; Enter saves and goes back
+  // ---- the title: click to rename; Enter saves
   const showTitle = () => { h1.replaceChildren(nameVal, rec.name_ko ? el("span", { class: "muted" }, ` · ${rec.name_ko}`) : null); };
   h1.classList.add("editable"); h1.title = "Click to rename";
   h1.onclick = () => {
@@ -855,7 +858,6 @@ function adminMural(d, got, { page, h1, photoBox, chips }) {
   if (!rec.topics_reviewed) f.append(el("p", { class: "unrev" }, "These topics are automatic suggestions. Saving marks them reviewed."));
   const locBox = el("div", { class: "locsug" });
   if (rec.lat == null) {
-    f.append(locBox);
     api("GET", `/locate/${id}`).then(r => {
       if (!r.suggestions.length) { locBox.replaceChildren(el("p", { class: "muted small" }, r.dated
         ? "No photo with a place was taken within 30 minutes of this mural's photos." : "This mural's photos have no capture times, so nearby photos can't suggest a place.")); return; }
@@ -866,8 +868,10 @@ function adminMural(d, got, { page, h1, photoBox, chips }) {
   }
   const lat = el("input", { type: "number", step: "any", value: rec.lat ?? "" });
   const lon = el("input", { type: "number", step: "any", value: rec.lon ?? "" });
-  f.append(el("label", {}, "Location (latitude, longitude), or click the map"), el("div", { class: "two" }, lat, lon));
-  const pm = el("div", { class: "mm" }); f.append(pm);
+  // the location sits at the top of the form: map, then the numbers, then any suggestions
+  const pm = el("div", { class: "mm" });
+  f.prepend(el("div", { class: "loctop" }, pm, el("label", {}, "Location (latitude, longitude), or click the map"),
+    el("div", { class: "two" }, lat, lon), rec.lat == null ? locBox : null));
   let pmap, pmark;
   const pin = () => { if (!pmap) return; const a = parseFloat(lat.value), b = parseFloat(lon.value);
     if (isNaN(a) || isNaN(b)) return; pmark ? pmark.setLatLng([a, b]) : (pmark = L.marker([a, b]).addTo(pmap)); pmap.setView([a, b], Math.max(pmap.getZoom(), 15)); };
@@ -879,7 +883,7 @@ function adminMural(d, got, { page, h1, photoBox, chips }) {
   const unsaved = el("span", { class: "unsaved" });
   f.append(el("div", { class: "savebar" }, el("button", { type: "submit" }, "Save"), " ", unsaved, " ", msg,
     el("div", { class: "muted small" }, inQueue ? "Enter saves and opens the next mural in the queue. In a text box, Ctrl+Enter."
-      : "Enter saves and takes you back. In a text box, Ctrl+Enter.")));
+      : "Enter saves. In a text box, Ctrl+Enter.")));
 
   const tagList = () => tags.value.split(",").map(s => s.trim()).filter(Boolean);
   const collect = () => {
@@ -920,9 +924,12 @@ function adminMural(d, got, { page, h1, photoBox, chips }) {
   async function save() {
     if (saving) return;
     const body = collect();
-    const next = () => inQueue ? queueNext(id, 1) : backToList();
+    // outside a review queue you stay on the mural; in a queue the next one opens
+    const next = () => inQueue ? queueNext(id, 1) : route();
     // in a review queue an unchanged mural is still saved, so suggested topics get marked reviewed
-    if (JSON.stringify(body) === initial && (!inQueue || rec.topics_reviewed)) { next(); return; }
+    if (JSON.stringify(body) === initial && (!inQueue || rec.topics_reviewed)) {
+      if (inQueue) next(); else msg.textContent = "Nothing has changed.";
+      return; }
     saving = true; msg.textContent = "Saving…";
     try {
       const r = await api("PUT", `/mural/${id}`, body);

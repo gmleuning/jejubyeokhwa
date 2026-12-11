@@ -64,6 +64,7 @@ form.edit label { display: block; margin: .5rem 0 .15rem; font-weight: 600; font
 form.edit input[type=text], form.edit input[type=number], form.edit textarea, form.edit select { width: 100%; font: inherit; padding: .25rem .4rem; }
 form.edit textarea { min-height: 5em; }
 form.edit .checks label { display: inline-block; font-weight: 400; margin: 0 .8rem .2rem 0; }
+form.edit .loctop .mm { margin-top: 0; }
 form.edit .two { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
 .splitbar { position: sticky; top: 0; z-index: 2; background: #eaf1fb; border: 1px solid #b6cdee; padding: .5rem .6rem; margin: .4rem 0; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
 .splitbar[hidden] { display: none; }
@@ -90,7 +91,7 @@ dialog#login form { display: flex; flex-direction: column; gap: .5rem; min-width
 .mpage.admin { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 1.2rem; max-width: 1700px; align-items: start; }
 .mpage .photos { margin: .4rem 0 1rem; }
 .mpage .strip { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px; }
-aside.side { position: sticky; top: 0; max-height: calc(100vh - 5.5rem); overflow: auto; }
+aside.side { position: sticky; top: 0; max-height: calc(100vh - 5.5rem - var(--toast, 0px)); overflow: auto; }
 aside.side form.edit { margin: .5rem 0 0; }
 @media (max-width: 900px) { .mpage.admin { grid-template-columns: 1fr; } aside.side { position: static; max-height: none; } }
 h1.editable { cursor: text; }
@@ -116,8 +117,7 @@ h1 input.title { font: inherit; width: 100%; padding: 0 .2rem; }
 .chips .add { background: #fff; cursor: pointer; font: inherit; font-size: .8rem; }
 .chips .tagin { font: inherit; font-size: .8rem; padding: 0 .3rem; }
 .unsaved { color: #a15c00; font-size: .85rem; }
-#toast { position: fixed; left: 1rem; bottom: 2.2rem; z-index: 1000; max-width: min(680px, 92vw); }
-#toast > div { background: #eef7ee; border: 1px solid #9bc59b; padding: .5rem .7rem; box-shadow: 0 2px 8px #0002; }
+#toast > div { background: #eef7ee; border: 1px solid #9bc59b; padding: .35rem .6rem; margin: .1rem 0 .3rem; font-size: .9rem; }
 #toast .x { border: 0; background: none; font-size: 1.1rem; padding: 0 .2rem; }
 dialog#viewer .vtools { margin-top: .4rem; }
 dialog#viewer .vtools input { font: inherit; width: min(420px, 60vw); }
