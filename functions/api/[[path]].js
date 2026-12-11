@@ -12,7 +12,20 @@
 //   DATA_PATH        (optional, default "site/data")
 // Private notes are never sent to GitHub: they stay editable only on the local copy.
 
+import SCHEMA from "../../db/schema.sql";
+
 const enc = new TextEncoder();
+
+/* ---------- database: apply db/schema.sql once per Worker instance ---------- */
+let schemaReady = null;
+function ensureSchema(db) {
+  if (!schemaReady) {
+    const statements = SCHEMA.split("\n").filter(l => !l.trim().startsWith("--")).join("\n")
+      .split(";").map(s => s.trim()).filter(Boolean);
+    schemaReady = db.batch(statements.map(s => db.prepare(s))).catch(e => { schemaReady = null; throw e; });
+  }
+  return schemaReady;
+}
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
   status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 
@@ -139,8 +152,11 @@ export async function onRequest({ request, env, params }) {
       return json({ error: "Admin editing is not configured on this site." }, 404);
     if (path === "/db/status") {                 // is the database there? (no data shown)
       if (!env.DB) return json({ database: false });
-      const t = await env.DB.prepare("SELECT name FROM sqlite_master WHERE type='table'").all();
-      return json({ database: true, tables: t.results.map(r => r.name) });
+      await ensureSchema(env.DB);
+      const t = await env.DB.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE '\\_cf\\_%' ESCAPE '\\' AND name NOT LIKE 'sqlite\\_%' ESCAPE '\\'").all();
+      const tables = {};
+      for (const { name } of t.results) tables[name] = (await env.DB.prepare(`SELECT COUNT(*) AS n FROM "${name}"`).first()).n;
+      return json({ database: true, tables });
     }
     if (path === "/session") return json({ admin: await validToken(env, request), mode: "live" });
     if (path === "/login" && method === "POST") {

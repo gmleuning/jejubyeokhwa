@@ -9,6 +9,8 @@
   // Keep the variables and secrets set in the dashboard when a push redeploys the site
   // (without this, every deploy from GitHub wiped GITHUB_TOKEN and the admin password).
   "keep_vars": true,
+  // Lets the Worker load db/schema.sql as text.
+  "rules": [{ "type": "Text", "globs": ["**/*.sql"], "fallthrough": true }],
   "assets": {
     "directory": "site",
     "binding": "ASSETS",
