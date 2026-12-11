@@ -74,3 +74,19 @@ CREATE TABLE IF NOT EXISTS not_same (
   at TEXT,
   PRIMARY KEY (a, b)
 );
+
+-- Dates the admin gave to photos the camera didn't date (a year, a month, a day or a full time).
+-- A full time is also written into photos.captured, so the photo joins the timeline; this row says where it came from.
+CREATE TABLE IF NOT EXISTS photo_dates (
+  key  TEXT PRIMARY KEY,
+  date TEXT NOT NULL,                        -- 2015, 2015-06, 2015-06-03 or 2015-06-03 14:20:00
+  how  TEXT,                                 -- e.g. "from the file name", "typed by admin"
+  at   TEXT
+);
+
+-- A small fingerprint of each photo's picture (difference hash of the 480 px web copy, 16 hex digits),
+-- made in the admin's browser, for finding the same picture saved twice.
+CREATE TABLE IF NOT EXISTS photo_hash (
+  key   TEXT PRIMARY KEY,
+  dhash TEXT NOT NULL
+);

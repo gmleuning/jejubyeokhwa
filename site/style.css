@@ -145,3 +145,25 @@ h3.tlday { font-size: .9rem; margin: 1.2rem 0 .3rem; border-bottom: 1px solid #d
 .pside { display: flex; gap: .5rem; text-decoration: none; color: inherit; }
 .pside img { width: 160px; aspect-ratio: 4/3; object-fit: cover; background: #eee; flex: none; }
 @media (max-width: 800px) { .pair { grid-template-columns: 1fr; } }
+
+/* review queue, bulk change, location suggestions, undated photos, duplicates (admin) */
+.admintools button { margin-left: .3rem; }
+.card.picked { outline: 4px solid #1a5fb4; outline-offset: -4px; }
+.queue { background: #fff6dc; border: 1px solid #e8d18a; padding: .45rem .6rem; margin-bottom: .5rem; font-size: .9rem; }
+.locsug { border: 1px solid #ddd; padding: .4rem .6rem; margin: .5rem 0; font-size: .85rem; }
+.sug { margin: .3rem 0; }
+.loclist { width: 460px !important; }
+.loclist.onlysug .row.nosug { display: none; }
+.loclist .row.done { background: #eef7ee; }
+.undated section { margin: 1rem 0; }
+.undated.hidedone .urow.has { display: none; }
+.urow { display: flex; gap: .7rem; padding: .45rem 0; border-bottom: 1px solid #eee; }
+.urow img { width: 150px; aspect-ratio: 4/3; object-fit: cover; background: #eee; cursor: zoom-in; flex: none; }
+.urow input { font: inherit; margin: .3rem 0; }
+.sugbtn { margin: .2rem .3rem .2rem 0; font-size: .8rem; }
+.dgroup { padding: .6rem 0; border-bottom: 1px solid #ddd; }
+.dupes { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .6rem; }
+.dtile { margin: 0; font-size: .8rem; }
+.dtile img { width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #eee; cursor: zoom-in; display: block; }
+.dtile.off img { opacity: .35; }
+.dtile small { color: #666; word-break: break-all; }

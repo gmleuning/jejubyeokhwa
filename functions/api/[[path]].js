@@ -77,6 +77,7 @@ const parseTopics = (t) => { try { return JSON.parse(t || "{}"); } catch { retur
 // Year of a photo: from its capture time, else a year in its file name ("2015 - Palm.png").
 function yearOf(p) {
   if (/^\d{4}/.test(p.captured || "")) return +p.captured.slice(0, 4);
+  if (/^\d{4}/.test(p.given_date || "")) return +p.given_date.slice(0, 4);     // a date the admin gave
   const m = String(p.file).match(/(?:^|\D)((?:19|20)\d{2})(?:\D|$)/);
   return m ? +m[1] : null;
 }
@@ -93,8 +94,8 @@ async function murals(db, ids) {
 async function placedPhotos(db, ids, visibleOnly) {   // {mural id: [photo rows]}
   const out = Object.fromEntries(ids.map(id => [id, []]));
   for (const part of chunks(ids, 90)) {
-    const rows = (await db.prepare(`SELECT pl.mural_id AS mural_id, p.* FROM placements pl JOIN photos p ON p.key = pl.photo_key
-      WHERE pl.mural_id IN (${qs(part.length)})${visibleOnly ? " AND p.hidden = 0" : ""}`).bind(...part).all()).results;
+    const rows = (await db.prepare(`SELECT pl.mural_id AS mural_id, p.*, d.date AS given_date FROM placements pl JOIN photos p ON p.key = pl.photo_key
+      LEFT JOIN photo_dates d ON d.key = p.key WHERE pl.mural_id IN (${qs(part.length)})${visibleOnly ? " AND p.hidden = 0" : ""}`).bind(...part).all()).results;
     for (const r of rows) out[r.mural_id].push(r);
   }
   for (const id of ids) out[id].sort(byDate);
@@ -114,7 +115,7 @@ function publicMural(row, photos) {
     status: row.status, artist: row.artist, description: row.description || "", topics: parseTopics(row.topics),
     topics_reviewed: !!row.topics_reviewed, years, photo_count: photos.filter(p => p.kind === "photo").length,
     cover: coverOf(row, photos), edited_at: row.edited_at };
-  const detail = { ...entry, photos: photos.map(p => ({ k: p.key, f: p.file, date: (p.captured || "").slice(0, 10) || null,
+  const detail = { ...entry, photos: photos.map(p => ({ k: p.key, f: p.file, date: (p.captured || "").slice(0, 10) || p.given_date || null,
     year: yearOf(p), kind: p.kind, caption: p.caption || "", credit: p.credit })) };
   return { entry, detail, files: photos.map(p => p.file + "\t" + p.key).join("\n") };
 }
@@ -163,7 +164,8 @@ async function publish(env, ids) {
 }
 
 /* ---------- history and undo ---------- */
-// undo = { del: [[key, mural]], murals: [{id, row|null}], add: [[key, mural, added_at, how]], photos: [{key, hidden, caption}] }
+// undo = { del: [[key, mural]], murals: [{id, row|null}], add: [[key, mural, added_at, how]], photos: [{key, hidden, caption}],
+//          captured: [{key, captured}], dates: [{key, date|null, how, at}] }
 // Applied in that order; a mural with row null was created by the action and is deleted last.
 function undoStatements(db, u) {
   const s = [];
@@ -175,6 +177,9 @@ function undoStatements(db, u) {
   for (const [k, m, at, how] of u.add || [])
     s.push(db.prepare("INSERT OR IGNORE INTO placements (photo_key, mural_id, added_at, how) VALUES (?, ?, ?, ?)").bind(k, m, at ?? null, how ?? null));
   for (const p of u.photos || []) s.push(db.prepare("UPDATE photos SET hidden = ?, caption = ? WHERE key = ?").bind(p.hidden, p.caption ?? null, p.key));
+  for (const p of u.captured || []) s.push(db.prepare("UPDATE photos SET captured = ? WHERE key = ?").bind(p.captured ?? null, p.key));
+  for (const d of u.dates || []) s.push(d.date == null ? db.prepare("DELETE FROM photo_dates WHERE key = ?").bind(d.key)
+    : db.prepare("INSERT OR REPLACE INTO photo_dates (key, date, how, at) VALUES (?, ?, ?, ?)").bind(d.key, d.date, d.how ?? null, d.at ?? null));
   for (const { id, row } of u.murals || []) if (!row) s.push(db.prepare("DELETE FROM murals WHERE id = ?").bind(id));
   return s;
 }
@@ -264,6 +269,156 @@ async function edit(env, id, body) {
   const history = await commit(env, stmts, "edit", [id], { summary: `Edited ${id}: ${changed.join(", ")}` },
     { murals: [{ id, row }], photos: undoPhotos });
   return { changed, history, murals: [id] };
+}
+
+/* ---------- time-saving tools: location from nearby photos, bulk edits, hiding photos, dates ---------- */
+const ms = (s) => Date.parse(String(s).slice(0, 19).replace(" ", "T") + "Z");       // camera time, read as-is
+const stamp = (t) => new Date(t).toISOString().slice(0, 19).replace("T", " ");
+function metres(a, b) {
+  const x = (b.lon - a.lon) * Math.cos(a.lat * Math.PI / 180) * 111320, y = (b.lat - a.lat) * 110540;
+  return Math.hypot(x, y);
+}
+// Where was this mural? Places photographed within 30 minutes of its own photos: a photo's own GPS, or else the
+// location of the mural that photo belongs to. Its own GPS photos come first, then the closest in time.
+async function locate(env, id) {
+  const ph = (await placedPhotos(env.DB, [id], false))[id];
+  const t = ph.filter(p => p.captured).map(p => ms(p.captured)).filter(x => !isNaN(x)).sort((a, b) => a - b);
+  if (!t.length) return { suggestions: [], dated: 0 };
+  const visits = [];                                   // runs of photos less than an hour apart
+  for (const x of t) { const v = visits.at(-1); if (v && x - v[1] < 3600e3) v[1] = x; else visits.push([x, x]); }
+  const W = 30 * 60e3;
+  const res = await env.DB.batch(visits.slice(0, 12).map(([a, b]) => env.DB.prepare(`SELECT p.key, p.file, p.captured,
+      COALESCE(p.lat, mu.lat) AS lat, COALESCE(p.lon, mu.lon) AS lon, p.lat IS NOT NULL AS gps, pl.mural_id AS m, mu.name AS name
+      FROM photos p LEFT JOIN placements pl ON pl.photo_key = p.key LEFT JOIN murals mu ON mu.id = pl.mural_id
+      WHERE p.captured BETWEEN ? AND ? AND (p.lat IS NOT NULL OR (mu.lat IS NOT NULL AND mu.removed_at IS NULL))
+      ORDER BY p.captured LIMIT 400`).bind(stamp(a - W), stamp(b + W))));
+  const near = (x) => { let lo = 0, hi = t.length - 1;      // closest of the mural's own times
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (t[mid] < x) lo = mid + 1; else hi = mid; }
+    return Math.min(Math.abs(t[lo] - x), lo ? Math.abs(t[lo - 1] - x) : Infinity); };
+  const rows = res.flatMap(r => r.results).map(r => ({ ...r, gap: near(ms(r.captured)) / 60e3, own: r.m === id }))
+    .sort((a, b) => (b.own - a.own) || a.gap - b.gap || b.gps - a.gps);
+  const kept = [];
+  for (const r of rows) {
+    if (kept.some(k => metres(k, r) < 25)) continue;
+    kept.push(r); if (kept.length === 5) break;
+  }
+  return { dated: t.length, suggestions: kept.map(r => ({ lat: r.lat, lon: r.lon, gap: Math.round(r.gap * 10) / 10, key: r.key,
+    file: r.file, captured: r.captured, gps: !!r.gps, mural: r.m || null, name: r.name || null, own: r.own })) };
+}
+
+// The same change to many murals: add or take away a topic value, set the status, or mark topics reviewed.
+async function bulk(env, b) {
+  const ids = [...new Set((b.ids || []).map(x => String(x).toUpperCase()))];
+  if (!ids.length || ids.length > 20 || !ids.every(x => ID.test(x))) throw new Bad("send 1 to 20 mural numbers at a time");
+  const field = b.field, value = typeof b.value === "string" ? b.value.trim() : "";
+  if (![...TOPIC_KEYS, "status", "reviewed"].includes(field)) throw new Bad("unknown field");
+  if (field !== "reviewed" && !value) throw new Bad("give a value");
+  if (field === "status" && !STATUSES.includes(value)) throw new Bad("unknown status");
+  const rows = await murals(env.DB, ids), cols = MURAL_COLS.filter(c => c !== "id");
+  const stmts = [], undoM = [], changed = [];
+  for (const id of ids) {
+    const row = rows[id]; if (!row || row.removed_at) continue;
+    const next = { ...row };
+    if (field === "status") next.status = value;
+    else if (field === "reviewed") next.topics_reviewed = 1;
+    else {
+      const t = parseTopics(row.topics), cur = t[field] || [];
+      t[field] = b.remove ? cur.filter(v => v !== value) : (cur.includes(value) ? cur : [...cur, value]);
+      next.topics = JSON.stringify(t);
+    }
+    if (cols.every(c => (next[c] ?? null) === (row[c] ?? null))) continue;
+    next.edited_at = now();
+    stmts.push(env.DB.prepare(`UPDATE murals SET ${cols.map(c => c + " = ?").join(", ")} WHERE id = ?`).bind(...cols.map(c => next[c] ?? null), id));
+    undoM.push({ id, row }); changed.push(id);
+  }
+  if (!changed.length) return { changed: 0, murals: [] };
+  const what = field === "status" ? `status set to ${value}` : field === "reviewed" ? "topics marked reviewed"
+    : `${FIELD_NAMES[field]} “${value}” ${b.remove ? "taken off" : "added"}`;
+  const history = await commit(env, stmts, "bulk", changed, { summary: `${what}: ${changed.join(", ")}` }, { murals: undoM });
+  return { history, murals: changed, changed: changed.length };
+}
+const FIELD_NAMES = { mode: "mode", distinction: "distinction", address: "mode of address", signifiers: "signifier", tags: "tag" };
+
+// Hide or show photos wherever they are placed (for duplicates).
+async function hidePhotos(env, b) {
+  const keys = [...new Set(b.keys || [])];
+  if (!keys.length || keys.length > 90) throw new Bad("send 1 to 90 photos at a time");
+  const hidden = b.hidden ? 1 : 0;
+  const rows = (await env.DB.prepare(`SELECT p.key, p.hidden, p.caption, pl.mural_id AS m FROM photos p
+    LEFT JOIN placements pl ON pl.photo_key = p.key WHERE p.key IN (${qs(keys.length)})`).bind(...keys).all()).results;
+  const todo = rows.filter(r => r.hidden !== hidden);
+  if (!todo.length) return { changed: 0, murals: [] };
+  const ids = [...new Set(todo.map(r => r.m).filter(Boolean))];
+  const history = await commit(env, todo.map(r => env.DB.prepare("UPDATE photos SET hidden = ? WHERE key = ?").bind(hidden, r.key)),
+    "edit", ids, { summary: `${hidden ? "Hid" : "Showed"} ${todo.length} photo${todo.length > 1 ? "s" : ""}${ids.length ? " in " + ids.join(", ") : ""}` },
+    { photos: todo.map(r => ({ key: r.key, hidden: r.hidden, caption: r.caption })) });
+  return { history, murals: ids, changed: todo.length };
+}
+
+// Dates for photos the camera didn't date.
+const DATE_RE = /^(\d{4})(?:-(\d{2})(?:-(\d{2})(?: (\d{2}):(\d{2})(?::(\d{2}))?)?)?)?$/;
+async function undated(env) {
+  const rows = (await env.DB.prepare(`SELECT p.key, p.file, p.src, p.kind, p.hidden, d.date AS given, d.how, pl.mural_id AS m, mu.name AS name, mu.removed_at AS removed
+    FROM photos p LEFT JOIN photo_dates d ON d.key = p.key LEFT JOIN placements pl ON pl.photo_key = p.key
+    LEFT JOIN murals mu ON mu.id = pl.mural_id WHERE p.captured IS NULL ORDER BY pl.mural_id, p.file`).all()).results;
+  // neighbours: the same picture's original (IMG_3819-crop.png -> IMG_3819.JPG), and the dates in the same folder
+  const stem = (f) => String(f).replace(/\.[^.]*$/, "").replace(/\.[^.]*$/, "").replace(/(?:[-_ ]?crop|[-_ ]?edit(?:ed)?|\s*\(\d+\))$/i, "");
+  const folderOf = (src) => String(src || "").split(/[\\/]/).slice(0, -1).join("\\");
+  const stems = [...new Set(rows.map(r => stem(r.file)).filter(x => x.length >= 4))];
+  const originals = {};
+  for (const part of chunks(stems, 90)) {
+    const found = (await env.DB.prepare(`SELECT file, captured FROM photos WHERE captured IS NOT NULL AND
+      (CASE WHEN instr(file, '.') > 0 THEN substr(file, 1, instr(file, '.') - 1) ELSE file END) IN (${qs(part.length)})`).bind(...part).all()).results;
+    for (const f of found) (originals[stem(f.file)] ||= f);
+  }
+  const folders = [...new Set(rows.map(r => folderOf(r.src)).filter(Boolean))], ranges = {};
+  for (const part of chunks(folders, 30)) {
+    const res = await env.DB.batch(part.map(f => env.DB.prepare(`SELECT MIN(captured) AS a, MAX(captured) AS b, COUNT(*) AS n FROM photos
+      WHERE captured IS NOT NULL AND substr(src, 1, ?) = ? AND instr(substr(src, ?), '\\') = 0`).bind(f.length + 1, f + "\\", f.length + 2)));
+    part.forEach((f, i) => { const r = res[i].results[0]; if (r && r.n) ranges[f] = r; });
+  }
+  return { photos: rows.map(r => { const o = originals[stem(r.file)], g = ranges[folderOf(r.src)];
+    return { key: r.key, file: r.file, folder: folderOf(r.src).replace(/\\/g, "/"),
+      kind: r.kind, hidden: !!r.hidden, given: r.given, how: r.how, mural: r.m, name: r.name, removed: !!r.removed,
+      original: o ? { file: o.file, captured: o.captured } : null, inFolder: g ? { from: g.a, to: g.b, n: g.n } : null }; }) };
+}
+// A few photos by key, for the duplicate finder.
+async function photoInfo(env, keys) {
+  if (!keys.length || keys.length > 90) throw new Bad("ask for 1 to 90 photos at a time");
+  const rows = (await env.DB.prepare(`SELECT p.key, p.file, p.captured, p.kind, p.hidden, p.width, p.height, pl.mural_id AS m, mu.name AS name, mu.removed_at AS removed
+    FROM photos p LEFT JOIN placements pl ON pl.photo_key = p.key LEFT JOIN murals mu ON mu.id = pl.mural_id WHERE p.key IN (${qs(keys.length)})`).bind(...keys).all()).results;
+  return { photos: rows.map(r => ({ key: r.key, file: r.file, captured: r.captured, kind: r.kind, hidden: !!r.hidden,
+    size: r.width ? `${r.width}×${r.height}` : null, mural: r.m, name: r.name, removed: !!r.removed })) };
+}
+async function setDates(env, b) {
+  const items = b.items || [];
+  if (!items.length || items.length > 80) throw new Bad("send 1 to 80 photos at a time");
+  for (const it of items) {
+    const m = String(it.date || "").trim().match(DATE_RE);
+    if (!m || +m[1] < 1900 || +m[1] > 2100 || (m[2] && (+m[2] < 1 || +m[2] > 12)) || (m[3] && (+m[3] < 1 || +m[3] > 31)))
+      throw new Bad(`“${it.date}” isn't a date: write 2015, 2015-06, 2015-06-03 or 2015-06-03 14:20`);
+    it.date = m[4] ? `${m[1]}-${m[2]}-${m[3]} ${m[4]}:${m[5]}:${m[6] || "00"}` : m[0];
+  }
+  const keys = items.map(i => i.key);
+  const rows = (await env.DB.prepare(`SELECT p.key, p.captured, d.date, d.how, d.at, pl.mural_id AS m FROM photos p
+    LEFT JOIN photo_dates d ON d.key = p.key LEFT JOIN placements pl ON pl.photo_key = p.key WHERE p.key IN (${qs(keys.length)})`).bind(...keys).all()).results;
+  const by = Object.fromEntries(rows.map(r => [r.key, r]));
+  const stmts = [], u = { captured: [], dates: [] }, ids = new Set(); let n = 0, timed = 0;
+  for (const it of items) {
+    const r = by[it.key]; if (!r || r.captured) continue;       // only photos the camera didn't date
+    if (r.date === it.date) continue;
+    const how = String(it.how || "typed by admin").slice(0, 80), at = now();
+    stmts.push(env.DB.prepare("INSERT OR REPLACE INTO photo_dates (key, date, how, at) VALUES (?, ?, ?, ?)").bind(r.key, it.date, how, at));
+    u.dates.push({ key: r.key, date: r.date ?? null, how: r.how ?? null, at: r.at ?? null });
+    if (it.date.length === 19) { stmts.push(env.DB.prepare("UPDATE photos SET captured = ? WHERE key = ?").bind(it.date, r.key));
+      u.captured.push({ key: r.key, captured: null }); timed++; }
+    if (r.m) ids.add(r.m); n++;
+  }
+  if (!n) return { changed: 0, murals: [] };
+  const list = [...ids].sort();
+  const history = await commit(env, stmts, "dates", list,
+    { summary: `Dated ${n} photo${n > 1 ? "s" : ""}${timed ? ` (${timed} with a full time, now on the timeline)` : ""}${list.length ? " in " + list.join(", ") : ""}` }, u);
+  return { history, murals: list, changed: n, timed };
 }
 
 // Where photos are going: body.target is "new" (with body.name) or a mural number ("4", "M4", "M0004").
@@ -495,6 +650,34 @@ export async function onRequest({ request, env, params }) {
       await env.DB.prepare(body.undo ? "DELETE FROM not_same WHERE a = ? AND b = ?" : "INSERT OR IGNORE INTO not_same (a, b, at) VALUES (?, ?, ?)")
         .bind(...(body.undo ? [a, b] : [a, b, now()])).run();
       return json({ ok: true });
+    }
+    const loc = path.match(/^\/locate\/(M\d{4})$/i);
+    if (loc && method === "GET") return json(await locate(env, loc[1].toUpperCase()));
+    if (path === "/bulk" && method === "POST") return json(await bulk(env, body));
+    if (path === "/photos/hide" && method === "POST") return json(await hidePhotos(env, body));
+    if (path === "/undated" && method === "GET") return json(await undated(env));
+    if (path === "/photos" && method === "GET") return json(await photoInfo(env, (new URL(request.url).searchParams.get("keys") || "").split(",").filter(k => /^[0-9a-f]{20}$/.test(k))));
+    if (path === "/dates" && method === "POST") return json(await setDates(env, body));
+    // fingerprints for the duplicate finder: the web copy itself (same site, so the browser may read its pixels),
+    // the stored fingerprints, and new ones
+    const th = path.match(/^\/thumb\/([0-9a-f]{20})$/);
+    if (th && method === "GET") {
+      const o = env.BUCKET && await env.BUCKET.get(`p/${th[1]}-t.webp`);
+      if (!o) return json({ error: "no web copy" }, 404);
+      return new Response(o.body, { headers: { "content-type": "image/webp", "cache-control": "private, max-age=86400" } });
+    }
+    if (path === "/hashes" && method === "GET") {
+      const rows = (await env.DB.prepare(`SELECT p.key, h.dhash, pl.mural_id AS m FROM photos p LEFT JOIN photo_hash h ON h.key = p.key
+        LEFT JOIN placements pl ON pl.photo_key = p.key`).all()).results;
+      return json({ photos: rows.map(r => [r.key, r.dhash, r.m]) });
+    }
+    if (path === "/hashes" && method === "POST") {
+      const items = (body.items || []).filter(([k, h]) => /^[0-9a-f]{20}$/.test(k) && /^[0-9a-f]{16}$/.test(h));
+      if (items.length > 450) throw new Bad("send at most 450 fingerprints at a time");
+      const stmts = chunks(items, 45).map(part => env.DB.prepare(`INSERT OR REPLACE INTO photo_hash (key, dhash) VALUES ` +
+        part.map(() => "(?, ?)").join(",")).bind(...part.flat()));
+      if (stmts.length) await env.DB.batch(stmts);
+      return json({ written: items.length });
     }
     const u = path.match(/^\/undo\/(\d+)$/);
     if (u && method === "POST") return json(await undo(env, +u[1]));

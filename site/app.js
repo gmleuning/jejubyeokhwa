@@ -3,7 +3,7 @@
 // index, data/m/M0001.json for one mural, data/f/*.json for photo file names). Until the first publish
 // the site reads the old data/murals.json instead.
 // Routes: #/map  #/murals  #/browse?mode=Tourism&q=…  #/topics  #/about  #/m/M0005
-//         admin: #/changes  #/import  #/timeline?at=2016-08-05 16:12:42  #/sames
+//         admin: #/changes  #/import  #/timeline?at=2016-08-05 16:12:42  #/sames  #/locate  #/undated  #/dupes
 "use strict";
 
 let INDEX = [], BY = {}, DETAIL = {}, FILES = null, PARTS = [], UPDATED = null, LEGACY = false;
@@ -119,7 +119,7 @@ function route() {
   view.replaceChildren(); view.scrollTop = 0;
   ({ map: viewMap, murals: viewMurals, browse: viewBrowse, topics: viewTopics, about: viewAbout,
      m: () => viewMural(parts[1]), import: viewImport, changes: viewChanges,
-     timeline: viewTimeline, sames: viewSames }[parts[0]] || viewMap)(q);
+     timeline: viewTimeline, sames: viewSames, locate: viewLocate, undated: viewUndated, dupes: viewDupes }[parts[0]] || viewMap)(q);
 }
 
 function baseMap(node, opts = {}) {
@@ -258,7 +258,18 @@ function viewBrowse(q) {
   }
   const count = el("span", { class: "muted" });
   const grid = el("div", { class: "grid" });
-  wrap.append(el("h1", {}, "Browse"), filters, count, grid);
+  // admin: go through the murals shown one by one, or select some and change them all at once
+  let hitsNow = [], bulkOn = false, anchorI = null;
+  const picked = new Set();
+  const tools = el("span", { class: "admintools" }), bulk = bulkBar(picked, () => hitsNow, () => apply());
+  if (TOKEN && !LEGACY) {
+    const review = el("button", { type: "button", onclick: () => startQueue(hitsNow.map(m => m.id), location.hash) }, "Review these one by one");
+    const bulkBtn = el("button", { type: "button" }, "Select for a bulk change");
+    bulkBtn.onclick = () => { bulkOn = !bulkOn; bulkBtn.textContent = bulkOn ? "Stop selecting" : "Select for a bulk change";
+      if (!bulkOn) picked.clear(); bulk.node.hidden = !bulkOn; anchorI = null; apply(); };
+    tools.append(" ", review, " ", bulkBtn);
+  }
+  wrap.append(el("h1", {}, "Browse"), filters, count, tools, bulk.node, grid);
   view.append(wrap);
   const ticket = TICKET;
   const apply = () => {
@@ -282,7 +293,21 @@ function viewBrowse(q) {
       return true;
     });
     count.textContent = `${hits.length} of ${INDEX.length} murals`;
-    grid.replaceChildren(...hits.map(m => card(m, needle, files(m))));
+    hitsNow = hits;
+    grid.replaceChildren(...hits.map((m, i) => {
+      const c = card(m, needle, files(m));
+      if (bulkOn) {
+        c.classList.toggle("picked", picked.has(m.id));
+        c.onclick = (e) => {
+          e.preventDefault();
+          const on = !picked.has(m.id), [a, b] = e.shiftKey && anchorI != null ? [Math.min(anchorI, i), Math.max(anchorI, i)] : [i, i];
+          for (let k = a; k <= b; k++) { on ? picked.add(hits[k].id) : picked.delete(hits[k].id); grid.children[k].classList.toggle("picked", on); }
+          anchorI = i; bulk.update();
+        };
+      }
+      return c;
+    }));
+    bulk.update();
   };
   search.oninput = apply; Object.values(sel).forEach(s => s.onchange = apply);
   apply();
@@ -390,8 +415,9 @@ async function checkSession() {
 function adminBar() {
   const b = document.getElementById("adminbar");
   b.replaceChildren();
-  if (TOKEN) b.append("Admin mode · ", el("a", { href: "#/browse?admin=noloc" }, "needs location"), " · ",
+  if (TOKEN) b.append("Admin mode · ", el("a", { href: "#/locate" }, "needs location"), " · ",
     el("a", { href: "#/timeline" }, "timeline"), " · ", el("a", { href: "#/sames" }, "possibly the same"), " · ",
+    el("a", { href: "#/dupes" }, "duplicate photos"), " · ", el("a", { href: "#/undated" }, "undated photos"), " · ",
     el("a", { href: "#/changes" }, "changes"), " · ", el("a", { href: "#/import" }, "import"), " · ",
     el("a", { href: "#", onclick: async (e) => { e.preventDefault(); try { await api("POST", "/logout"); } catch {} setToken(null); route(); } }, "log out"));
 }
@@ -649,6 +675,14 @@ function adminMural(d, got, { page, h1, photoBox, chips }) {
   const id = d.id, rec = got.record;
   const side = el("aside", { class: "side" });
   page.append(side);
+  const q = Q.get(), qi = q ? q.ids.indexOf(id) : -1, inQueue = qi >= 0;
+  if (q) side.append(el("div", { class: "queue" }, inQueue
+    ? [el("strong", {}, `Review queue: ${qi + 1} of ${q.ids.length}`), " ",
+       el("button", { type: "button", disabled: qi === 0, onclick: () => queueNext(id, -1) }, "← Previous"), " ",
+       el("button", { type: "button", onclick: () => queueNext(id, 1) }, "Skip →"), " ",
+       el("button", { type: "button", onclick: () => { Q.set(null); go(q.from); } }, "End the queue")]
+    : ["You were going through a review queue. ", el("a", { href: `#/m/${q.ids[q.pos] || q.ids[0]}` }, `Back to it (${(q.pos || 0) + 1} of ${q.ids.length})`), " · ",
+       el("a", { href: "#", onclick: (e) => { e.preventDefault(); Q.set(null); e.target.parentNode.remove(); } }, "end it")]));
   let nameVal = rec.name, cover = rec.cover_key || d.cover, splitting = false, anchor = null, saving = false;
   const tiles = got.photos.map((p, n) => ({ p, n, on: !p.hidden, mark: false, cap: p.caption || "", fig: null, badge: null }));
 
@@ -757,7 +791,7 @@ function adminMural(d, got, { page, h1, photoBox, chips }) {
     let r; try { r = await api("POST", `/mural/${id}/remove`); await afterChange(r.murals); SESS = null; }
     catch (err) { removeBtn.disabled = false; topMsg.textContent = "Not removed: " + err.message; return; }
     toast(`Removed ${id} “${nameVal}”. `, undoButton(r.history, () => { toast("Undone."); go(`#/m/${id}`); }));
-    backToList();
+    inQueue ? queueNext(id, 1) : backToList();
   };
   const into = el("input", { type: "text", placeholder: "M0000", size: 7 });
   const mergeBtn = el("button", { type: "button" }, "Merge");
@@ -819,6 +853,17 @@ function adminMural(d, got, { page, h1, photoBox, chips }) {
   const extraSig = txt("Other signifiers (comma separated)", "");
   const tags = txt("Tags (comma separated; or + beside the tags on the left)", (rec.topics?.tags || []).join(", "));
   if (!rec.topics_reviewed) f.append(el("p", { class: "unrev" }, "These topics are automatic suggestions. Saving marks them reviewed."));
+  const locBox = el("div", { class: "locsug" });
+  if (rec.lat == null) {
+    f.append(locBox);
+    api("GET", `/locate/${id}`).then(r => {
+      if (!r.suggestions.length) { locBox.replaceChildren(el("p", { class: "muted small" }, r.dated
+        ? "No photo with a place was taken within 30 minutes of this mural's photos." : "This mural's photos have no capture times, so nearby photos can't suggest a place.")); return; }
+      locBox.replaceChildren(el("strong", {}, "Location from nearby photos"), ...r.suggestions.map(s => el("div", { class: "sug" },
+        el("button", { type: "button", onclick: () => { lat.value = s.lat.toFixed(6); lon.value = s.lon.toFixed(6); pin(); dirty(); } }, "Use"), " ",
+        `${s.lat.toFixed(5)}, ${s.lon.toFixed(5)}: `, sugText(s))));
+    }).catch(e => locBox.replaceChildren(el("p", { class: "muted small" }, "Couldn't look for nearby photos: " + e.message)));
+  }
   const lat = el("input", { type: "number", step: "any", value: rec.lat ?? "" });
   const lon = el("input", { type: "number", step: "any", value: rec.lon ?? "" });
   f.append(el("label", {}, "Location (latitude, longitude), or click the map"), el("div", { class: "two" }, lat, lon));
@@ -833,7 +878,8 @@ function adminMural(d, got, { page, h1, photoBox, chips }) {
   const msg = el("span", { class: "muted" });
   const unsaved = el("span", { class: "unsaved" });
   f.append(el("div", { class: "savebar" }, el("button", { type: "submit" }, "Save"), " ", unsaved, " ", msg,
-    el("div", { class: "muted small" }, "Enter saves and takes you back. In a text box, Ctrl+Enter.")));
+    el("div", { class: "muted small" }, inQueue ? "Enter saves and opens the next mural in the queue. In a text box, Ctrl+Enter."
+      : "Enter saves and takes you back. In a text box, Ctrl+Enter.")));
 
   const tagList = () => tags.value.split(",").map(s => s.trim()).filter(Boolean);
   const collect = () => {
@@ -874,7 +920,9 @@ function adminMural(d, got, { page, h1, photoBox, chips }) {
   async function save() {
     if (saving) return;
     const body = collect();
-    if (JSON.stringify(body) === initial) { backToList(); return; }
+    const next = () => inQueue ? queueNext(id, 1) : backToList();
+    // in a review queue an unchanged mural is still saved, so suggested topics get marked reviewed
+    if (JSON.stringify(body) === initial && (!inQueue || rec.topics_reviewed)) { next(); return; }
     saving = true; msg.textContent = "Saving…";
     try {
       const r = await api("PUT", `/mural/${id}`, body);
@@ -882,7 +930,7 @@ function adminMural(d, got, { page, h1, photoBox, chips }) {
         await afterChange(r.murals);
         toast("Saved ", el("a", { href: `#/m/${id}` }, `${id} “${body.name}”`), `: ${r.changed.join(", ")}. `, undoButton(r.history, undoneThenReload));
       }
-      backToList();
+      next();
     } catch (err) { saving = false; msg.textContent = "Not saved: " + err.message; }
   }
 
@@ -1113,6 +1161,333 @@ async function viewSames() {
   };
   more.onclick = page;
   page();
+}
+
+/* ---------------- review queue (admin) ---------------- */
+// Browse → "Review these one by one" keeps the murals shown, in order. On a mural page in the queue,
+// Enter saves and opens the next one; at the end you are back at the list.
+const Q = {
+  get() { try { return JSON.parse(store.get("mm_queue") || "null"); } catch { return null; } },
+  set(q) { store.set("mm_queue", q ? JSON.stringify(q) : null); },
+};
+function startQueue(ids, from) { if (!ids.length) return; Q.set({ ids, from, pos: 0 }); go(`#/m/${ids[0]}`); }
+function queueNext(id, step) {
+  const q = Q.get(); if (!q) return backToList();
+  let i = q.ids.indexOf(id); if (i < 0) i = q.pos || 0;
+  let j = i + step;
+  while (j >= 0 && j < q.ids.length && !BY[q.ids[j]]) j += step;     // skip murals removed meanwhile
+  if (j < 0) return;
+  if (j >= q.ids.length) { Q.set(null); toast("That was the last mural in the review queue."); return go(q.from || "#/browse"); }
+  q.pos = j; Q.set(q); go(`#/m/${q.ids[j]}`);
+}
+
+// One Undo for several changes (a bulk change sent in parts): undone newest first.
+function undoMany(hids, then) {
+  const note = el("span", { class: "muted" });
+  const b = el("button", { type: "button", onclick: async () => {
+    b.disabled = true; note.textContent = " Undoing…"; const ids = [];
+    try { for (const h of [...hids].reverse()) ids.push(...(await api("POST", `/undo/${h}`)).murals); }
+    catch (err) { note.textContent = " Stopped: " + err.message; await afterChange(ids); return; }
+    await afterChange(ids); toast("Undone."); if (then) then(); else route();
+  } }, "Undo");
+  return el("span", {}, b, note);
+}
+
+/* ---------------- bulk change in Browse (admin) ---------------- */
+function bulkBar(picked, shown, redraw) {
+  const n = el("strong"), msg = el("span", { class: "muted" });
+  const addOrOff = el("select", {}, el("option", { value: "add" }, "Add"), el("option", { value: "off" }, "Take off"));
+  const field = el("select", {}, ...["mode", "distinction", "address", "signifiers", "tags"].map(f => el("option", { value: f }, FACET_LABELS[f].toLowerCase())));
+  const list = el("datalist", { id: "bulkvals" });
+  const value = el("input", { type: "text", list: "bulkvals", placeholder: "value", size: 18 });
+  const fill = () => { const vals = new Set(VOCAB[field.value] || []); INDEX.forEach(m => (m.topics[field.value] || []).forEach(v => vals.add(v)));
+    list.replaceChildren(...[...vals].sort().map(v => el("option", { value: v }))); };
+  field.onchange = fill; fill();
+  const apply = el("button", { type: "button" }, "Apply");
+  const status = el("select", {}, ...STATUS_LIST.map(s => el("option", { value: s }, s)));
+  const setStatus = el("button", { type: "button" }, "Set status");
+  const reviewed = el("button", { type: "button" }, "Mark topics reviewed");
+  const run = async (op, what) => {
+    const ids = [...picked]; if (!ids.length) { msg.textContent = " Select some murals first."; return; }
+    [apply, setStatus, reviewed].forEach(b => b.disabled = true);
+    const hids = [], touched = []; let changed = 0;
+    try {
+      for (let i = 0; i < ids.length; i += 20) {
+        msg.textContent = ` Changing ${Math.min(i + 20, ids.length)} of ${ids.length}…`;
+        const r = await api("POST", "/bulk", { ids: ids.slice(i, i + 20), ...op });
+        if (r.history) hids.push(r.history); touched.push(...r.murals); changed += r.changed;
+      }
+      msg.textContent = "";
+    } catch (e) { msg.textContent = " Stopped: " + e.message; }
+    [apply, setStatus, reviewed].forEach(b => b.disabled = false);
+    await afterChange(touched);
+    toast(`${what}: ${plural(changed, "mural")} changed${changed < ids.length ? ` (${ids.length - changed} already were)` : ""}. `, hids.length ? undoMany(hids) : "");
+    redraw();
+  };
+  apply.onclick = () => { const v = value.value.trim(); if (!v) { value.focus(); return; }
+    const off = addOrOff.value === "off";
+    run({ field: field.value, value: v, remove: off }, `${FACET_LABELS[field.value]} “${v}” ${off ? "taken off" : "added"}`); };
+  value.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); apply.click(); } };
+  setStatus.onclick = () => run({ field: "status", value: status.value }, `Status set to ${status.value}`);
+  reviewed.onclick = () => run({ field: "reviewed" }, "Topics marked reviewed");
+  const node = el("div", { class: "selbar", hidden: true },
+    n, " · ", el("button", { type: "button", onclick: () => { shown().forEach(m => picked.add(m.id)); redraw(); } }, "Select all shown"), " ",
+    el("button", { type: "button", onclick: () => { picked.clear(); redraw(); } }, "Clear"),
+    el("div", {}, addOrOff, " ", field, " ", value, list, " ", apply, " · ", status, " ", setStatus, " · ", reviewed, msg),
+    el("div", { class: "muted small" }, "Click murals to select them; shift-click for a run. Changes go 20 murals at a time and come with one Undo."));
+  return { node, update: () => { n.textContent = `${plural(picked.size, "mural")} selected`; } };
+}
+const STATUS_LIST = ["unknown", "extant", "altered", "faded", "destroyed"];
+
+/* ---------------- location from nearby photos (admin) ---------------- */
+const minutesText = (g) => g < 1 ? "less than a minute" : plural(Math.round(g), "minute");
+function sugText(s) {
+  if (s.own) return `GPS of its own photo ${s.file}`;
+  const where = s.mural ? el("a", { href: `#/m/${s.mural}` }, `${s.mural} ${s.name}`) : "a photo in no mural";
+  return s.gps ? el("span", {}, `GPS of a photo taken ${minutesText(s.gap)} from this mural's photos (`, where, ")")
+    : el("span", {}, "where ", where, ` is; photographed ${minutesText(s.gap)} from this mural's photos`);
+}
+function viewLocate() {
+  if (!TOKEN) { view.append(el("p", { class: "pad" }, "Log in as admin first.")); return; }
+  const ticket = TICKET;
+  const list = el("div", { class: "list loclist" }), box = el("div", { class: "mapbox" });
+  view.append(el("div", { class: "split" }, list, box));
+  map = baseMap(box); others(map, null, false);
+  let pinNow = null;
+  const show = (s) => { if (!map) return; pinNow ? pinNow.setLatLng([s.lat, s.lon]) : (pinNow = L.marker([s.lat, s.lon]).addTo(map)); map.setView([s.lat, s.lon], 17); };
+  const todo = INDEX.filter(m => m.lat == null);
+  const only = el("input", { type: "checkbox", checked: true });
+  const prog = el("span", { class: "muted" });
+  only.onchange = () => list.classList.toggle("onlysug", only.checked);
+  list.classList.add("onlysug");
+  list.append(el("div", { class: "row muted", style: "cursor:default;display:block" },
+    `${plural(todo.length, "mural")} have no location. Suggestions come from photos taken within 30 minutes of each mural's photos: a photo's own GPS, or else the place of the mural it belongs to. Click a place to see it on the map. `,
+    el("label", {}, only, " Show only murals with a suggestion"), " ", prog));
+  const rows = todo.map(m => {
+    const sug = el("div", { class: "small muted" }, "Looking…");
+    const row = el("div", { class: "row nosug" }, el("a", { href: `#/m/${m.id}` }, el("img", { src: img(m) || "", alt: "", loading: "lazy" })),
+      el("div", {}, el("a", { href: `#/m/${m.id}` }, el("strong", {}, `${m.id} ${m.name}`)), el("small", {}, years(m)), sug));
+    list.append(row); return { m, row, sug };
+  });
+  let next = 0, found = 0, done = 0;
+  const one = async () => {
+    while (next < rows.length && ticket === TICKET) {
+      const { m, row, sug } = rows[next++];
+      let r; try { r = await api("GET", `/locate/${m.id}`); } catch (e) { sug.textContent = "Couldn't look: " + e.message; continue; }
+      done++; prog.textContent = `Checked ${done} of ${rows.length}; ${found} with a suggestion.`;
+      if (!r.suggestions.length) { sug.textContent = r.dated ? "No photo with a place within 30 minutes." : "Its photos have no capture times."; continue; }
+      found++; row.classList.remove("nosug");
+      sug.replaceChildren(...r.suggestions.slice(0, 3).map(s => {
+        const msg = el("span", { class: "muted" });
+        const use = el("button", { type: "button" }, "Use");
+        use.onclick = async () => {
+          use.disabled = true; msg.textContent = " Saving…";
+          try {
+            const x = await api("PUT", `/mural/${m.id}`, { location: { lat: s.lat, lon: s.lon } });
+            await afterChange(x.murals);
+            row.classList.add("done"); show(s);
+            sug.replaceChildren(`Located at ${s.lat.toFixed(5)}, ${s.lon.toFixed(5)}. `, undoButton(x.history, () => route()));
+          } catch (e) { use.disabled = false; msg.textContent = " Not saved: " + e.message; }
+        };
+        return el("div", { class: "sug" }, use, " ", el("a", { href: "#", onclick: (e) => { e.preventDefault(); show(s); } }, `${s.lat.toFixed(5)}, ${s.lon.toFixed(5)}`), ": ", sugText(s), msg);
+      }));
+    }
+  };
+  for (let k = 0; k < 4; k++) one();
+}
+
+/* ---------------- dates for undated photos (admin) ---------------- */
+function dateSuggestions(p) {
+  const out = [], f = p.file, ok = (y, mo, d, h) => +mo >= 1 && +mo <= 12 && +d >= 1 && +d <= 31 && (h == null || +h < 24);
+  let m = f.match(/(?:^|\D)((?:19|20)\d{2})(\d{2})(\d{2})[-_ ]?(\d{2})(\d{2})(\d{2})/);
+  if (m && ok(m[1], m[2], m[3], m[4])) out.push([`${m[1]}-${m[2]}-${m[3]} ${m[4]}:${m[5]}:${m[6]}`, "time in the file name"]);
+  if (p.original) out.push([p.original.captured, `time of ${p.original.file}, the same picture`]);
+  m = f.match(/(?:^|\D)((?:19|20)\d{2})-?(\d{2})-?(\d{2})(?:\D|$)/);
+  if (m && ok(m[1], m[2], m[3]) && !out.some(([v]) => v.startsWith(`${m[1]}-${m[2]}-${m[3]}`))) out.push([`${m[1]}-${m[2]}-${m[3]}`, "date in the file name"]);
+  m = f.match(/(?:^|\D)((?:19|20)\d{2})(?:\D|$)/);
+  if (m && !out.length) out.push([m[1], "year in the file name"]);
+  const g = p.inFolder;
+  if (g && g.from.slice(0, 10) === g.to.slice(0, 10)) out.push([g.from.slice(0, 10), `day the other ${plural(g.n, "photo")} in its folder were taken`]);
+  else if (g && g.from.slice(0, 4) === g.to.slice(0, 4)) out.push([g.from.slice(0, 4), `year the other ${plural(g.n, "photo")} in its folder were taken`]);
+  return out.filter(([v], i) => out.findIndex(([w]) => w === v) === i);
+}
+async function viewUndated() {
+  const wrap = el("div", { class: "pad wide" }); view.append(wrap);
+  if (!TOKEN) { wrap.append(el("p", {}, "Log in as admin first.")); return; }
+  const ticket = TICKET;
+  let r; try { r = await api("GET", "/undated"); } catch (e) { wrap.append(el("p", {}, "Couldn't load: " + e.message)); return; }
+  if (ticket !== TICKET) return;
+  const rows = [];
+  const hideDone = el("input", { type: "checkbox", checked: true });
+  const saveBtn = el("button", { type: "button" }, "Save the dates");
+  const fillBtn = el("button", { type: "button" }, "Fill every empty box with its first suggestion");
+  const msg = el("span", { class: "muted" });
+  const list = el("div", { class: "undated" });
+  wrap.append(el("h1", {}, "Undated photos"),
+    el("p", { class: "muted small" }, `${plural(r.photos.length, "photo")} have no capture time from the camera. Type a year (2015), a month (2015-06), a day (2015-06-03) or a time (2015-06-03 14:20), or use a suggestion. A full time also puts the photo on the timeline. Street-view captures should get the date of the street view, not the day you saved it. Enter saves.`),
+    el("div", { class: "selbar" }, saveBtn, " ", fillBtn, " ", el("label", {}, hideDone, " Hide photos that already have a date"), msg), list);
+  hideDone.onchange = () => list.classList.toggle("hidedone", hideDone.checked);
+  list.classList.add("hidedone");
+  const groups = new Map();
+  for (const p of r.photos) { const g = p.mural ? `${p.mural}` : `~${p.folder}`; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(p); }
+  for (const [g, ps] of groups) {
+    const p0 = ps[0];
+    const sec = el("section", {}, el("h3", {}, p0.mural ? el("a", { href: `#/m/${p0.mural}` }, `${p0.mural} ${p0.name}`) : `Not in any mural · ${p0.folder || "no folder"}`,
+      p0.removed ? el("span", { class: "muted" }, " (removed mural)") : ""));
+    for (const p of ps) {
+      const sugg = dateSuggestions(p);
+      const input = el("input", { type: "text", value: p.given || "", placeholder: "2015-06-03", size: 19 });
+      let how = null;
+      const row = el("div", { class: "urow" + (p.given ? " has" : "") },
+        el("img", { src: pic(p.key, "t"), alt: "", loading: "lazy", onclick: () => openViewer(p.file, [{ d: pic(p.key, "d"), label: p.folder }], 0) }),
+        el("div", {}, el("strong", {}, p.file), p.kind === "reference" ? el("span", { class: "muted" }, " · street-view capture") : "", p.hidden ? el("span", { class: "muted" }, " · hidden") : "",
+          el("br"), el("small", { class: "muted" }, p.folder),
+          p.given ? el("div", { class: "small" }, `Dated ${p.given} (${p.how || "typed"}).`) : "",
+          el("div", {}, input, " ", ...sugg.map(([v, why]) => el("button", { type: "button", class: "sugbtn", title: why,
+            onclick: () => { input.value = v; how = why; input.focus(); } }, `${v} · ${why}`)))));
+      input.oninput = () => { how = null; };
+      input.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); save(); } };
+      rows.push({ p, input, sugg, how: () => how, setHow: (h) => { how = h; } });
+      sec.append(row);
+    }
+    list.append(sec);
+  }
+  fillBtn.onclick = () => { let n = 0; for (const x of rows) if (!x.input.value.trim() && x.sugg.length) { x.input.value = x.sugg[0][0]; x.setHow(x.sugg[0][1]); n++; }
+    msg.textContent = ` Filled ${n}. Check them, then save.`; };
+  saveBtn.onclick = () => save();
+  async function save() {
+    const items = rows.filter(x => x.input.value.trim() && x.input.value.trim() !== (x.p.given || ""))
+      .map(x => ({ key: x.p.key, date: x.input.value.trim(), how: x.how() ? "from the " + x.how() : "typed by admin" }));
+    if (!items.length) { msg.textContent = " Nothing to save."; return; }
+    saveBtn.disabled = true; const hids = [], touched = []; let n = 0, timed = 0;
+    try {
+      for (let i = 0; i < items.length; i += 80) {
+        msg.textContent = ` Saving ${Math.min(i + 80, items.length)} of ${items.length}…`;
+        const x = await api("POST", "/dates", { items: items.slice(i, i + 80) });
+        if (x.history) hids.push(x.history); touched.push(...x.murals); n += x.changed; timed += x.timed || 0;
+      }
+    } catch (e) { saveBtn.disabled = false; msg.textContent = " Stopped: " + e.message; if (!hids.length) return; }
+    await afterChange(touched);
+    toast(`Dated ${plural(n, "photo")}${timed ? ` (${timed} with a full time, now on the timeline)` : ""}. `, undoMany(hids));
+    route();
+  }
+}
+
+/* ---------------- duplicate photos (admin) ---------------- */
+// Each photo gets a fingerprint of its picture (a 64-bit difference hash of the 480 px web copy), made here in
+// the browser once and kept in the database. Photos whose fingerprints differ in only a few bits look alike.
+async function fingerprint(key) {
+  const r = await fetch(`${API}/thumb/${key}`, { headers: { Authorization: "Bearer " + TOKEN } });
+  if (!r.ok) return null;
+  const bmp = await createImageBitmap(await r.blob());
+  const c = fingerprint.c ||= Object.assign(document.createElement("canvas"), { width: 9, height: 8 });
+  const x = c.getContext("2d", { willReadFrequently: true });
+  x.imageSmoothingQuality = "high"; x.drawImage(bmp, 0, 0, 9, 8); bmp.close?.();
+  const px = x.getImageData(0, 0, 9, 8).data, g = (i) => px[i * 4] * .299 + px[i * 4 + 1] * .587 + px[i * 4 + 2] * .114;
+  let hex = "";
+  for (let y = 0; y < 8; y++) { let byte = 0; for (let k = 0; k < 8; k++) byte = (byte << 1) | (g(y * 9 + k) < g(y * 9 + k + 1) ? 1 : 0); hex += byte.toString(16).padStart(2, "0"); }
+  return hex;
+}
+function alikeGroups(rows, most) {             // rows: [key, hex]; groups of keys at most `most` bits apart
+  const n = rows.length, bytes = rows.map(([, h]) => Array.from({ length: 8 }, (_, j) => parseInt(h.slice(j * 2, j * 2 + 2), 16)));
+  const parent = Array.from({ length: n }, (_, i) => i), find = (i) => parent[i] === i ? i : (parent[i] = find(parent[i]));
+  const bits = (v) => { v -= (v >> 1) & 0x55; v = (v & 0x33) + ((v >> 2) & 0x33); return (v + (v >> 4)) & 0x0f; };
+  const dist = (a, b) => { let d = 0; for (let j = 0; j < 8 && d <= most; j++) d += bits(bytes[a][j] ^ bytes[b][j]); return d; };
+  // two fingerprints at most 7 bits apart agree exactly in at least one of their 8 bytes
+  for (let j = 0; j < 8; j++) {
+    const buckets = new Map();
+    for (let i = 0; i < n; i++) { const k = bytes[i][j]; if (!buckets.has(k)) buckets.set(k, []); buckets.get(k).push(i); }
+    for (const b of buckets.values())
+      for (let x = 0; x < b.length; x++) for (let y = x + 1; y < b.length; y++)
+        if (find(b[x]) !== find(b[y]) && dist(b[x], b[y]) <= most) parent[find(b[x])] = find(b[y]);
+  }
+  const out = new Map();
+  for (let i = 0; i < n; i++) { const r = find(i); if (!out.has(r)) out.set(r, []); out.get(r).push(rows[i][0]); }
+  return [...out.values()].filter(g => g.length > 1).sort((a, b) => b.length - a.length);
+}
+async function viewDupes() {
+  const wrap = el("div", { class: "pad wide" }); view.append(wrap);
+  if (!TOKEN) { wrap.append(el("p", {}, "Log in as admin first.")); return; }
+  const ticket = TICKET;
+  let data; try { data = await api("GET", "/hashes"); } catch (e) { wrap.append(el("p", {}, "Couldn't load: " + e.message)); return; }
+  if (ticket !== TICKET) return;
+  const seen = new Set(), all = data.photos.filter(p => !seen.has(p[0]) && seen.add(p[0]));   // a photo placed twice is listed twice
+  const missing = all.filter(p => !p[1]).map(p => p[0]);
+  const head = el("p", {}, `Fingerprints made for ${all.length - missing.length} of ${plural(all.length, "photo")}. `);
+  const bar = el("progress", { max: 1, value: 0, hidden: true, style: "width:100%" });
+  wrap.append(el("h1", {}, "Duplicate photos"),
+    el("p", { class: "muted small" }, "Photos that look alike: the same picture saved twice at different sizes, crops or exports. Choose “Keep only this one” to hide the others (they stay in the database, with Undo)."),
+    head, bar);
+  if (missing.length) {
+    const go1 = el("button", { type: "button" }, `Make the ${plural(missing.length, "missing fingerprint")}`);
+    const stop = el("button", { type: "button", hidden: true }, "Stop");
+    head.append(go1, " ", stop, el("span", { class: "muted small" }, " Each one reads the photo's small web copy; about 13,000 take several minutes. You can stop and carry on later."));
+    let halt = false;
+    stop.onclick = () => { halt = true; };
+    go1.onclick = async () => {
+      go1.disabled = true; stop.hidden = false; bar.hidden = false; bar.max = missing.length; bar.value = 0;
+      let next = 0, failed = 0, buf = [];
+      const flush = async () => { if (!buf.length) return; const send = buf; buf = []; await api("POST", "/hashes", { items: send }); };
+      const worker = async () => {
+        while (next < missing.length && !halt && ticket === TICKET) {
+          const k = missing[next++];
+          try { const h = await fingerprint(k); if (h) buf.push([k, h]); else failed++; } catch { failed++; }
+          bar.value++;
+          if (buf.length >= 400) await flush();
+        }
+      };
+      await Promise.all(Array.from({ length: 6 }, worker));
+      await flush();
+      if (ticket !== TICKET) return;
+      if (failed) toast(`${plural(failed, "photo")} had no readable web copy.`);
+      route();
+    };
+  }
+  const have = all.filter(p => p[1]);
+  if (have.length < 2) return;
+  const most = el("select", {}, ...[[0, "identical"], [2, "nearly identical"], [4, "very alike"], [6, "alike"]]
+    .map(([v, t]) => el("option", { value: v, selected: v === 4 }, `${t} (fingerprints ${v ? `at most ${v} bits` : "the same"})`)));
+  const hideDone = el("input", { type: "checkbox", checked: true });
+  const count = el("p", { class: "muted" }), list = el("div"), more = el("button", { type: "button", hidden: true }, "More");
+  wrap.append(el("p", {}, "How alike: ", most, " ", el("label", {}, hideDone, " Leave out groups where only one photo is still shown")), count, list, more);
+  let groups = [], shown = 0;
+  const info = {};
+  const render = async (g, node) => {
+    const need = g.filter(k => !info[k]);
+    for (let i = 0; i < need.length; i += 90) (await api("GET", "/photos?keys=" + need.slice(i, i + 90).join(","))).photos.forEach(p => info[p.key] = p);
+    const ps = g.map(k => info[k]).filter(Boolean);
+    const visible = ps.filter(p => !p.hidden);
+    if (hideDone.checked && visible.length < 2) { node.remove(); return; }
+    const murals = [...new Set(ps.map(p => p.mural).filter(Boolean))];
+    const act = async (keys, hidden) => {
+      if (!keys.length) return;
+      const r = await api("POST", "/photos/hide", { keys, hidden });
+      keys.forEach(k => info[k].hidden = hidden);
+      await afterChange(r.murals);
+      toast(`${hidden ? "Hid" : "Showed"} ${plural(r.changed, "photo")}. `, undoButton(r.history, () => { keys.forEach(k => info[k].hidden = !hidden); render(g, node); }));
+      render(g, node);
+    };
+    const items = ps.map(p => ({ d: pic(p.key, "d"), label: [p.file, p.mural || "unsorted", p.size].filter(Boolean).join(" · ") }));
+    node.replaceChildren(el("div", { class: "muted small" }, `${plural(ps.length, "photo")}`, murals.length > 1 ? el("span", {}, " · in different murals: ",
+      ...murals.flatMap(m => [el("a", { href: `#/m/${m}` }, m), " "])) : ""),
+      el("div", { class: "dupes" }, ...ps.map((p, i) => el("figure", { class: "dtile" + (p.hidden ? " off" : "") },
+        el("img", { src: pic(p.key, "t"), alt: "", loading: "lazy", onclick: () => openViewer("Alike photos", items, i) }),
+        el("figcaption", {}, p.mural ? el("a", { href: `#/m/${p.mural}` }, `${p.mural} ${p.name || ""}`) : "unsorted", p.removed ? " (removed)" : "", el("br"),
+          el("small", {}, [p.file, p.captured || "undated", p.size].filter(Boolean).join(" · ")), el("br"),
+          el("button", { type: "button", onclick: () => act(ps.filter(o => o.key !== p.key && !o.hidden).map(o => o.key), true) }, "Keep only this one"), " ",
+          el("button", { type: "button", onclick: () => act([p.key], !p.hidden) }, p.hidden ? "Show" : "Hide"))))));
+  };
+  const page = () => {
+    for (const g of groups.slice(shown, shown + 30)) { const node = el("div", { class: "dgroup" }, "…"); list.append(node); render(g, node).catch(e => node.textContent = e.message); }
+    shown += 30; more.hidden = shown >= groups.length;
+  };
+  const find = () => {
+    groups = alikeGroups(have, +most.value); shown = 0; list.replaceChildren();
+    count.textContent = `${plural(groups.length, "group")} of alike photos (${groups.reduce((n, g) => n + g.length, 0)} photos).`;
+    page();
+  };
+  more.onclick = page; most.onchange = find; hideDone.onchange = find;
+  find();
 }
 
 /* ---------------- photo viewer ---------------- */
