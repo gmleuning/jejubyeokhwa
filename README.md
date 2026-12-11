@@ -16,7 +16,7 @@ This README describes the system as it is on 11 December 2026 (afternoon) and th
 |---|---|---|
 | **Photos** | Each photo uploaded once, at a fixed address taken from its content: `p/<key>-t.webp` (480 px) and `p/<key>-d.webp` (1600 px). The web copies keep the photo's metadata: capture time and time offset, GPS, camera make and model, exposure. A photo never moves and is never renamed. | Cloudflare R2 storage bucket `jejubyeokhwa` (public at `https://pub-5bc0dd1388294453b45e00f7a60bc4e5.r2.dev/`) |
 | **Database** | The only master copy of the archive: the murals, the photos and their metadata, and which photo belongs to which mural. A split, merge, removal, caption or rename is one database write and shows at once. | Cloudflare D1 database **`jeju-byeokhwa`** |
-| **Public snapshot** | A JSON copy of the public parts of the database, rewritten by the Worker after every edit. Visitors read this, not the database (see the limits below). | R2, e.g. `data/murals.json` |
+| **Public files** | JSON copies of the public parts of the database (no private notes, no hidden photos). After every edit the Worker rewrites only the murals it touched. Visitors read these, not the database (see the limits below). | R2: `data/index.json` (which parts exist), `data/i/00.json`… (the index, 100 mural numbers per part), `data/m/M0001.json` (one mural and its photos), `data/f/00.json`… (photo file names, for search). The Worker serves them at `/data/…`. |
 | **Worker** | Serves the site, the admin login and the editing API. | Cloudflare Worker `jejubyeokhwa` (`worker/index.js`, `functions/api/[[path]].js`) |
 | **GitHub** | Code only. No archive data, no edit queue, no editing by commits. | this repository |
 | **Original files** | Full-size originals are kept wherever Grant chooses. The site never reads them. | not part of the system |
@@ -25,7 +25,7 @@ This README describes the system as it is on 11 December 2026 (afternoon) and th
 - `murals`: `id` (M0000), `name`, `name_ko`, `lat`, `lon`, `region`, `status`, `artist`, `description`, `notes` (private), `topics` (JSON), `topics_reviewed`, `cover_key`, `removed_at`, `edited_at`.
 - `photos`: `key` (content key), `file` (original file name), `src` (original path, for provenance), `captured`, `offset`, `lat`, `lon`, `make`, `model`, `width`, `height`, `kind`, `caption`, `hidden`.
 - `placements`: `photo_key`, `mural_id`, `added_at`, `how` (e.g. "GPS within 25 m", "Canon, 6.5 min from PXL_…", "admin split"). A photo with no placement is **unsorted**.
-- `history`: one row per admin action (split, merge, remove, restore, edit) so any action can be undone.
+- `history`: one row per admin action (edit, split, merge, remove, restore, undo), holding what is needed to undo it. Admin → *changes* lists them with Undo.
 
 **Sorting happens on the site.** Admin gets an *Unsorted* view of photos with no mural. Matching by time and GPS (for example, the Canon camera records no GPS, so its shots are matched to phone photos taken within 15 minutes) becomes a suggestion shown next to each photo. It is never a filter that silently keeps photos off the site.
 
@@ -45,9 +45,10 @@ This README describes the system as it is on 11 December 2026 (afternoon) and th
 - Live admin (log in with "Admin" at the bottom of any page): edit fields, location and topics; click photos to hide or show them; split photos off into a new or existing mural (stays in split mode for the next group); merge into another mural; remove a mural (one click, with Undo). Maps on mural pages show nearby murals.
 - Data on the site: 762 murals, 6,473 photos (85 murals without a location).
 
-**How it works today (the old design, being replaced)**
-- Site data is the file `site/data/murals.json` in this repository. Every admin edit commits a new version of that file to GitHub, and Cloudflare then redeploys the site. That is why an edit takes one to two minutes to reach visitors, and why two things changing the file at the same moment collide.
-- Edits are also queued in `site/data/edits/` to be replayed onto the M: drive by the old build. Removed murals are listed in `site/data/removed.json` (their numbers are retired and they can be restored).
+**The switch to the database (built 11 December; live once the import and first publish are done)**
+- Admin edits now write to the database, never to GitHub. Each one rewrites the public files of the murals it touched, so it shows within seconds, and each can be undone (right away, or later from Admin → *changes*). Private notes can be edited on the live site; they stay in the database.
+- Until the first publish, visitors still see the old `site/data/murals.json` and its `img/` web copies (the site falls back to it when `data/index.json` is missing). Editing works only after the import.
+- The Worker no longer uses a GitHub token. `GITHUB_TOKEN` can be deleted from the Worker's secrets.
 - Web copies are at `img/<mural number>/<file name>-t.webp` / `-d.webp` in R2. Their metadata was stripped. The site's data knows each photo's day but not its time or GPS; full times and GPS were only in the `mural.json` files on M:.
 
 **Done since the move began**
@@ -57,7 +58,6 @@ This README describes the system as it is on 11 December 2026 (afternoon) and th
 
 **Still to do before the import**
 - About 6,300 Canon photos were never on the site. A run late on 10 December on M: attached 594 of them to 58 murals (nearest mural within 15 minutes) and grouped the other 5,767 into 170 visit folders numbered from M0768. Those numbers clash with the live site's M0768 and M0769, so they are treated as visit groups, not mural numbers.
-- Live-site edits still queued in `site/data/edits/` are not replayed under the new design; they only matter as a record when importing.
 
 **Old tools removed (11 December).** The old design's tools (`build-all.bat`, `start-muralmap.bat`, `accession.bat`, `ingest-check.bat`, `ingest-execute.bat`, `number-clusters.bat`, `repair.bat`, `upload-r2.bat` and the Python build, sort and serve tools behind them) are deleted from this repository; git history keeps them. Copies left on the M: or B: drives still rebuild the site's data from M: and would overwrite edits made on the site, so do not run them there either. `tools/upload_all.py` stays: it defines how photo keys and web copies are made.
 
@@ -70,8 +70,8 @@ Do these one at a time; each one is checked before the next starts.
 1. ~~Finish the photo upload.~~ Done 11 December.
 2. ~~Connect the `jeju-byeokhwa` database.~~ Done 11 December.
 3. ~~Create the tables.~~ Done 11 December (applied by the Worker from `db/schema.sql`).
-4. **Import.** `python tools/build_import.py --out <folder outside this repository>` writes `import.json` and `REPORT.md` (placement rules are in the script's header). Grant reads the report; then, logged in on the live site, Admin → *import* → choose `import.json` → *Import into the database*, then *Check web copies*. Re-running is harmless (rows already there are skipped). Build and run it right before step 5 goes live, so no edit made on the old system is left out.
-5. **Switch the Worker to the database:** every admin action becomes a database write plus a rewrite of the public snapshot; the site reads the snapshot; photo addresses become `p/<key>`. Remove editing by commits and the edit queue. Check that an edit shows on the public site within seconds.
+4. ~~Switch the Worker to the database.~~ Built 11 December: every admin action is a database write plus a rewrite of the touched murals' public files; the site reads those files; photo addresses are `p/<key>`. Editing by commits and the edit queue are gone.
+5. **Import and publish.** `python tools/build_import.py --out <folder outside this repository>` writes `import.json` and `REPORT.md` (placement rules are in the script's header). Grant reads the report; then, logged in on the live site, Admin → *import* → choose `import.json` → *Import into the database*, then *Check web copies*, then *Publish the public files*. Re-running any of them is harmless. Then check that an edit shows on the public site within seconds and that its Undo works.
 6. **Unsorted view in admin**, with time and GPS suggestions shown per photo.
 7. **Add-photos tool** for new material (upload with metadata, add as unsorted). Long runs show a progress bar.
 8. **Retire the old pipeline:** (old tools already deleted) delete `site/data/murals.json`, `site/data/edits/`, `site/data/removed.json`, the old `img/` web copies (once nothing points at them) and this section of the README.

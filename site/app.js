@@ -1,16 +1,29 @@
 // Jeju Byeokhwa — public archive + admin editing.
-// Data: data/murals.json (built by tools/build_site.py, updated by admin saves).
-// Routes: #/map  #/murals  #/browse?mode=Tourism&q=…  #/topics  #/about  #/m/M005
+// Data: the public files the Worker writes from the database (data/index.json, data/i/*.json for the
+// index, data/m/M0001.json for one mural, data/f/*.json for photo file names). Until the first publish
+// the site reads the old data/murals.json instead.
+// Routes: #/map  #/murals  #/browse?mode=Tourism&q=…  #/topics  #/about  #/m/M0005
+//         admin: #/changes  #/import
 "use strict";
 
-let DATA = null, BY = {}, TOKEN = null, MODE = "local", FLASH = null, SPLIT_AGAIN = null;
+let INDEX = [], BY = {}, DETAIL = {}, FILES = null, PARTS = [], UPDATED = null, LEGACY = false;
+let TOKEN = null, FLASH = null, SPLIT_AGAIN = null, TICKET = 0;
 const view = document.getElementById("view");
 const API = "/api";
-// Web photos: served from the R2 bucket on the public site, from site\img on this PC.
-const IMG_BASE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? ""
-  : "https://pub-5bc0dd1388294453b45e00f7a60bc4e5.r2.dev/";
-const px = (p) => (p && p.startsWith("img/")) ? IMG_BASE + p : p;
-function fixPaths(m) { for (const p of [m.cover, ...(m.photos || [])]) if (p) { p.t = px(p.t); p.d = px(p.d); } return m; }
+// Web photos live in the photo storage (R2): p/<key>-t.webp (480 px) and p/<key>-d.webp (1600 px).
+const STORE = "https://pub-5bc0dd1388294453b45e00f7a60bc4e5.r2.dev/";
+const pic = (k, size) => k ? `${STORE}p/${k}-${size}.webp` : null;
+const old = (p) => (p && p.startsWith("img/")) ? STORE + p : p;      // the old web copies (until the first publish)
+
+const FACET_LABELS = { mode: "Mode", distinction: "Distinction", address: "Wall / art address", signifiers: "Signifiers",
+  tags: "Tags", region: "Region (approx.)", status: "Status", years: "Year photographed" };
+const VOCAB = {
+  mode: ["Urban mural village", "Infrastructure", "Industrial", "Tourism"],
+  distinction: ["Non-mural", "Boundary case"],
+  address: ["Unidirectional", "Distributed", "Reflecting", "Transparent", "Auto-representation"],
+  signifiers: ["Haenyeo / Jamsu", "Dol hareubang", "Mulheobeok (water-jar bearer)", "Jeongnang gate", "Horse", "Camellia",
+    "Hallasan", "Oreum", "Sea life", "Whale", "Tangerine", "Cow", "Deer", "Flowers"],
+};
 
 /* ---------------- tiny helpers ---------------- */
 function el(tag, attrs = {}, ...kids) {
@@ -26,10 +39,9 @@ const store = {
   get(k) { try { return sessionStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch {} },
 };
-const img = (m) => (m.photos.find(p => p.kind === "photo") || m.photos[0] || m.cover || {}).t;
+const img = (m) => m.t;
 const years = (m) => m.years.length ? (m.years.length > 1 ? `${m.years[0]}–${m.years.at(-1)}` : String(m.years[0])) : "";
-const located = () => DATA.murals.filter(m => m.lat != null);
-const stemFor = (f) => f.replace(/\.[^.]+$/, "").replace(/[^A-Za-z0-9_-]+/g, "_");
+const located = () => INDEX.filter(m => m.lat != null);
 function facetValues(m, f) {
   if (f === "region") return [m.region || "Location unknown"];
   if (f === "status") return [m.status];
@@ -37,20 +49,65 @@ function facetValues(m, f) {
   return m.topics[f] || [];
 }
 function browseLink(f, v) { return `#/browse?${encodeURIComponent(f)}=${encodeURIComponent(v)}`; }
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 
 /* ---------------- load ---------------- */
+const getJSON = async (u) => { const r = await fetch(u, { cache: "no-cache" }); if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); };
+function setIndex(list) {
+  for (const m of list) { m.t ??= pic(m.cover, "t"); m.d ??= pic(m.cover, "d"); }
+  INDEX = list.sort((a, b) => a.id.localeCompare(b.id));
+  BY = Object.fromEntries(INDEX.map(m => [m.id, m]));
+}
 async function load() {
-  DATA = await (await fetch("data/murals.json", { cache: "no-cache" })).json();
-  DATA.murals.forEach(fixPaths);
-  BY = Object.fromEntries(DATA.murals.map(m => [m.id, m]));
+  const r = await fetch("data/index.json", { cache: "no-cache" });
+  if (!r.ok) return loadLegacy();
+  const man = await r.json();
+  PARTS = man.parts; UPDATED = man.updated; LEGACY = false;
+  const parts = await Promise.all(PARTS.map(p => getJSON(`data/i/${p}.json`)));
+  setIndex(parts.flatMap(p => p.murals));
+}
+async function loadLegacy() {                        // the old single file, until the first publish
+  const d = await getJSON("data/murals.json");
+  LEGACY = true; UPDATED = d.meta.built_at; FILES = {};
+  for (const m of d.murals) {
+    const photos = m.photos.map(p => ({ ...p, t: old(p.t), d: old(p.d) }));
+    const first = photos.find(p => p.kind === "photo") || photos[0];
+    m.t = first ? first.t : old(m.cover?.t); m.d = first ? first.d : old(m.cover?.d);
+    DETAIL[m.id] = { ...m, photos };
+    FILES[m.id] = photos.map(p => [p.f, p.t]);
+    delete m.photos;
+  }
+  setIndex(d.murals);
+}
+async function getDetail(id) {
+  if (DETAIL[id]) return DETAIL[id];
+  const d = await getJSON(`data/m/${id}.json`);
+  d.t = pic(d.cover, "t"); d.d = pic(d.cover, "d");
+  for (const p of d.photos) { p.t = pic(p.k, "t"); p.d = pic(p.k, "d"); }
+  return DETAIL[id] = d;
+}
+async function loadFiles() {                         // photo file names, for Browse's search
+  if (FILES) return;
+  const parts = await Promise.all(PARTS.map(p => getJSON(`data/f/${p}.json`)));
+  FILES = {};
+  for (const part of parts) for (const [id, s] of Object.entries(part))
+    FILES[id] = s ? s.split("\n").map(l => { const [f, k] = l.split("\t"); return [f, pic(k, "t")]; }) : [];
+}
+// After an admin change: read the index again and forget the changed murals' photos.
+async function afterChange(ids) {
+  for (const id of ids || []) { delete DETAIL[id]; }
+  FILES = null;
+  await load();
 }
 TOKEN = store.get("mm_token");
-load().then(async () => { await checkSession(); await freshData(); route(); });
+load().then(async () => { await checkSession(); route(); })
+  .catch(e => view.replaceChildren(el("p", { class: "pad" }, "The archive couldn't load: " + e.message)));
 addEventListener("hashchange", route);
 
 /* ---------------- router ---------------- */
 let map = null;
 function route() {
+  TICKET++;
   const h = location.hash || "#/map";
   const [path, qs] = h.slice(1).split("?");
   const q = new URLSearchParams(qs || "");
@@ -59,7 +116,7 @@ function route() {
   if (map) { map.remove(); map = null; }
   view.replaceChildren(); view.scrollTop = 0;
   ({ map: viewMap, murals: viewMurals, browse: viewBrowse, topics: viewTopics, about: viewAbout,
-     m: () => viewMural(parts[1]), import: viewImport }[parts[0]] || viewMap)(q);
+     m: () => viewMural(parts[1]), import: viewImport, changes: viewChanges }[parts[0]] || viewMap)(q);
 }
 
 function baseMap(node, opts = {}) {
@@ -105,7 +162,7 @@ function viewMap(q) {
       el("div", {}, el("strong", {}, m.name), el("small", {}, [m.id, years(m), m.region].filter(Boolean).join(" · "))));
     list.append(rows[m.id]);
   }
-  const missing = DATA.murals.length - pts.length;
+  const missing = INDEX.length - pts.length;
   list.prepend(el("div", { class: "row muted", style: "cursor:default" },
     `${pts.length} murals on the map. ${missing} more without a location yet are in Browse.`));
   const v = (q.get("v") || "").split(",").map(Number);
@@ -123,15 +180,14 @@ function viewMap(q) {
 }
 let pickHook = null;
 
+
 /* ---------------- Murals (scrolling archive) ---------------- */
 function photoStrips(m, parent) {
   const pics = m.photos;
   if (!pics.length) {
-    if (m.cover) parent.append(el("img", { class: "cover", src: m.cover.d, loading: "lazy", alt: m.name,
-      onclick: () => openViewer(m.name, [{ d: m.cover.d, label: "Cover photo" }], 0) }));
+    if (m.d) parent.append(el("img", { class: "cover", src: m.d, loading: "lazy", alt: m.name,
+      onclick: () => openViewer(m.name, [{ d: m.d, label: "Cover photo" }], 0) }));
     else parent.append(el("p", { class: "muted" }, "No photos published yet."));
-    if (m.photo_count > 0 && m.cover) parent.append(el("p", { class: "muted" },
-      `${m.photo_count} photos in the archive; web copies not built yet.`));
     return;
   }
   const items = pics.map(p => ({ d: p.d, label: [p.date || p.year || "undated",
@@ -151,18 +207,27 @@ function photoStrips(m, parent) {
     }
   }
 }
+// Murals load a few at a time as you scroll, so the page opens at once.
 function viewMurals() {
   const wrap = el("div", { class: "pad" });
-  wrap.append(el("p", { class: "muted" }, `${DATA.murals.length} murals, in catalogue order. Click a title for its page.`));
-  for (const m of DATA.murals) {
-    const a = el("article", { class: "mural", id: m.id });
-    a.append(el("h2", {}, el("a", { href: `#/m/${m.id}` }, m.name)),
-      el("div", { class: "muted" }, [m.id, years(m), m.region].filter(Boolean).join(" · "), " ",
-        m.lat != null ? el("a", { href: `#/map?focus=${m.id}` }, "· on map →") : null));
-    photoStrips(m, a);
-    wrap.append(a);
-  }
-  view.append(wrap);
+  wrap.append(el("p", { class: "muted" }, `${INDEX.length} murals, in catalogue order. Click a title for its page.`));
+  const end = el("div");
+  wrap.append(end); view.append(wrap);
+  let next = 0;
+  const more = () => {
+    for (const m of INDEX.slice(next, next + 12)) {
+      const a = el("article", { class: "mural", id: m.id });
+      a.append(el("h2", {}, el("a", { href: `#/m/${m.id}` }, m.name)),
+        el("div", { class: "muted" }, [m.id, years(m), m.region].filter(Boolean).join(" · "), " ",
+          m.lat != null ? el("a", { href: `#/map?focus=${m.id}` }, "· on map →") : null));
+      wrap.insertBefore(a, end);
+      getDetail(m.id).then(d => photoStrips(d, a)).catch(() => a.append(el("p", { class: "muted" }, "Its photos couldn't load.")));
+    }
+    next += 12;
+    if (next >= INDEX.length) { seen.disconnect(); end.remove(); }
+  };
+  const seen = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) more(); }, { root: view, rootMargin: "1200px" });
+  seen.observe(end);
 }
 
 /* ---------------- Browse ---------------- */
@@ -175,9 +240,9 @@ function viewBrowse(q) {
   const sel = {};
   for (const f of FACETS) {
     const vals = new Map();
-    DATA.murals.forEach(m => facetValues(m, f).forEach(v => vals.set(v, (vals.get(v) || 0) + 1)));
+    INDEX.forEach(m => facetValues(m, f).forEach(v => vals.set(v, (vals.get(v) || 0) + 1)));
     if (!vals.size) continue;
-    const s = el("select", { title: DATA.facets[f] }, el("option", { value: "" }, `${DATA.facets[f]}: all`));
+    const s = el("select", { title: FACET_LABELS[f] }, el("option", { value: "" }, `${FACET_LABELS[f]}: all`));
     [...vals].sort((a, b) => f === "years" ? a[0].localeCompare(b[0]) : b[1] - a[1])
       .forEach(([v, n]) => s.append(el("option", { value: v, selected: q.get(f) === v }, `${v} (${n})`)));
     sel[f] = s; filters.append(s);
@@ -192,15 +257,20 @@ function viewBrowse(q) {
   const grid = el("div", { class: "grid" });
   wrap.append(el("h1", {}, "Browse"), filters, count, grid);
   view.append(wrap);
+  const ticket = TICKET;
   const apply = () => {
     const p = new URLSearchParams();
     if (search.value.trim()) p.set("q", search.value.trim());
     for (const [f, s] of Object.entries(sel)) if (s.value) p.set(f, s.value);
     history.replaceState(null, "", "#/browse" + (p.toString() ? "?" + p : ""));
     const needle = search.value.trim().toLowerCase();
-    const hits = DATA.murals.filter(m => {
+    if (needle && !FILES) {                          // file names load the first time someone searches
+      loadFiles().then(() => { if (ticket === TICKET) apply(); }).catch(() => {});
+    }
+    const files = (m) => (FILES && FILES[m.id]) || [];
+    const hits = INDEX.filter(m => {
       if (needle && !`${m.id} ${m.name} ${m.name_ko || ""} ${m.description} ${m.artist || ""}`.toLowerCase().includes(needle)
-          && !(m.photos || []).some(ph => ph.f.toLowerCase().includes(needle))) return false;
+          && !files(m).some(([f]) => f.toLowerCase().includes(needle))) return false;
       for (const [f, s] of Object.entries(sel)) {
         if (!s.value) continue;
         if (f === "admin") { if (s.value === "noloc" ? m.lat != null : m.topics_reviewed) return false; continue; }
@@ -208,20 +278,20 @@ function viewBrowse(q) {
       }
       return true;
     });
-    count.textContent = `${hits.length} of ${DATA.murals.length} murals`;
-    grid.replaceChildren(...hits.map(m => card(m, needle)));
+    count.textContent = `${hits.length} of ${INDEX.length} murals`;
+    grid.replaceChildren(...hits.map(m => card(m, needle, files(m))));
   };
   search.oninput = apply; Object.values(sel).forEach(s => s.onchange = apply);
   apply();
 }
-function card(m, needle) {
-  const files = needle ? (m.photos || []).filter(ph => ph.f.toLowerCase().includes(needle)) : [];
+function card(m, needle, all) {
+  const files = needle ? all.filter(([f]) => f.toLowerCase().includes(needle)) : [];
   return el("a", { class: "card", href: `#/m/${m.id}` },
-    el("img", { src: (files[0] && files[0].t) || img(m) || "", alt: "", loading: "lazy" }),
+    el("img", { src: (files[0] && files[0][1]) || img(m) || "", alt: "", loading: "lazy" }),
     el("div", {}, el("strong", {}, m.name), el("br"),
       el("small", {}, [m.id, years(m), m.lat == null ? "no location yet" : m.region].filter(Boolean).join(" · ")),
       ...(files.length ? [el("br"), el("small", { class: "muted" },
-        files.slice(0, 3).map(ph => ph.f).join(", ") + (files.length > 3 ? ` and ${files.length - 3} more` : ""))] : [])));
+        files.slice(0, 3).map(([f]) => f).join(", ") + (files.length > 3 ? ` and ${files.length - 3} more` : ""))] : [])));
 }
 
 /* ---------------- Topics ---------------- */
@@ -231,8 +301,8 @@ function viewTopics() {
   const cols = el("div", { class: "topiccols" });
   for (const f of FACETS) {
     const vals = new Map();
-    DATA.murals.forEach(m => facetValues(m, f).forEach(v => vals.set(v, (vals.get(v) || 0) + 1)));
-    const vocab = (DATA.vocab[f] || []);
+    INDEX.forEach(m => facetValues(m, f).forEach(v => vals.set(v, (vals.get(v) || 0) + 1)));
+    const vocab = (VOCAB[f] || []);
     vocab.forEach(v => vals.has(v) || vals.set(v, 0));
     if (!vals.size) continue;
     const ul = el("ul");
@@ -240,10 +310,10 @@ function viewTopics() {
       (vocab.includes(a[0]) && vocab.includes(b[0]) ? vocab.indexOf(a[0]) - vocab.indexOf(b[0]) : b[1] - a[1]));
     for (const [v, n] of order)
       ul.append(el("li", {}, n ? el("a", { href: browseLink(f, v) }, v) : el("span", { class: "muted" }, v), ` (${n})`));
-    cols.append(el("section", {}, el("h2", {}, DATA.facets[f]), ul));
+    cols.append(el("section", {}, el("h2", {}, FACET_LABELS[f]), ul));
   }
-  const unrev = DATA.murals.filter(m => !m.topics_reviewed).length;
-  wrap.append(el("p", { class: "unrev" }, `${unrev} of ${DATA.murals.length} murals have topics that are suggestions, not yet reviewed.`), cols);
+  const unrev = INDEX.filter(m => !m.topics_reviewed).length;
+  wrap.append(el("p", { class: "unrev" }, `${unrev} of ${INDEX.length} murals have topics that are suggestions, not yet reviewed.`), cols);
   view.append(wrap);
 }
 
@@ -253,38 +323,42 @@ function viewAbout() {
     el("h1", {}, "About"),
     el("p", {}, "A public scholarship archive of the murals (byeokhwa, 벽화) of Jeju Island, documented in photographs by Grant Leuning since 2013. Each mural has one entry, and all the photographs of it are kept together across the years they were taken."),
     el("p", {}, "The murals are grouped by four modes — urban mural villages, infrastructure murals, industrial murals and tourism murals — with two further distinctions: non-murals, and boundary cases that belong to more than one mode."),
-    el("p", { class: "muted" }, `Data built ${DATA.meta.built_at || "—"}.`)));
+    el("p", { class: "muted" }, `Data updated ${UPDATED || "—"}.`)));
 }
 
 /* ---------------- One mural ---------------- */
 async function viewMural(id) {
+  const ticket = TICKET;
   const m = BY[id];
-  if (!m) { view.append(el("div", { class: "pad" }, el("p", {}, `No mural ${id}.`))); return; }
+  if (!m) return TOKEN ? removedMural(id) : view.append(el("div", { class: "pad" }, el("p", {}, `No mural ${id}.`)));
+  let d;
+  try { d = await getDetail(id); } catch (e) { d = { ...m, photos: [] }; }
+  if (ticket !== TICKET) return;
   const wrap = el("div", { class: "pad" });
   wrap.append(el("p", { class: "muted" }, el("a", { href: "#/browse" }, "← Browse")),
-    el("h1", {}, m.name, m.name_ko ? el("span", { class: "muted" }, ` · ${m.name_ko}`) : null));
-  if (TOKEN) wrap.append(removeBar(m));
-  if (FLASH && FLASH.id === m.id) { wrap.append(el("p", { class: "flash" }, ...FLASH.msg)); FLASH = null; }
+    el("h1", {}, d.name, d.name_ko ? el("span", { class: "muted" }, ` · ${d.name_ko}`) : null));
+  if (TOKEN) wrap.append(removeBar(d));
+  if (FLASH && FLASH.id === d.id) { wrap.append(el("p", { class: "flash" }, ...FLASH.msg)); FLASH = null; }
   const dl = el("dl", { class: "meta" });
   const row = (k, v) => v && dl.append(el("dt", {}, k), el("dd", {}, v));
-  row("ID", m.id); row("Artist", m.artist); row("Photographed", years(m));
-  row("Region", m.region); row("Status", m.status !== "unknown" ? m.status : null);
-  row("Location", m.lat != null ? el("span", {}, `${m.lat.toFixed(6)}, ${m.lon.toFixed(6)} `,
-    el("a", { href: `#/map?focus=${m.id}` }, "on the map →")) : "not yet located");
+  row("ID", d.id); row("Artist", d.artist); row("Photographed", years(d));
+  row("Region", d.region); row("Status", d.status !== "unknown" ? d.status : null);
+  row("Location", d.lat != null ? el("span", {}, `${d.lat.toFixed(6)}, ${d.lon.toFixed(6)} `,
+    el("a", { href: `#/map?focus=${d.id}` }, "on the map →")) : "not yet located");
   wrap.append(dl);
   const chips = el("div", { class: "chips" });
   for (const f of ["mode", "distinction", "address", "signifiers", "tags"])
-    (m.topics[f] || []).forEach(v => chips.append(el("a", { href: browseLink(f, v), title: DATA.facets[f] }, v)));
-  if (chips.childNodes.length) wrap.append(chips, ...(m.topics_reviewed ? [] : [el("div", { class: "unrev" }, "Topics suggested automatically; not yet reviewed.")]));
-  if (m.description) wrap.append(...m.description.split(/\n{2,}/).map(t => el("p", {}, t)));
-  if (m.lat != null) {
+    (d.topics[f] || []).forEach(v => chips.append(el("a", { href: browseLink(f, v), title: FACET_LABELS[f] }, v)));
+  if (chips.childNodes.length) wrap.append(chips, ...(d.topics_reviewed ? [] : [el("div", { class: "unrev" }, "Topics suggested automatically; not yet reviewed.")]));
+  if (d.description) wrap.append(...d.description.split(/\n{2,}/).map(t => el("p", {}, t)));
+  if (d.lat != null) {
     const mm = el("div", { class: "mm" }); wrap.append(mm);
-    setTimeout(() => { map = baseMap(mm, { scrollWheelZoom: false }); map.setView([m.lat, m.lon], 16);
-      others(map, m.id); L.circleMarker([m.lat, m.lon], dot(true)).addTo(map); }, 0);
+    setTimeout(() => { map = baseMap(mm, { scrollWheelZoom: false }); map.setView([d.lat, d.lon], 16);
+      others(map, d.id); L.circleMarker([d.lat, d.lon], dot(true)).addTo(map); }, 0);
   }
-  photoStrips(m, wrap);
+  photoStrips(d, wrap);
   view.append(wrap);
-  if (TOKEN) editForm(m, wrap);
+  if (TOKEN && !LEGACY) editForm(d, wrap);
 }
 
 /* ---------------- Admin ---------------- */
@@ -297,21 +371,16 @@ async function api(method, path, body) {
   return j;
 }
 function setToken(t) { TOKEN = t; store.set("mm_token", t); adminBar(); }
-async function freshData() {          // live admin: read the newest data, not the copy awaiting redeploy
-  if (!TOKEN || MODE !== "live") return;
-  try { DATA = await api("GET", "/data"); DATA.murals.forEach(fixPaths); BY = Object.fromEntries(DATA.murals.map(m => [m.id, m])); } catch {}
-}
 async function checkSession() {
   if (!TOKEN) return adminBar();
-  try { const s = await api("GET", "/session"); MODE = s.mode || "local"; if (!s.admin) setToken(null); } catch { setToken(null); }
+  try { const s = await api("GET", "/session"); if (!s.admin) setToken(null); } catch { setToken(null); }
   adminBar();
 }
 function adminBar() {
   const b = document.getElementById("adminbar");
   b.replaceChildren();
   if (TOKEN) b.append("Admin mode · ", el("a", { href: "#/browse?admin=noloc" }, "needs location"), " · ",
-    ...(MODE === "live" ? [el("a", { href: "#/import" }, "import"), " · "] : []),
-    ...(MODE === "local" ? [el("a", { href: "/tools/sort.html" }, "sorting desk"), " · "] : []),
+    el("a", { href: "#/changes" }, "changes"), " · ", el("a", { href: "#/import" }, "import"), " · ",
     el("a", { href: "#", onclick: async (e) => { e.preventDefault(); try { await api("POST", "/logout"); } catch {} setToken(null); route(); } }, "log out"));
 }
 document.getElementById("adminlink").onclick = (e) => {
@@ -327,13 +396,41 @@ document.getElementById("loginform").onsubmit = async (e) => {
   msg.textContent = "Checking…";
   try {
     const r = await api("POST", "/login", { password: document.getElementById("pw").value });
-    setToken(r.token); document.getElementById("pw").value = ""; await checkSession(); await freshData();
+    setToken(r.token); document.getElementById("pw").value = ""; await checkSession();
     document.getElementById("login").close(); route();
   } catch (err) {
     msg.textContent = /404|405|Failed to fetch|unknown/i.test(err.message)
       ? "Admin editing isn't available on this copy of the site." : err.message;
   }
 };
+
+// An Undo button for one change (its history number). `then` runs after a successful undo.
+function undoButton(hid, then) {
+  const note = el("span", { class: "muted" });
+  const b = el("button", { type: "button", onclick: async () => {
+    b.disabled = true; note.textContent = " Undoing…";
+    try { const r = await api("POST", `/undo/${hid}`); await afterChange(r.murals); note.textContent = " Undone."; if (then) then(r); }
+    catch (err) { b.disabled = false; note.textContent = " Not undone: " + err.message; }
+  } }, "Undo");
+  return el("span", {}, b, note);
+}
+
+/* Rewrite every public file from the database, 20 murals at a time (after the import, or to repair). */
+async function publishAll(say, bar) {
+  const { ids } = await api("GET", "/publish");
+  bar.max = ids.length; bar.value = 0;
+  for (let i = 0; i < ids.length; i += 20) {
+    const part = ids.slice(i, i + 20);
+    for (let tries = 0; ; tries++) {
+      try { await api("POST", "/publish", { ids: part }); break; }
+      catch (e) { if (tries === 2) { say(`Stopped at ${part[0]}: ${e.message}. Pressing Publish again starts over safely.`); return false; } }
+    }
+    bar.value = i + part.length;
+  }
+  FILES = null; DETAIL = {}; await load();
+  say(`Published ${ids.length} murals. The site now reads the database's copy.`);
+  return true;
+}
 
 /* One-time import into the database: pick import.json (from tools/build_import.py) and it is sent in
    batches; then every photo is checked against the web copies in the photo storage. */
@@ -346,6 +443,7 @@ function viewImport() {
   const file = el("input", { type: "file", accept: ".json,application/json" });
   const go = el("button", { type: "button", disabled: true }, "Import into the database");
   const check = el("button", { type: "button", disabled: true }, "Check web copies");
+  const pub = el("button", { type: "button" }, "Publish the public files");
   let imp = null;
   const say = (t) => { status.textContent += t + "\n"; };
   const dbStatus = async () => { const s = await api("GET", "/db/status"); say("Database now: " + JSON.stringify(s.tables)); };
@@ -373,42 +471,81 @@ function viewImport() {
       }
       say(`${table}: ${imp[table].length} sent, ${written} new rows written.`);
     }
-    await dbStatus(); say("Import finished.");
+    await dbStatus(); say("Import finished. Next: Check web copies, then Publish the public files.");
   };
   check.onclick = async () => {
     check.disabled = true;
-    const have = new Set(); let cursor = null, pages = 0;
+    const have = new Set(); let cursor = null;
     bar.max = imp.photos.length * 2; bar.value = 0;
     do {
       const r = await api("GET", "/storage/list" + (cursor ? "?cursor=" + encodeURIComponent(cursor) : ""));
-      r.keys.forEach(k => have.add(k)); cursor = r.cursor; pages++; bar.value = Math.min(have.size, bar.max);
+      r.keys.forEach(k => have.add(k)); cursor = r.cursor; bar.value = Math.min(have.size, bar.max);
     } while (cursor);
     const missing = imp.photos.filter(p => !have.has(`p/${p.key}-t.webp`) || !have.has(`p/${p.key}-d.webp`));
     say(`Photo storage: ${have.size} files under p/. Photos missing a web copy: ${missing.length}.`);
     missing.slice(0, 50).forEach(p => say("  missing: " + p.key + "  " + p.file));
     check.disabled = false;
   };
+  pub.onclick = async () => { pub.disabled = true; say("Publishing…"); await publishAll(say, bar); pub.disabled = false; };
   wrap.append(el("h1", {}, "Import into the database"),
     el("p", {}, "Choose import.json. Nothing is written until you press Import. Rows already in the database are skipped, so pressing it again is harmless."),
-    el("p", {}, file), el("p", {}, go, " ", check), bar, status);
+    el("p", {}, file), el("p", {}, go, " ", check),
+    el("p", {}, "Publish rewrites the files visitors read, from the database. Every edit does this for its own murals; this button does it for all of them, after the import or as a repair."),
+    el("p", {}, pub), bar, status);
+}
+
+/* Changes: every admin action, newest first, each with Undo. */
+async function viewChanges() {
+  const wrap = el("div", { class: "pad" });
+  view.append(wrap);
+  if (!TOKEN) { wrap.append(el("p", {}, "Log in as admin first.")); return; }
+  wrap.append(el("h1", {}, "Changes"), el("p", { class: "muted" },
+    "Every edit, split, merge and removal, newest first. Undo puts a change back; if the same mural changed again later, undo the later change first."));
+  const list = el("div"); wrap.append(list);
+  const more = el("button", { type: "button" }, "Older changes");
+  let before = 0;
+  const page = async () => {
+    more.disabled = true;
+    let r; try { r = await api("GET", "/history" + (before ? `?before=${before}` : "")); }
+    catch (e) { list.append(el("p", {}, "Couldn't load the changes: " + e.message)); return; }
+    for (const c of r.changes) {
+      const links = c.murals.flatMap(id => [el("a", { href: `#/m/${id}` }, id), " "]);
+      list.append(el("p", {}, el("small", { class: "muted" }, `#${c.id} · ${new Date(c.at).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })} · `), links,
+        c.summary || c.action, " ",
+        c.undone ? el("span", { class: "muted" }, "(undone)") : c.undoable ? undoButton(c.id, () => route()) : null));
+      before = c.id;
+    }
+    if (!r.changes.length && !before) list.append(el("p", { class: "muted" }, "No changes yet."));
+    if (r.changes.length === 50) { more.disabled = false; list.after(more); } else more.remove();
+  };
+  more.onclick = page;
+  page();
+}
+
+/* A removed mural, for admin: what it was, and Restore. */
+async function removedMural(id) {
+  const wrap = el("div", { class: "pad" }); view.append(wrap);
+  let r; try { r = await api("GET", `/mural/${id}`); } catch (e) { wrap.append(el("p", {}, `No mural ${id}.`)); return; }
+  const m = r.record;
+  if (!m.removed_at) { wrap.append(el("p", {}, `${id} is in the database but not yet in the public files. Publish from the Import page.`)); return; }
+  const msg = el("span", { class: "muted" });
+  const btn = el("button", { type: "button", onclick: async () => {
+    btn.disabled = true; msg.textContent = " Restoring…";
+    try { const x = await api("POST", `/mural/${id}/restore`); await afterChange(x.murals); route(); }
+    catch (err) { btn.disabled = false; msg.textContent = " Not restored: " + err.message; }
+  } }, "Restore");
+  wrap.append(el("h1", {}, `${id} “${m.name}”`),
+    el("p", {}, `Removed ${m.removed_at.slice(0, 10)}. It has ${plural(r.photos.length, "photo")}. `, btn, msg));
 }
 
 function removeBar(m) {
-  const live = MODE === "live";
   const msg = el("span", { class: "muted" });
   const btn = el("button", { type: "button", class: "danger", onclick: async () => {
     btn.disabled = true; msg.textContent = " Removing…";
-    try { await api("POST", `/mural/${m.id}/remove`); }
+    let r; try { r = await api("POST", `/mural/${m.id}/remove`); await afterChange(r.murals); }
     catch (err) { btn.disabled = false; msg.textContent = " Not removed: " + err.message; return; }
-    if (live) { DATA.murals = DATA.murals.filter(x => x.id !== m.id); delete BY[m.id]; } else await load();
-    const umsg = el("span", { class: "muted" });
-    const undo = el("button", { type: "button", onclick: async () => {
-      undo.disabled = true; umsg.textContent = " Restoring…";
-      try { await restoreEntry(m.id); go(`#/m/${m.id}`); }
-      catch (err) { undo.disabled = false; umsg.textContent = " Not restored: " + err.message; }
-    } }, "Undo");
     view.replaceChildren(el("div", { class: "pad" }, el("h1", {}, `${m.id} removed`),
-      el("p", {}, `“${m.name}” is off the site. `, undo, umsg),
+      el("p", {}, `“${m.name}” is off the site. `, undoButton(r.history, () => { FLASH = { id: m.id, msg: ["Undone."] }; go(`#/m/${m.id}`); })),
       el("p", {}, el("a", { href: "#/browse" }, "← Browse"))));
   } }, "Remove this mural");
   // Merge: every photo goes to the other mural, and this one is removed (its number retired)
@@ -416,29 +553,11 @@ function removeBar(m) {
   const merge = el("button", { type: "button", onclick: async () => {
     const t = into.value.trim(); if (!t) { into.focus(); return; }
     merge.disabled = true; msg.textContent = " Merging…";
-    let r = null;
-    try {
-      if (m.photos.length || !live) r = await api("POST", `/mural/${m.id}/split`, { all: true, target: t });
-      await api("POST", `/mural/${m.id}/remove`);
-    } catch (err) { merge.disabled = false; msg.textContent = " Not merged: " + err.message; if (!live) await load(); return; }
-    const tid = r ? r.mural : t.toUpperCase();
-    if (live) {
-      DATA.murals = DATA.murals.filter(x => x.id !== m.id); delete BY[m.id];
-      if (r) { const e = fixPaths(r.target); BY[e.id] = e; DATA.murals[DATA.murals.findIndex(x => x.id === e.id)] = e; }
-    } else await load();
-    const moved = r ? r.moved : [];
-    const undo = el("button", { type: "button", onclick: async () => {
-      undo.disabled = true;
-      try {
-        await restoreEntry(m.id);
-        if (moved.length) { const b = await api("POST", `/mural/${tid}/split`, { files: moved, target: m.id });
-          if (live) for (const e of [b.src, b.target]) { fixPaths(e); BY[e.id] = e; DATA.murals[DATA.murals.findIndex(x => x.id === e.id)] = e; }
-          else await load(); }
-        go(`#/m/${m.id}`);
-      } catch (err) { undo.disabled = false; undo.after(" Not undone: " + err.message); }
-    } }, "Undo");
-    FLASH = { id: tid, msg: [`Merged ${m.id} “${m.name}” into this mural (${moved.length} photos moved). `, undo] };
-    go(`#/m/${tid}`);
+    let r; try { r = await api("POST", `/mural/${m.id}/merge`, { target: t }); await afterChange(r.murals); }
+    catch (err) { merge.disabled = false; msg.textContent = " Not merged: " + err.message; return; }
+    FLASH = { id: r.mural, msg: [`Merged ${m.id} “${m.name}” into this mural (${plural(r.moved, "photo")} moved). `,
+      undoButton(r.history, () => { FLASH = { id: m.id, msg: ["Undone."] }; go(`#/m/${m.id}`); })] };
+    go(`#/m/${r.mural}`);
   } }, "Merge");
   into.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); merge.click(); } };
   return el("div", { class: "admintop" }, btn, " · Merge into ", into, " ", merge, msg);
@@ -446,35 +565,22 @@ function removeBar(m) {
 
 function go(h) { if (location.hash === h) route(); else location.hash = h; }   // hashchange does the route
 
-async function restoreEntry(id) {
-  const r = await api("POST", `/mural/${id}/restore`);
-  if (MODE === "live") { const e = fixPaths(r.entry); BY[e.id] = e; DATA.murals.push(e); DATA.murals.sort((a, b) => a.id.localeCompare(b.id)); }
-  else await load();
-}
-
 async function editForm(m, wrap) {
-  let rec, folder;
-  try { const got = await api("GET", `/mural/${m.id}`); rec = got.record; folder = got.folder; }
+  let rec, photos;
+  try { const got = await api("GET", `/mural/${m.id}`); rec = got.record; photos = got.photos; }
   catch (e) { wrap.prepend(el("p", { class: "unrev" }, `Admin: couldn't load ${m.id} for editing (${e.message}).`)); return; }
   const f = el("form", { class: "edit" });
   const txt = (name, label, val, attrs = {}) => { const i = el("input", { type: "text", name, value: val ?? "", ...attrs });
     f.append(el("label", {}, label), i); return i; };
-  f.append(el("strong", {}, `Editing ${m.id}`), el("span", { class: "muted" }, " — saves straight into this mural's mural.json"));
+  f.append(el("strong", {}, `Editing ${m.id}`), el("span", { class: "muted" }, " — saves straight into the database; Undo is under Changes"));
 
   // ---- photos first: click to show / hide; or mark photos to split off
-  const live = MODE === "live";
-  const files = (rec.instances || []).filter(i => !i.duplicate_of).sort((a, b) =>
-    (a.year || 0) - (b.year || 0) || String(a.captured || "").localeCompare(String(b.captured || "")) || a.file.localeCompare(b.file));
-  const tiles = [];                                  // {i, fig, on, mark, cap, was, wasCap}
-  let splitting = false, anchor = null;
+  const tiles = [];                                  // {p, fig, on, mark, cap, was, wasCap, cov}
+  let splitting = false, anchor = null, cover = rec.cover_key || m.cover;
   const ph = el("div", { class: "ph" });
   const info = el("span", { class: "muted" });
-  const sources = (i) => [
-    i.t ? px(i.t) : ["photo", "reference"].includes(i.kind) ? px(`img/${m.id}/${stemFor(i.file)}-t.webp`) : null,
-    !live && folder && /\.(jpe?g|png|webp)$/i.test(i.file)
-      ? `${API}/sort/thumb?folder=${encodeURIComponent(folder)}&file=${encodeURIComponent(i.file)}&t=${encodeURIComponent(TOKEN)}` : null,
-  ].filter(Boolean);
-  const paint = (t) => { t.fig.classList.toggle("off", !t.on); t.fig.classList.toggle("mark", splitting && t.mark); };
+  const paint = (t) => { t.fig.classList.toggle("off", !t.on); t.fig.classList.toggle("mark", splitting && t.mark);
+    t.cov.replaceChildren(t.p.key === cover ? el("strong", {}, "cover") : "make cover"); };
   const count = () => {
     const off = tiles.filter(t => !t.on).length, marked = tiles.filter(t => t.mark).length;
     info.textContent = splitting
@@ -488,19 +594,16 @@ async function editForm(m, wrap) {
     for (let k = a; k <= b; k++) { tiles[k][key] = val; paint(tiles[k]); }
     anchor = n; count();
   };
-  files.forEach((i, n) => {
-    const box = el("div", { class: "pic", title: i.file, onclick: (e) => click(n, e.shiftKey) });
-    const srcs = sources(i);
-    const showNext = () => {
-      const u = srcs.shift();
-      if (u) box.replaceChildren(el("img", { src: u, alt: "", loading: "lazy", onerror: showNext }));
-      else box.replaceChildren(el("div", { class: "nopic" }, i.kind, el("br"), i.file));
-    };
-    showNext();
-    const cap = el("input", { type: "text", value: i.caption || "", placeholder: "caption" });
-    const fig = el("figure", {}, box, el("div", {}, `${i.captured ? i.captured.slice(0, 10) : i.year || "—"} · ${i.kind}`), cap);
-    const t = { i, fig, on: !i.hide, mark: false, cap, was: !!i.hide, wasCap: i.caption || "" };
-    tiles.push(t); paint(t); ph.append(fig);
+  photos.forEach((p, n) => {
+    const where = p.lat != null ? `GPS ${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}` : "no GPS";
+    const box = el("div", { class: "pic", title: [p.file, p.captured, p.camera, where].filter(Boolean).join("\n"), onclick: (e) => click(n, e.shiftKey) },
+      el("img", { src: pic(p.key, "t"), alt: "", loading: "lazy",
+        onerror: (e) => e.target.replaceWith(el("div", { class: "nopic" }, p.kind, el("br"), p.file)) }));
+    const cap = el("input", { type: "text", value: p.caption || "", placeholder: "caption" });
+    const cov = el("a", { href: "#", class: "muted", onclick: (e) => { e.preventDefault(); cover = p.key; tiles.forEach(paint); } });
+    const fig = el("figure", {}, box, el("div", {}, `${p.captured ? p.captured.slice(0, 10) : p.year || "—"} · ${p.kind} · `, cov), cap);
+    const t = { p, fig, on: !p.hidden, mark: false, cap, was: p.hidden, wasCap: p.caption || "", cov };
+    tiles.push(t); ph.append(fig);
   });
 
   const splitBtn = el("button", { type: "button", disabled: tiles.length < 2 }, "Split off photos…");
@@ -522,8 +625,6 @@ async function editForm(m, wrap) {
     tiles.forEach(paint); splitMsg.textContent = ""; count();
   };
   splitBtn.onclick = () => setSplit(true);
-  if (SPLIT_AGAIN === m.id) {               // just split something off: stay in split mode for the next group
-    SPLIT_AGAIN = null; setSplit(true); setTimeout(() => splitBar.scrollIntoView({ block: "start" }), 50); }
   for (const inp of [newName, oldId])                 // Enter here means Split, not Save
     inp.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); splitGo.click(); } };
 
@@ -540,32 +641,26 @@ async function editForm(m, wrap) {
   const desc = el("textarea", { name: "description" }); desc.value = rec.description || "";
   f.append(el("label", {}, "Description (public)"), desc);
   const notes = el("textarea", { name: "notes" }); notes.value = rec.notes || "";
-  if (live) { notes.disabled = true; notes.value = ""; notes.placeholder = "Private notes can only be edited on the local copy (they never leave your drive)."; }
-  f.append(el("label", {}, "Private notes (never published)"), notes);
+  f.append(el("label", {}, "Private notes (kept in the database, never published)"), notes);
 
   const topicInputs = {};
   for (const k of ["mode", "distinction", "address", "signifiers"]) {
     const cur = rec.topics?.[k] || [];
     const box = el("div", { class: "checks" });
-    const vocab = [...new Set([...(DATA.vocab[k] || []), ...cur])];
+    const vocab = [...new Set([...(VOCAB[k] || []), ...cur])];
     topicInputs[k] = vocab.map(v => { const c = el("input", { type: "checkbox", value: v, checked: cur.includes(v) });
       box.append(el("label", {}, c, " ", v)); return c; });
-    f.append(el("label", {}, DATA.facets[k]), box);
+    f.append(el("label", {}, FACET_LABELS[k]), box);
   }
   const extraSig = txt("sig_extra", "Other signifiers (comma separated, added to the list above)", "");
   const tags = txt("tags", "Tags (comma separated)", (rec.topics?.tags || []).join(", "));
-  if (!("topics" in rec) || !m.topics_reviewed)
+  if (!rec.topics_reviewed)
     f.append(el("p", { class: "unrev" }, "These topics are automatic suggestions. Saving marks them reviewed."));
 
-  const loc = rec.location || {};
-  const lat = el("input", { type: "number", step: "any", value: loc.lat ?? "" });
-  const lon = el("input", { type: "number", step: "any", value: loc.lon ?? "" });
+  const lat = el("input", { type: "number", step: "any", value: rec.lat ?? "" });
+  const lon = el("input", { type: "number", step: "any", value: rec.lon ?? "" });
   f.append(el("label", {}, "Location (latitude, longitude) — or click the map below"),
     el("div", { class: "two" }, lat, lon));
-  if (rec.location_suggestion && loc.lat == null)
-    f.append(el("p", { class: "muted" }, `Suggestion: ${rec.location_suggestion.lat}, ${rec.location_suggestion.lon} — `,
-      el("a", { href: "#", onclick: (e) => { e.preventDefault(); lat.value = rec.location_suggestion.lat; lon.value = rec.location_suggestion.lon; pin(); } }, "use it"),
-      el("br"), rec.location_suggestion.basis));
   const pm = el("div", { class: "mm" }); f.append(pm);
   let pmap, pmark;
   const pin = () => { if (!pmap) return; const a = parseFloat(lat.value), b = parseFloat(lon.value);
@@ -578,43 +673,35 @@ async function editForm(m, wrap) {
     for (const [k, boxes] of Object.entries(topicInputs)) topics[k] = boxes.filter(c => c.checked).map(c => c.value);
     topics.signifiers.push(...extraSig.value.split(",").map(s => s.trim()).filter(Boolean));
     topics.tags = tags.value.split(",").map(s => s.trim()).filter(Boolean);
-    const photos = {};
+    const ph = {};
     for (const t of tiles)
-      if (!t.on !== t.was || t.cap.value.trim() !== t.wasCap) photos[t.i.file] = { hide: !t.on, caption: t.cap.value };
+      if (!t.on !== t.was || t.cap.value.trim() !== t.wasCap) ph[t.p.key] = { hidden: !t.on, caption: t.cap.value };
     return { name: name.value, name_ko: nameKo.value, artist: artist.value, status: status.value,
-      description: desc.value, ...(live ? {} : { notes: notes.value }), topics, photos,
+      description: desc.value, notes: notes.value, topics, photos: ph, cover_key: cover || null,
       location: { lat: lat.value, lon: lon.value } };
   };
   const initial = JSON.stringify(collect());
 
   splitGo.onclick = async () => {
     if (JSON.stringify(collect()) !== initial) { splitMsg.textContent = "Save your other changes first: splitting reloads this mural."; return; }
-    const body = { files: tiles.filter(t => t.mark).map(t => t.i.file) };
+    const body = { keys: tiles.filter(t => t.mark).map(t => t.p.key) };
     if (toNew.checked) { body.target = "new"; body.name = newName.value.trim();
       if (!body.name) { splitMsg.textContent = "Give the new mural a name."; newName.focus(); return; } }
     else { body.target = oldId.value.trim();
       if (!body.target) { splitMsg.textContent = "Type the mural's number."; oldId.focus(); return; } }
-    splitGo.disabled = true; splitMsg.textContent = "Moving files…";
+    splitGo.disabled = true; splitMsg.textContent = "Moving photos…";
     try {
       const r = await api("POST", `/mural/${m.id}/split`, body);
-      if (live) {                                   // the site's own copy updates after the redeploy
-        for (const e of [r.src, r.target]) {
-          fixPaths(e); BY[e.id] = e;
-          const k = DATA.murals.findIndex(x => x.id === e.id);
-          k < 0 ? DATA.murals.push(e) : (DATA.murals[k] = e);
-        }
-      } else await load();
-      FLASH = { id: m.id, msg: [`Moved ${r.moved.length} file${r.moved.length === 1 ? "" : "s"} to ${r.new ? "new mural " : ""}`,
-        el("a", { href: `#/m/${r.mural}` }, `${r.mural} “${r.name}”`), `. ${r.left} left here.`,
-        r.skipped.length ? ` ${r.skipped.length} skipped (already in ${r.mural}).` : "",
-        r.missing.length ? ` ${r.missing.length} were listed but not on the drive; their entries moved anyway.` : "",
-        el("br"), el("small", { class: "muted" }, live
-          ? "Everyone sees it once the site redeploys, in a minute or two. The files on M: follow at your next build."
-          : `Undo: ${r.undo_script}`)] };
+      await afterChange(r.murals);
+      FLASH = { id: m.id, msg: [`Moved ${plural(r.moved, "photo")} to ${r.new ? "new mural " : ""}`,
+        el("a", { href: `#/m/${r.mural}` }, `${r.mural} “${r.name}”`), `. ${r.left} left here. `,
+        r.skipped ? `${r.skipped} were already in ${r.mural}. ` : "", undoButton(r.history, () => { FLASH = { id: m.id, msg: ["Undone."] }; route(); })] };
       if (r.left > 1) SPLIT_AGAIN = m.id;
       route();
     } catch (err) { splitGo.disabled = false; splitMsg.textContent = "Not split: " + err.message; }
   };
+  if (SPLIT_AGAIN === m.id) {               // just split something off: stay in split mode for the next group
+    SPLIT_AGAIN = null; setSplit(true); setTimeout(() => splitBar.scrollIntoView({ block: "start" }), 50); }
 
   const msg = el("span", { class: "muted" });
   f.append(el("div", { class: "savebar" }, el("button", { type: "submit" }, "Save"), " ", msg));
@@ -622,13 +709,13 @@ async function editForm(m, wrap) {
     e.preventDefault(); msg.textContent = "Saving…";
     try {
       const r = await api("PUT", `/mural/${m.id}`, collect());
-      const i = DATA.murals.findIndex(x => x.id === m.id);
-      DATA.murals[i] = BY[m.id] = fixPaths(r.mural);
-      msg.textContent = r.changed.length ? `Saved: ${r.changed.join(", ")}` : "Nothing changed.";
-      if (r.changed.length) setTimeout(route, 600);
+      if (!r.changed.length) { msg.textContent = "Nothing changed."; return; }
+      await afterChange(r.murals);
+      FLASH = { id: m.id, msg: [`Saved: ${r.changed.join(", ")}. `, undoButton(r.history, () => { FLASH = { id: m.id, msg: ["Undone."] }; route(); })] };
+      route();
     } catch (err) { msg.textContent = "Not saved: " + err.message; }
   };
-  count();
+  tiles.forEach(paint); count();
   wrap.append(f);
 }
 
