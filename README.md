@@ -59,7 +59,7 @@ This README describes the system as it is on 11 December 2026 (afternoon) and th
 - About 6,300 Canon photos were never on the site. A run late on 10 December on M: attached 594 of them to 58 murals (nearest mural within 15 minutes) and grouped the other 5,767 into 170 visit folders numbered from M0768. Those numbers clash with the live site's M0768 and M0769, so they are treated as visit groups, not mural numbers.
 - Live-site edits still queued in `site/data/edits/` are not replayed under the new design; they only matter as a record when importing.
 
-**Do not run these** (they belong to the old design and rebuild or rewrite the site's data from the M: drive, which would overwrite edits made on the site): `build-all.bat`, `start-muralmap.bat`, `accession.bat`, `ingest-check.bat`, `ingest-execute.bat`, `number-clusters.bat`, `repair.bat`, `upload-r2.bat`, and in `M:\Jeju\Mural Map\_sort_logs`: `attach_and_publish.bat`, `publish_from_M.bat`, `attach_by_time_apply.bat`, `attach_to_site.bat` (the last four are already disabled and only print a message).
+**Old tools removed (11 December).** The old design's tools (`build-all.bat`, `start-muralmap.bat`, `accession.bat`, `ingest-check.bat`, `ingest-execute.bat`, `number-clusters.bat`, `repair.bat`, `upload-r2.bat` and the Python build, sort and serve tools behind them) are deleted from this repository; git history keeps them. Copies left on the M: or B: drives still rebuild the site's data from M: and would overwrite edits made on the site, so do not run them there either. `tools/upload_all.py` stays: it defines how photo keys and web copies are made.
 
 ---
 
@@ -78,7 +78,7 @@ Do these one at a time; each one is checked before the next starts.
 5. **Switch the Worker to the database:** every admin action becomes a database write plus a rewrite of the public snapshot; the site reads the snapshot; photo addresses become `p/<key>`. Remove editing by commits and the edit queue. Check that an edit shows on the public site within seconds.
 6. **Unsorted view in admin**, with time and GPS suggestions shown per photo.
 7. **Add-photos tool** for new material (upload with metadata, add as unsorted). Long runs show a progress bar.
-8. **Retire the old pipeline:** delete the old tools listed above, `site/data/murals.json`, `site/data/edits/`, `site/data/removed.json`, the old `img/` web copies (once nothing points at them) and this section of the README.
+8. **Retire the old pipeline:** (old tools already deleted) delete `site/data/murals.json`, `site/data/edits/`, `site/data/removed.json`, the old `img/` web copies (once nothing points at them) and this section of the README.
 9. **Backups:** a scheduled export of the database to R2. D1 also keeps 7 days of point-in-time recovery on the free plan.
 
 ---

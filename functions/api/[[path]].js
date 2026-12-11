@@ -156,7 +156,10 @@ export async function onRequest({ request, env, params }) {
       const t = await env.DB.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE '\\_cf\\_%' ESCAPE '\\' AND name NOT LIKE 'sqlite\\_%' ESCAPE '\\'").all();
       const tables = {};
       for (const { name } of t.results) tables[name] = (await env.DB.prepare(`SELECT COUNT(*) AS n FROM "${name}"`).first()).n;
-      return json({ database: true, tables });
+      // Is the photo storage connected? Counts the first 1,000 web copies under p/ (no names shown).
+      let storage = false;
+      if (env.BUCKET) { const l = await env.BUCKET.list({ prefix: "p/", limit: 1000 }); storage = { connected: true, first_page: l.objects.length, more: l.truncated }; }
+      return json({ database: true, tables, storage });
     }
     if (path === "/session") return json({ admin: await validToken(env, request), mode: "live" });
     if (path === "/login" && method === "POST") {
