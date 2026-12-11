@@ -139,6 +139,14 @@ function applyToEntry(m, body) {
   return changed;
 }
 
+const IMPORT_COLUMNS = {
+  murals: ["id", "name", "name_ko", "lat", "lon", "region", "status", "artist", "description", "notes", "topics",
+    "topics_reviewed", "cover_key", "removed_at", "edited_at"],
+  photos: ["key", "file", "src", "bytes", "captured", "utc_offset", "lat", "lon", "make", "model", "width", "height",
+    "kind", "caption", "credit", "hidden", "added_at"],
+  placements: ["photo_key", "mural_id", "added_at", "how"],
+};
+
 /* ---------- routes ---------- */
 export async function onRequest({ request, env, params }) {
   const path = "/" + [].concat(params.path || []).join("/");
@@ -160,6 +168,36 @@ export async function onRequest({ request, env, params }) {
       let storage = false;
       if (env.BUCKET) { const l = await env.BUCKET.list({ prefix: "p/", limit: 1000 }); storage = { connected: true, first_page: l.objects.length, more: l.truncated }; }
       return json({ database: true, tables, storage });
+    }
+    // ---- one-time import into the database (admin only). The admin page sends the rows of
+    // import.json (built by tools/build_import.py) in small batches. INSERT OR IGNORE, so sending
+    // a batch twice changes nothing.
+    if (path === "/import" && method === "POST") {
+      if (!(await validToken(env, request))) return json({ error: "Log in first" }, 401);
+      if (!env.DB) return json({ error: "the database is not connected" }, 500);
+      await ensureSchema(env.DB);
+      const { table, rows } = await request.json();
+      const cols = IMPORT_COLUMNS[table];
+      if (!cols) return json({ error: `unknown table ${table}` }, 400);
+      if (!Array.isArray(rows) || rows.length > 600) return json({ error: "send at most 600 rows at a time" }, 400);
+      const per = Math.floor(100 / cols.length);           // D1 allows 100 bound values per statement
+      const stmts = [];
+      for (let i = 0; i < rows.length; i += per) {
+        const part = rows.slice(i, i + per);
+        const sql = `INSERT OR IGNORE INTO ${table} (${cols.join(",")}) VALUES ` +
+          part.map(() => "(" + cols.map(() => "?").join(",") + ")").join(",");
+        stmts.push(env.DB.prepare(sql).bind(...part.flatMap(r => cols.map(c => r[c] ?? null))));
+      }
+      const res = stmts.length ? await env.DB.batch(stmts) : [];
+      return json({ table, sent: rows.length, written: res.reduce((n, r) => n + (r.meta?.changes || 0), 0) });
+    }
+    // ---- which web copies are in the photo storage (admin only), one page of 1,000 at a time
+    if (path === "/storage/list" && method === "GET") {
+      if (!(await validToken(env, request))) return json({ error: "Log in first" }, 401);
+      if (!env.BUCKET) return json({ error: "the photo storage is not connected" }, 500);
+      const cursor = new URL(request.url).searchParams.get("cursor") || undefined;
+      const l = await env.BUCKET.list({ prefix: "p/", limit: 1000, cursor });
+      return json({ keys: l.objects.map(o => o.key), cursor: l.truncated ? l.cursor : null });
     }
     if (path === "/session") return json({ admin: await validToken(env, request), mode: "live" });
     if (path === "/login" && method === "POST") {

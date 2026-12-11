@@ -59,7 +59,7 @@ function route() {
   if (map) { map.remove(); map = null; }
   view.replaceChildren(); view.scrollTop = 0;
   ({ map: viewMap, murals: viewMurals, browse: viewBrowse, topics: viewTopics, about: viewAbout,
-     m: () => viewMural(parts[1]) }[parts[0]] || viewMap)(q);
+     m: () => viewMural(parts[1]), import: viewImport }[parts[0]] || viewMap)(q);
 }
 
 function baseMap(node, opts = {}) {
@@ -310,6 +310,7 @@ function adminBar() {
   const b = document.getElementById("adminbar");
   b.replaceChildren();
   if (TOKEN) b.append("Admin mode · ", el("a", { href: "#/browse?admin=noloc" }, "needs location"), " · ",
+    ...(MODE === "live" ? [el("a", { href: "#/import" }, "import"), " · "] : []),
     ...(MODE === "local" ? [el("a", { href: "/tools/sort.html" }, "sorting desk"), " · "] : []),
     el("a", { href: "#", onclick: async (e) => { e.preventDefault(); try { await api("POST", "/logout"); } catch {} setToken(null); route(); } }, "log out"));
 }
@@ -333,6 +334,64 @@ document.getElementById("loginform").onsubmit = async (e) => {
       ? "Admin editing isn't available on this copy of the site." : err.message;
   }
 };
+
+/* One-time import into the database: pick import.json (from tools/build_import.py) and it is sent in
+   batches; then every photo is checked against the web copies in the photo storage. */
+function viewImport() {
+  const wrap = el("div", { class: "page" });
+  view.append(wrap);
+  if (!TOKEN) { wrap.append(el("p", {}, "Log in as admin first.")); return; }
+  const status = el("pre", { class: "muted" });
+  const bar = el("progress", { max: 1, value: 0, style: "width:100%" });
+  const file = el("input", { type: "file", accept: ".json,application/json" });
+  const go = el("button", { type: "button", disabled: true }, "Import into the database");
+  const check = el("button", { type: "button", disabled: true }, "Check web copies");
+  let imp = null;
+  const say = (t) => { status.textContent += t + "\n"; };
+  const dbStatus = async () => { const s = await api("GET", "/db/status"); say("Database now: " + JSON.stringify(s.tables)); };
+  file.onchange = async () => {
+    status.textContent = "";
+    try { imp = JSON.parse(await file.files[0].text()); }
+    catch (e) { say("That file isn't an import file: " + e.message); return; }
+    say(`Import file built ${imp.built}: ${imp.murals.length} murals, ${imp.photos.length} photos, ${imp.placements.length} placements.`);
+    await dbStatus(); go.disabled = false; check.disabled = false;
+  };
+  go.onclick = async () => {
+    go.disabled = true; file.disabled = true;
+    const total = imp.murals.length + imp.photos.length + imp.placements.length; let done = 0;
+    bar.max = total; bar.value = 0;
+    for (const table of ["murals", "photos", "placements"]) {
+      let written = 0;
+      for (let i = 0; i < imp[table].length; i += 500) {
+        const rows = imp[table].slice(i, i + 500);
+        let r = null;
+        for (let tries = 0; tries < 3 && !r; tries++) {
+          try { r = await api("POST", "/import", { table, rows }); }
+          catch (e) { if (tries === 2) { say(`Stopped at ${table} row ${i}: ${e.message}. Pressing Import again carries on safely.`); go.disabled = false; return; } }
+        }
+        written += r.written; done += rows.length; bar.value = done;
+      }
+      say(`${table}: ${imp[table].length} sent, ${written} new rows written.`);
+    }
+    await dbStatus(); say("Import finished.");
+  };
+  check.onclick = async () => {
+    check.disabled = true;
+    const have = new Set(); let cursor = null, pages = 0;
+    bar.max = imp.photos.length * 2; bar.value = 0;
+    do {
+      const r = await api("GET", "/storage/list" + (cursor ? "?cursor=" + encodeURIComponent(cursor) : ""));
+      r.keys.forEach(k => have.add(k)); cursor = r.cursor; pages++; bar.value = Math.min(have.size, bar.max);
+    } while (cursor);
+    const missing = imp.photos.filter(p => !have.has(`p/${p.key}-t.webp`) || !have.has(`p/${p.key}-d.webp`));
+    say(`Photo storage: ${have.size} files under p/. Photos missing a web copy: ${missing.length}.`);
+    missing.slice(0, 50).forEach(p => say("  missing: " + p.key + "  " + p.file));
+    check.disabled = false;
+  };
+  wrap.append(el("h1", {}, "Import into the database"),
+    el("p", {}, "Choose import.json. Nothing is written until you press Import. Rows already in the database are skipped, so pressing it again is harmless."),
+    el("p", {}, file), el("p", {}, go, " ", check), bar, status);
+}
 
 function removeBar(m) {
   const live = MODE === "live";

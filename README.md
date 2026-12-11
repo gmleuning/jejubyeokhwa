@@ -70,11 +70,7 @@ Do these one at a time; each one is checked before the next starts.
 1. ~~Finish the photo upload.~~ Done 11 December.
 2. ~~Connect the `jeju-byeokhwa` database.~~ Done 11 December.
 3. ~~Create the tables.~~ Done 11 December (applied by the Worker from `db/schema.sql`).
-4. **Import.**
-   - Murals from the current `site/data/murals.json` (all live edits included) and from `removed.json` (as removed rows, so their numbers stay retired and Undo still works).
-   - Photos from `site/data/photos.jsonl`.
-   - Placements: a photo already on the site goes to the mural it is on now (matched by file name and date). The Canon photos from the 10 December run go where that run put them: the 594 to their nearest murals, the 5,767 into one new no-location mural per visit, numbered after the highest number used so far. Anything that cannot be matched is left unsorted, never dropped.
-   - Check counts against the photo list before going on.
+4. **Import.** `python tools/build_import.py --out <folder outside this repository>` writes `import.json` and `REPORT.md` (placement rules are in the script's header). Grant reads the report; then, logged in on the live site, Admin → *import* → choose `import.json` → *Import into the database*, then *Check web copies*. Re-running is harmless (rows already there are skipped). Build and run it right before step 5 goes live, so no edit made on the old system is left out.
 5. **Switch the Worker to the database:** every admin action becomes a database write plus a rewrite of the public snapshot; the site reads the snapshot; photo addresses become `p/<key>`. Remove editing by commits and the edit queue. Check that an edit shows on the public site within seconds.
 6. **Unsorted view in admin**, with time and GPS suggestions shown per photo.
 7. **Add-photos tool** for new material (upload with metadata, add as unsorted). Long runs show a progress bar.

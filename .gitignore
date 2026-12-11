@@ -4,3 +4,7 @@ __pycache__/
 site/img/
 *.bak-*
 site/p/
+
+# import output holds original paths and GPS; never commit it
+jejubyeokhwa-import/
+import.json
