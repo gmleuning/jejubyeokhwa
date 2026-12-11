@@ -65,3 +65,12 @@ CREATE TABLE IF NOT EXISTS history (
   undo     TEXT                              -- JSON: what reverses it
 );
 CREATE INDEX IF NOT EXISTS history_mural ON history (mural_id);
+
+-- Pairs of murals the admin has said are not the same, so "possibly the same" stops suggesting them.
+-- a < b always.
+CREATE TABLE IF NOT EXISTS not_same (
+  a  TEXT NOT NULL,
+  b  TEXT NOT NULL,
+  at TEXT,
+  PRIMARY KEY (a, b)
+);

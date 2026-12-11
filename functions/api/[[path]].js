@@ -266,6 +266,104 @@ async function edit(env, id, body) {
   return { changed, history, murals: [id] };
 }
 
+// Where photos are going: body.target is "new" (with body.name) or a mural number ("4", "M4", "M0004").
+// A new mural's INSERT goes into stmts; u records how to undo it.
+async function resolveTarget(env, body, notId, stmts, u, t) {
+  if (body.target === "new") {
+    const name = String(body.name || "").trim();
+    if (!name) throw new Bad("the new mural needs a name");
+    const max = await env.DB.prepare("SELECT MAX(id) AS id FROM murals").first();
+    const tgt = { id: newIdFrom(max.id || "M0000"), name };
+    stmts.push(env.DB.prepare("INSERT INTO murals (id, name, region, status, topics, topics_reviewed, edited_at) VALUES (?, ?, ?, 'unknown', ?, 0, ?)")
+      .bind(tgt.id, name, region(null, null), JSON.stringify(Object.fromEntries(TOPIC_KEYS.map(k => [k, []]))), t));
+    u.murals.push({ id: tgt.id, row: null });
+    return tgt;
+  }
+  let tid = String(body.target || "").trim().toUpperCase();
+  if (/^M?\d{1,4}$/.test(tid)) tid = "M" + tid.replace(/^M/, "").padStart(4, "0");
+  if (!tid) throw new Bad("type a mural number");
+  if (tid === notId) throw new Bad("that is this mural");
+  const tgt = (await murals(env.DB, [tid]))[tid];
+  if (!tgt) throw new Bad(`no mural ${tid}`);
+  if (tgt.removed_at) throw new Bad(`${tid} is removed; restore it first`);
+  u.murals.push({ id: tgt.id, row: tgt });
+  return tgt;
+}
+
+// Move any photos (from the timeline): each leaves whatever mural it was in, or none, and goes to the target.
+async function place(env, body) {
+  const keys = [...new Set((body.keys || []).map(String))];
+  if (!keys.length) throw new Bad("no photos selected");
+  if (keys.length > 300) throw new Bad("select at most 300 photos at a time");
+  const found = new Set(), cur = [];
+  for (const part of chunks(keys, 90)) {
+    (await env.DB.prepare(`SELECT key FROM photos WHERE key IN (${qs(part.length)})`).bind(...part).all()).results.forEach(r => found.add(r.key));
+    cur.push(...(await env.DB.prepare(`SELECT * FROM placements WHERE photo_key IN (${qs(part.length)})`).bind(...part).all()).results);
+  }
+  if (found.size !== keys.length) throw new Bad(`${keys.length - found.size} of those photos aren't in the database`);
+  const t = now(), stmts = [], u = { del: [], murals: [], add: [], photos: [] };
+  const tgt = await resolveTarget(env, body, null, stmts, u, t);
+  const sources = [...new Set(cur.map(r => r.mural_id))].filter(m => m !== tgt.id).sort();
+  if (sources.length > 19) throw new Bad(`those photos come from ${sources.length} murals; move photos from at most 19 at a time`);
+  const srcRows = await murals(env.DB, sources);
+  for (const s of sources) u.murals.push({ id: s, row: srcRows[s] });
+  const already = new Set(cur.filter(r => r.mural_id === tgt.id).map(r => r.photo_key));
+  for (const s of sources) {
+    const mine = cur.filter(r => r.mural_id === s);
+    for (const part of chunks(mine.map(r => r.photo_key), 90))
+      stmts.push(env.DB.prepare(`DELETE FROM placements WHERE mural_id = ? AND photo_key IN (${qs(part.length)})`).bind(s, ...part));
+    for (const r of mine) u.add.push([r.photo_key, s, r.added_at ?? null, r.how ?? null]);
+    if (srcRows[s]?.cover_key && mine.some(r => r.photo_key === srcRows[s].cover_key))
+      stmts.push(env.DB.prepare("UPDATE murals SET cover_key = NULL WHERE id = ?").bind(s));
+  }
+  const adds = keys.filter(k => !already.has(k));
+  for (const part of chunks(adds, 25))
+    stmts.push(env.DB.prepare("INSERT INTO placements (photo_key, mural_id, added_at, how) VALUES " + part.map(() => "(?, ?, ?, ?)").join(", "))
+      .bind(...part.flatMap(k => [k, tgt.id, t.slice(0, 10), "moved on the timeline"])));
+  adds.forEach(k => u.del.push([k, tgt.id]));
+  const touched = [tgt.id, ...sources];
+  for (const part of chunks(touched, 90))
+    stmts.push(env.DB.prepare(`UPDATE murals SET edited_at = ? WHERE id IN (${qs(part.length)})`).bind(t, ...part));
+  const unsorted = keys.length - new Set(cur.map(r => r.photo_key)).size;
+  const summary = `Moved ${plural(keys.length, "photo")} to ${body.target === "new" ? "new mural " : ""}${tgt.id}` +
+    (sources.length ? ` from ${sources.join(", ")}` : "") + (unsorted ? ` (${unsorted} from unsorted)` : "");
+  const history = await commit(env, stmts, "move", touched, { summary }, u);
+  return { history, murals: touched, mural: tgt.id, name: tgt.name, new: body.target === "new", moved: adds.length, skipped: already.size };
+}
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+
+// Photos in capture order, for the timeline. dir: after (from at/key on), before (up to at/key), around.
+async function timeline(db, q) {
+  const n = Math.min(Math.max(parseInt(q.get("n") || "240", 10) || 240, 1), 400);
+  const at = q.get("at") || "0000", key = q.get("key") || "", dir = q.get("dir") || "after";
+  const cols = `SELECT p.key, p.file, p.captured, p.lat, p.lon, p.kind, p.hidden, p.make, p.model,
+    pl.mural_id AS mural, m.name AS name, m.removed_at AS removed
+    FROM photos p LEFT JOIN placements pl ON pl.photo_key = p.key LEFT JOIN murals m ON m.id = pl.mural_id
+    WHERE p.captured IS NOT NULL AND `;
+  const after = (lim, excl) => db.prepare(cols + `(p.captured > ? OR (p.captured = ? AND p.key ${excl ? ">" : ">="} ?)) ORDER BY p.captured, p.key LIMIT ?`)
+    .bind(at, at, key, lim).all();
+  const before = (lim) => db.prepare(cols + "(p.captured < ? OR (p.captured = ? AND p.key < ?)) ORDER BY p.captured DESC, p.key DESC LIMIT ?")
+    .bind(at, at, key, lim).all();
+  let rows;
+  if (dir === "before") rows = (await before(n)).results.reverse();
+  else if (dir === "around") rows = [...(await before(Math.floor(n / 3))).results.reverse(), ...(await after(n - Math.floor(n / 3))).results];
+  else rows = (await after(n, q.get("excl") === "1")).results;
+  const out = { photos: rows.map(r => ({ k: r.key, f: r.file, c: r.captured, lat: r.lat, lon: r.lon, kind: r.kind, hidden: !!r.hidden,
+    cam: [r.make, r.model].filter(Boolean).join(" "), m: r.mural, name: r.name, removed: !!r.removed })) };
+  if (q.get("count") === "1") out.undated = (await db.prepare("SELECT COUNT(*) AS n FROM photos WHERE captured IS NULL").first()).n;
+  return out;
+}
+// The next (or, with dir=before, the previous) photo from (at, key) in capture order that is in no
+// mural on the site: unplaced, or placed only in removed murals.
+async function nextUnsorted(db, q) {
+  const at = q.get("at") || "0000", key = q.get("key") || "", back = q.get("dir") === "before";
+  const r = await db.prepare(`SELECT p.captured, p.key FROM photos p WHERE p.captured IS NOT NULL AND ` +
+    (back ? "(p.captured < ? OR (p.captured = ? AND p.key < ?))" : "(p.captured > ? OR (p.captured = ? AND p.key > ?))") +
+    ` AND NOT EXISTS (SELECT 1 FROM placements pl JOIN murals m ON m.id = pl.mural_id WHERE pl.photo_key = p.key AND m.removed_at IS NULL)
+    ORDER BY p.captured ${back ? "DESC" : ""}, p.key ${back ? "DESC" : ""} LIMIT 1`).bind(at, at, key).first();
+  return { at: r ? r.captured : null, key: r ? r.key : null };
+}
+
 // Move photos from one mural to another (new or existing). With all=true this is a merge:
 // every photo moves and the first mural is removed.
 async function move(env, id, body, merge) {
@@ -275,26 +373,10 @@ async function move(env, id, body, merge) {
   const keys = merge ? photos.map(p => p.key) : (body.keys || []).filter(k => photos.some(p => p.key === k));
   if (!merge && !keys.length) throw new Bad("no photos marked");
   const t = new Date().toISOString(), stmts = [], u = { del: [], murals: [{ id, row: src }], add: [], photos: [] };
-  let tgt, isNew = body.target === "new";
-  if (isNew) {
-    if (merge) throw new Bad("merge into an existing mural");
-    const name = String(body.name || "").trim();
-    if (!name) throw new Bad("the new mural needs a name");
-    if (keys.length === photos.length) throw new Bad("that is every photo in this mural: rename it instead of splitting");
-    const max = await env.DB.prepare("SELECT MAX(id) AS id FROM murals").first();
-    tgt = { id: newIdFrom(max.id || "M0000"), name };
-    stmts.push(env.DB.prepare("INSERT INTO murals (id, name, region, status, topics, topics_reviewed, edited_at) VALUES (?, ?, ?, 'unknown', ?, 0, ?)")
-      .bind(tgt.id, name, region(null, null), JSON.stringify(Object.fromEntries(TOPIC_KEYS.map(k => [k, []]))), t));
-    u.murals.push({ id: tgt.id, row: null });
-  } else {
-    let tid = String(body.target || "").trim().toUpperCase();
-    if (/^M?\d{1,4}$/.test(tid)) tid = "M" + tid.replace(/^M/, "").padStart(4, "0");
-    if (tid === id) throw new Bad("that is this mural");
-    tgt = (await murals(env.DB, [tid]))[tid];
-    if (!tgt) throw new Bad(`no mural ${tid}`);
-    if (tgt.removed_at) throw new Bad(`${tid} is removed; restore it first`);
-    u.murals.push({ id: tgt.id, row: tgt });
-  }
+  const isNew = body.target === "new";
+  if (isNew && merge) throw new Bad("merge into an existing mural");
+  if (isNew && keys.length === photos.length) throw new Bad("that is every photo in this mural: rename it instead of splitting");
+  const tgt = await resolveTarget(env, body, id, stmts, u, t);
   const already = new Set();
   if (!isNew) for (const part of chunks(keys, 90))
     (await env.DB.prepare(`SELECT photo_key FROM placements WHERE mural_id = ? AND photo_key IN (${qs(part.length)})`)
@@ -393,6 +475,26 @@ export async function onRequest({ request, env, params }) {
       const rows = (await env.DB.prepare("SELECT id, at, action, detail, undo IS NOT NULL AS can FROM history WHERE id < ? ORDER BY id DESC LIMIT 50").bind(before).all()).results;
       const undone = new Set((await env.DB.prepare("SELECT detail FROM history WHERE action = 'undo'").all()).results.map(r => JSON.parse(r.detail).undid));
       return json({ changes: rows.map(r => ({ ...describe(r), undoable: !!r.can && !undone.has(r.id), undone: undone.has(r.id) })) });
+    }
+    if (path === "/timeline" && method === "GET") return json(await timeline(env.DB, new URL(request.url).searchParams));
+    if (path === "/timeline/unsorted" && method === "GET") return json(await nextUnsorted(env.DB, new URL(request.url).searchParams));
+    if (path === "/place" && method === "POST") return json(await place(env, body));
+    // when each mural on the site was photographed, in 10-minute steps ("2016-08-05 16:1"), for "possibly the same"
+    if (path === "/sessions" && method === "GET") {
+      const rows = (await env.DB.prepare(`SELECT pl.mural_id AS m, substr(p.captured, 1, 15) AS b FROM placements pl
+        JOIN photos p ON p.key = pl.photo_key JOIN murals mu ON mu.id = pl.mural_id
+        WHERE p.captured IS NOT NULL AND mu.removed_at IS NULL GROUP BY pl.mural_id, b`).all()).results;
+      const sessions = {};
+      for (const r of rows) (sessions[r.m] ||= []).push(r.b);
+      const notSame = (await env.DB.prepare("SELECT a, b FROM not_same").all()).results.map(r => [r.a, r.b]);
+      return json({ sessions, notSame });
+    }
+    if (path === "/notsame" && method === "POST") {
+      const [a, b] = [String(body.a || "").toUpperCase(), String(body.b || "").toUpperCase()].sort();
+      if (!ID.test(a) || !ID.test(b) || a === b) throw new Bad("two different mural numbers, please");
+      await env.DB.prepare(body.undo ? "DELETE FROM not_same WHERE a = ? AND b = ?" : "INSERT OR IGNORE INTO not_same (a, b, at) VALUES (?, ?, ?)")
+        .bind(...(body.undo ? [a, b] : [a, b, now()])).run();
+      return json({ ok: true });
     }
     const u = path.match(/^\/undo\/(\d+)$/);
     if (u && method === "POST") return json(await undo(env, +u[1]));

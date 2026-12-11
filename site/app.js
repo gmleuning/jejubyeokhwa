@@ -3,11 +3,12 @@
 // index, data/m/M0001.json for one mural, data/f/*.json for photo file names). Until the first publish
 // the site reads the old data/murals.json instead.
 // Routes: #/map  #/murals  #/browse?mode=Tourism&q=…  #/topics  #/about  #/m/M0005
-//         admin: #/changes  #/import
+//         admin: #/changes  #/import  #/timeline?at=2016-08-05 16:12:42  #/sames
 "use strict";
 
 let INDEX = [], BY = {}, DETAIL = {}, FILES = null, PARTS = [], UPDATED = null, LEGACY = false;
-let TOKEN = null, FLASH = null, SPLIT_AGAIN = null, TICKET = 0;
+let TOKEN = null, SPLIT_AGAIN = null, TICKET = 0, LAST_LIST = null;
+let SESS = null, NOTSAME = null;            // admin: when each mural was photographed; pairs marked not the same
 const view = document.getElementById("view");
 const API = "/api";
 // Web photos live in the photo storage (R2): p/<key>-t.webp (480 px) and p/<key>-d.webp (1600 px).
@@ -112,11 +113,13 @@ function route() {
   const [path, qs] = h.slice(1).split("?");
   const q = new URLSearchParams(qs || "");
   const parts = path.split("/").filter(Boolean);
+  if (parts[0] !== "m") LAST_LIST = h;         // where Save takes you back to
   document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.dataset.r === (parts[0] || "map")));
   if (map) { map.remove(); map = null; }
   view.replaceChildren(); view.scrollTop = 0;
   ({ map: viewMap, murals: viewMurals, browse: viewBrowse, topics: viewTopics, about: viewAbout,
-     m: () => viewMural(parts[1]), import: viewImport, changes: viewChanges }[parts[0]] || viewMap)(q);
+     m: () => viewMural(parts[1]), import: viewImport, changes: viewChanges,
+     timeline: viewTimeline, sames: viewSames }[parts[0]] || viewMap)(q);
 }
 
 function baseMap(node, opts = {}) {
@@ -327,38 +330,46 @@ function viewAbout() {
 }
 
 /* ---------------- One mural ---------------- */
+// The photos sit right under the title. For admin those same photos are the editing surface (click to
+// hide or show, or to mark for a split), and the record's fields sit in a column on the right.
+function chipLinks(topics) {
+  const out = [];
+  for (const f of ["mode", "distinction", "address", "signifiers", "tags"])
+    (topics[f] || []).forEach(v => out.push(el("a", { href: browseLink(f, v), title: FACET_LABELS[f] }, v)));
+  return out;
+}
 async function viewMural(id) {
   const ticket = TICKET;
   const m = BY[id];
   if (!m) return TOKEN ? removedMural(id) : view.append(el("div", { class: "pad" }, el("p", {}, `No mural ${id}.`)));
-  let d;
-  try { d = await getDetail(id); } catch (e) { d = { ...m, photos: [] }; }
+  const admin = !!TOKEN && !LEGACY;
+  const [d, got] = await Promise.all([getDetail(id).catch(() => ({ ...m, photos: [] })),
+    admin ? api("GET", `/mural/${id}`).catch(e => ({ error: e.message })) : null]);
   if (ticket !== TICKET) return;
-  const wrap = el("div", { class: "pad" });
-  wrap.append(el("p", { class: "muted" }, el("a", { href: "#/browse" }, "← Browse")),
-    el("h1", {}, d.name, d.name_ko ? el("span", { class: "muted" }, ` · ${d.name_ko}`) : null));
-  if (TOKEN) wrap.append(removeBar(d));
-  if (FLASH && FLASH.id === d.id) { wrap.append(el("p", { class: "flash" }, ...FLASH.msg)); FLASH = null; }
+  const main = el("div", { class: "mmain" });
+  const page = el("div", { class: "mpage" + (admin ? " admin" : "") }, main);
+  const h1 = el("h1", {}, d.name, d.name_ko ? el("span", { class: "muted" }, ` · ${d.name_ko}`) : null);
+  const photoBox = el("div", { class: "photos" });
+  main.append(el("p", { class: "muted" }, el("a", { href: "#/browse" }, "← Browse")), h1, photoBox);
   const dl = el("dl", { class: "meta" });
   const row = (k, v) => v && dl.append(el("dt", {}, k), el("dd", {}, v));
   row("ID", d.id); row("Artist", d.artist); row("Photographed", years(d));
   row("Region", d.region); row("Status", d.status !== "unknown" ? d.status : null);
   row("Location", d.lat != null ? el("span", {}, `${d.lat.toFixed(6)}, ${d.lon.toFixed(6)} `,
     el("a", { href: `#/map?focus=${d.id}` }, "on the map →")) : "not yet located");
-  wrap.append(dl);
-  const chips = el("div", { class: "chips" });
-  for (const f of ["mode", "distinction", "address", "signifiers", "tags"])
-    (d.topics[f] || []).forEach(v => chips.append(el("a", { href: browseLink(f, v), title: FACET_LABELS[f] }, v)));
-  if (chips.childNodes.length) wrap.append(chips, ...(d.topics_reviewed ? [] : [el("div", { class: "unrev" }, "Topics suggested automatically; not yet reviewed.")]));
-  if (d.description) wrap.append(...d.description.split(/\n{2,}/).map(t => el("p", {}, t)));
+  const chips = el("div", { class: "chips" }, ...chipLinks(d.topics));
+  main.append(dl, chips);
+  if (!d.topics_reviewed && chips.childNodes.length) main.append(el("div", { class: "unrev" }, "Topics suggested automatically; not yet reviewed."));
+  if (d.description) main.append(...d.description.split(/\n{2,}/).map(t => el("p", {}, t)));
+  view.append(page);
+  if (admin && got && got.record) return adminMural(d, got, { page, h1, photoBox, chips });
+  if (admin && got && got.error) main.prepend(el("p", { class: "unrev" }, `Admin: couldn't load ${id} for editing (${got.error}).`));
+  photoStrips(d, photoBox);
   if (d.lat != null) {
-    const mm = el("div", { class: "mm" }); wrap.append(mm);
+    const mm = el("div", { class: "mm" }); main.append(mm);
     setTimeout(() => { map = baseMap(mm, { scrollWheelZoom: false }); map.setView([d.lat, d.lon], 16);
       others(map, d.id); L.circleMarker([d.lat, d.lon], dot(true)).addTo(map); }, 0);
   }
-  photoStrips(d, wrap);
-  view.append(wrap);
-  if (TOKEN && !LEGACY) editForm(d, wrap);
 }
 
 /* ---------------- Admin ---------------- */
@@ -380,6 +391,7 @@ function adminBar() {
   const b = document.getElementById("adminbar");
   b.replaceChildren();
   if (TOKEN) b.append("Admin mode · ", el("a", { href: "#/browse?admin=noloc" }, "needs location"), " · ",
+    el("a", { href: "#/timeline" }, "timeline"), " · ", el("a", { href: "#/sames" }, "possibly the same"), " · ",
     el("a", { href: "#/changes" }, "changes"), " · ", el("a", { href: "#/import" }, "import"), " · ",
     el("a", { href: "#", onclick: async (e) => { e.preventDefault(); try { await api("POST", "/logout"); } catch {} setToken(null); route(); } }, "log out"));
 }
@@ -538,75 +550,180 @@ async function removedMural(id) {
     el("p", {}, `Removed ${m.removed_at.slice(0, 10)}. It has ${plural(r.photos.length, "photo")}. `, btn, msg));
 }
 
-function removeBar(m) {
-  const msg = el("span", { class: "muted" });
-  const btn = el("button", { type: "button", class: "danger", onclick: async () => {
-    btn.disabled = true; msg.textContent = " Removing…";
-    let r; try { r = await api("POST", `/mural/${m.id}/remove`); await afterChange(r.murals); }
-    catch (err) { btn.disabled = false; msg.textContent = " Not removed: " + err.message; return; }
-    view.replaceChildren(el("div", { class: "pad" }, el("h1", {}, `${m.id} removed`),
-      el("p", {}, `“${m.name}” is off the site. `, undoButton(r.history, () => { FLASH = { id: m.id, msg: ["Undone."] }; go(`#/m/${m.id}`); })),
-      el("p", {}, el("a", { href: "#/browse" }, "← Browse"))));
-  } }, "Remove this mural");
-  // Merge: every photo goes to the other mural, and this one is removed (its number retired)
-  const into = el("input", { type: "text", placeholder: "M0000", size: 7 });
-  const merge = el("button", { type: "button", onclick: async () => {
-    const t = into.value.trim(); if (!t) { into.focus(); return; }
-    merge.disabled = true; msg.textContent = " Merging…";
-    let r; try { r = await api("POST", `/mural/${m.id}/merge`, { target: t }); await afterChange(r.murals); }
-    catch (err) { merge.disabled = false; msg.textContent = " Not merged: " + err.message; return; }
-    FLASH = { id: r.mural, msg: [`Merged ${m.id} “${m.name}” into this mural (${plural(r.moved, "photo")} moved). `,
-      undoButton(r.history, () => { FLASH = { id: m.id, msg: ["Undone."] }; go(`#/m/${m.id}`); })] };
-    go(`#/m/${r.mural}`);
-  } }, "Merge");
-  into.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); merge.click(); } };
-  return el("div", { class: "admintop" }, btn, " · Merge into ", into, " ", merge, msg);
+// A message at the bottom of the screen that stays when the page changes (Saved … Undo).
+const toastBox = el("div", { id: "toast", role: "status" });
+document.body.append(toastBox);
+function toast(...parts) {
+  toastBox.replaceChildren(el("div", {}, ...parts, " ",
+    el("button", { type: "button", class: "x", title: "Close", onclick: () => toastBox.replaceChildren() }, "×")));
 }
+const undoneThenReload = () => { toast("Undone."); route(); };
 
 function go(h) { if (location.hash === h) route(); else location.hash = h; }   // hashchange does the route
+const backToList = () => go(LAST_LIST || "#/browse");
 
-async function editForm(m, wrap) {
-  let rec, photos;
-  try { const got = await api("GET", `/mural/${m.id}`); rec = got.record; photos = got.photos; }
-  catch (e) { wrap.prepend(el("p", { class: "unrev" }, `Admin: couldn't load ${m.id} for editing (${e.message}).`)); return; }
-  const f = el("form", { class: "edit" });
-  const txt = (name, label, val, attrs = {}) => { const i = el("input", { type: "text", name, value: val ?? "", ...attrs });
-    f.append(el("label", {}, label), i); return i; };
-  f.append(el("strong", {}, `Editing ${m.id}`), el("span", { class: "muted" }, " — saves straight into the database; Undo is under Changes"));
+/* ---- "possibly the same": murals close together, or photographed in the same few minutes ---- */
+const SAME_NEAR = 40, SAME_GAP = 20, SAME_WIDE = 150;    // metres; minutes; metres
+const bucketNum = (b) => Date.parse(b.replace(" ", "T") + "0:00Z") / 600000;      // "2016-08-05 16:1" -> 10-minute step
+const bucketTime = (n) => new Date(n * 600000).toISOString().slice(0, 16).replace("T", " ") + ":00";
+async function loadSessions(force) {
+  if (SESS && !force) return;
+  const r = await api("GET", "/sessions");
+  SESS = {};
+  for (const [id, bs] of Object.entries(r.sessions)) SESS[id] = bs.map(bucketNum).sort((a, b) => a - b);
+  NOTSAME = new Set(r.notSame.map(p => p.join("|")));
+}
+function metres(a, b) {
+  if (a.lat == null || b.lat == null) return null;
+  const x = (b.lon - a.lon) * Math.cos(a.lat * Math.PI / 180) * 111320, y = (b.lat - a.lat) * 110540;
+  return Math.hypot(x, y);
+}
+function closestVisit(a, b) {                       // the two murals' photos taken closest in time
+  const A = SESS[a] || [], B = SESS[b] || [];
+  let i = 0, j = 0, best = Infinity, at = null;
+  while (i < A.length && j < B.length) {
+    const g = Math.abs(A[i] - B[j]);
+    if (g < best) { best = g; at = Math.min(A[i], B[j]); }
+    if (A[i] < B[j]) i++; else j++;
+  }
+  return at == null ? null : { min: best * 10, at };
+}
+function sameScore(a, b) {
+  if (NOTSAME.has([a.id, b.id].sort().join("|"))) return null;
+  const d = metres(a, b);
+  if (d != null && d > SAME_WIDE) return null;
+  const c = closestVisit(a.id, b.id);
+  const near = d != null && d <= SAME_NEAR, together = c && c.min <= SAME_GAP;
+  if (!near && !together) return null;
+  return { a, b, d, g: c ? c.min : null, at: c ? c.at : null,
+    score: (d == null ? 2.5 : d / SAME_NEAR) + (c ? Math.min(c.min, 50) / SAME_GAP : 2.5) };
+}
+const sameCandidates = (id, n) => INDEX.filter(o => o.id !== id).map(o => sameScore(BY[id], o)).filter(Boolean)
+  .sort((x, y) => x.score - y.score).slice(0, n);
+function allSamePairs() {
+  const out = [];
+  for (let i = 0; i < INDEX.length; i++) for (let j = i + 1; j < INDEX.length; j++) {
+    const s = sameScore(INDEX[i], INDEX[j]); if (s) out.push(s);
+  }
+  return out.sort((x, y) => x.score - y.score);
+}
+function sameReason(x) {
+  return [x.d != null ? `${Math.round(x.d)} m apart` : "one has no location yet",
+    x.g == null ? null : x.g === 0 ? "photographed in the same 10 minutes" : x.g <= SAME_GAP ? `photographed about ${x.g} minutes apart` : "photographed on different visits"]
+    .filter(Boolean).join(", ");
+}
+// Merge `from` into `into` (from's photos move, from is removed). Returns the API's answer.
+async function mergeMurals(from, into) {
+  const r = await api("POST", `/mural/${from}/merge`, { target: into });
+  await afterChange(r.murals); SESS = null;
+  toast(`Merged ${from} into `, el("a", { href: `#/m/${r.mural}` }, `${r.mural} “${r.name}”`), ` (${plural(r.moved, "photo")} moved). `,
+    undoButton(r.history, undoneThenReload));
+  return r;
+}
+async function markNotSame(a, b, undo) {
+  await api("POST", "/notsame", { a, b, undo: !!undo });
+  const k = [a, b].sort().join("|");
+  if (NOTSAME) undo ? NOTSAME.delete(k) : NOTSAME.add(k);
+}
+function keepButtons(x, keepA, keepB, onDone) {     // x: a candidate pair; buttons that merge one into the other
+  const msg = el("span", { class: "muted" });
+  const b1 = el("button", { type: "button", title: `Move ${x.b.id}'s photos into ${x.a.id} and remove ${x.b.id}` }, keepA);
+  const b2 = el("button", { type: "button", title: `Move ${x.a.id}'s photos into ${x.b.id} and remove ${x.a.id}` }, keepB);
+  const ns = el("button", { type: "button", title: "Stop suggesting this pair" }, "Not the same");
+  const run = async (btn, fn) => { [b1, b2, ns].forEach(b => b.disabled = true); msg.textContent = " Working…";
+    try { await fn(); } catch (e) { [b1, b2, ns].forEach(b => b.disabled = false); msg.textContent = " " + e.message; } };
+  b1.onclick = () => run(b1, async () => onDone("merge", await mergeMurals(x.b.id, x.a.id)));
+  b2.onclick = () => run(b2, async () => onDone("merge", await mergeMurals(x.a.id, x.b.id)));
+  ns.onclick = () => run(ns, async () => {
+    await markNotSame(x.a.id, x.b.id);
+    toast(`${x.a.id} and ${x.b.id} won't be suggested again. `, el("button", { type: "button", onclick: async () => {
+      await markNotSame(x.a.id, x.b.id, true); toast("Undone."); route(); } }, "Undo"));
+    onDone("notsame");
+  });
+  const tl = x.at != null ? el("a", { href: `#/timeline?at=${encodeURIComponent(bucketTime(x.at))}` }, "timeline") : null;
+  return el("span", { class: "keep" }, b1, " ", b2, " ", ns, tl ? " · " : null, tl, msg);
+}
 
-  // ---- photos first: click to show / hide; or mark photos to split off
-  const tiles = [];                                  // {p, fig, on, mark, cap, was, wasCap, cov}
-  let splitting = false, anchor = null, cover = rec.cover_key || m.cover;
-  const ph = el("div", { class: "ph" });
-  const info = el("span", { class: "muted" });
-  const paint = (t) => { t.fig.classList.toggle("off", !t.on); t.fig.classList.toggle("mark", splitting && t.mark);
-    t.cov.replaceChildren(t.p.key === cover ? el("strong", {}, "cover") : "make cover"); };
+/* ---- the mural page, for admin ---- */
+function adminMural(d, got, { page, h1, photoBox, chips }) {
+  const id = d.id, rec = got.record;
+  const side = el("aside", { class: "side" });
+  page.append(side);
+  let nameVal = rec.name, cover = rec.cover_key || d.cover, splitting = false, anchor = null, saving = false;
+  const tiles = got.photos.map((p, n) => ({ p, n, on: !p.hidden, mark: false, cap: p.caption || "", fig: null, badge: null }));
+
+  // ---- the title: click to rename; Enter saves and goes back
+  const showTitle = () => { h1.replaceChildren(nameVal, rec.name_ko ? el("span", { class: "muted" }, ` · ${rec.name_ko}`) : null); };
+  h1.classList.add("editable"); h1.title = "Click to rename";
+  h1.onclick = () => {
+    if (h1.querySelector("input")) return;
+    const i = el("input", { type: "text", class: "title", value: nameVal });
+    h1.replaceChildren(i); i.focus(); i.select();
+    i.oninput = () => { if (i.value.trim()) nameVal = i.value.trim(); dirty(); };
+    i.onkeydown = (e) => {
+      if (e.key === "Enter") { e.preventDefault(); save(); }
+      else if (e.key === "Escape") { nameVal = rec.name; showTitle(); dirty(); }
+    };
+    i.onblur = () => setTimeout(() => { if (!saving) showTitle(); }, 0);
+  };
+
+  // ---- the photos: click to hide or show (or to mark for a split); shift-click for a range
+  const info = el("p", { class: "muted small" });
+  const paint = (t) => { if (!t.fig) return;
+    t.fig.classList.toggle("off", !t.on); t.fig.classList.toggle("mark", splitting && t.mark);
+    t.badge.textContent = [t.p.key === cover ? "cover" : "", t.cap ? "caption" : ""].filter(Boolean).join(" · "); };
   const count = () => {
     const off = tiles.filter(t => !t.on).length, marked = tiles.filter(t => t.mark).length;
     info.textContent = splitting
       ? `${marked} of ${tiles.length} marked to split off. Click the photos that belong to a different mural; shift-click for a range.`
-      : `${tiles.length} files · ${tiles.length - off} shown · ${off} hidden. Click a photo to hide or show it; shift-click for a range.`;
+      : `${tiles.length} photos · ${tiles.length - off} shown · ${off} hidden. Click a photo to hide or show it; shift-click for a range; ⤢ opens it large, with its caption.`;
     splitGo.disabled = !marked;
   };
   const click = (n, shift) => {
     const key = splitting ? "mark" : "on", val = !tiles[n][key];
     const [a, b] = shift && anchor != null ? [Math.min(anchor, n), Math.max(anchor, n)] : [n, n];
     for (let k = a; k <= b; k++) { tiles[k][key] = val; paint(tiles[k]); }
-    anchor = n; count();
+    anchor = n; count(); dirty();
   };
-  photos.forEach((p, n) => {
-    const where = p.lat != null ? `GPS ${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}` : "no GPS";
-    const box = el("div", { class: "pic", title: [p.file, p.captured, p.camera, where].filter(Boolean).join("\n"), onclick: (e) => click(n, e.shiftKey) },
-      el("img", { src: pic(p.key, "t"), alt: "", loading: "lazy",
-        onerror: (e) => e.target.replaceWith(el("div", { class: "nopic" }, p.kind, el("br"), p.file)) }));
-    const cap = el("input", { type: "text", value: p.caption || "", placeholder: "caption" });
-    const cov = el("a", { href: "#", class: "muted", onclick: (e) => { e.preventDefault(); cover = p.key; tiles.forEach(paint); } });
-    const fig = el("figure", {}, box, el("div", {}, `${p.captured ? p.captured.slice(0, 10) : p.year || "—"} · ${p.kind} · `, cov), cap);
-    const t = { p, fig, on: !p.hidden, mark: false, cap, was: p.hidden, wasCap: p.caption || "", cov };
-    tiles.push(t); ph.append(fig);
-  });
+  const viewerItems = () => tiles.map(t => ({ d: pic(t.p.key, "d"),
+    label: [t.p.captured || t.p.year || "undated", t.p.file, t.on ? null : "hidden"].filter(Boolean).join(" · ") }));
+  const viewerControls = (i) => {
+    const t = tiles[i];
+    const cap = el("input", { type: "text", class: "vcap", value: t.cap, placeholder: "caption (Enter: next photo)" });
+    cap.oninput = () => { t.cap = cap.value; paint(t); dirty(); };
+    cap.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); dlg.querySelector(".next").click(); } };
+    const cov = el("button", { type: "button", disabled: t.p.key === cover },
+      t.p.key === cover ? "This is the cover" : "Make cover");
+    cov.onclick = () => { cover = t.p.key; tiles.forEach(paint); dirty(); show(); };
+    const hide = el("button", { type: "button" }, t.on ? "Hide this photo" : "Show this photo");
+    hide.onclick = () => { t.on = !t.on; paint(t); count(); dirty(); cur.items = viewerItems(); show(); };
+    const tl = t.p.captured ? el("a", { href: `#/timeline?at=${encodeURIComponent(t.p.captured)}&key=${t.p.key}&m=${id}`,
+      onclick: () => dlg.close() }, "On the timeline") : null;
+    setTimeout(() => cap.focus(), 0);
+    return el("div", { class: "vtools" }, cap, " ", cov, " ", hide, tl ? " · " : null, tl);
+  };
+  const groups = new Map();
+  tiles.forEach(t => { const y = t.p.year ?? "Undated"; if (!groups.has(y)) groups.set(y, []); groups.get(y).push(t); });
+  const grid = el("div");
+  for (const [y, ts] of groups) {
+    const strip = el("div", { class: "strip" });
+    for (const t of ts) {
+      const p = t.p, where = p.lat != null ? `GPS ${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}` : "no GPS";
+      t.badge = el("span", { class: "badge" });
+      t.fig = el("figure", { class: "tile", title: [p.file, p.captured, p.camera, where, p.caption].filter(Boolean).join("\n"),
+        onclick: (e) => click(t.n, e.shiftKey) },
+        el("img", { src: pic(p.key, "t"), alt: "", loading: "lazy",
+          onerror: (e) => e.target.replaceWith(el("div", { class: "nopic" }, p.kind, el("br"), p.file)) }),
+        el("button", { type: "button", class: "zoom", title: "Open large, with caption and cover",
+          onclick: (e) => { e.stopPropagation(); openViewer(nameVal, viewerItems(), t.n, viewerControls); } }, "⤢"),
+        t.badge);
+      strip.append(t.fig);
+    }
+    grid.append(el("h3", { class: "year" }, String(y)), strip);
+  }
+  if (!tiles.length) grid.append(el("p", { class: "muted" }, "No photos in this mural."));
 
-  const splitBtn = el("button", { type: "button", disabled: tiles.length < 2 }, "Split off photos…");
+  // ---- split: mark photos above, then move them to a new or existing mural
   const toNew = el("input", { type: "radio", name: "splitto", checked: true });
   const toOld = el("input", { type: "radio", name: "splitto" });
   const newName = el("input", { type: "text", placeholder: "name of the new mural", onfocus: () => toNew.checked = true });
@@ -618,72 +735,159 @@ async function editForm(m, wrap) {
     el("label", {}, toNew, " a new mural: "), newName,
     el("label", {}, toOld, " or existing mural "), oldId, " ",
     splitGo, " ", el("button", { type: "button", onclick: () => setSplit(false) }, "Cancel"), " ", splitMsg);
+  const splitBtn = el("button", { type: "button", disabled: tiles.length < 2 }, "Split off photos…");
   const setSplit = (on) => {
-    splitting = on; anchor = null; splitBar.hidden = !on; splitBtn.hidden = on;
-    ph.classList.toggle("splitting", on);
+    splitting = on; anchor = null; splitBar.hidden = !on; splitBtn.disabled = on || tiles.length < 2;
+    grid.classList.toggle("splitting", on);
     if (!on) tiles.forEach(t => t.mark = false);
     tiles.forEach(paint); splitMsg.textContent = ""; count();
+    if (on) splitBar.scrollIntoView({ block: "nearest" });
   };
   splitBtn.onclick = () => setSplit(true);
-  for (const inp of [newName, oldId])                 // Enter here means Split, not Save
+  for (const inp of [newName, oldId])
     inp.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); splitGo.click(); } };
+  photoBox.append(info, splitBar, grid);
 
-  f.append(el("div", { class: "phhead" }, el("label", {}, "Photos"), splitBtn),
-    info, splitBar, ph);
+  // ---- the right-hand column: remove, merge and split first, then "possibly the same", then the fields
+  const topMsg = el("div", { class: "muted small" });
+  const needClean = () => { if (isDirty()) { topMsg.textContent = "Save or undo your other changes first."; return true; } return false; };
+  const removeBtn = el("button", { type: "button", class: "danger" }, "Remove this mural");
+  removeBtn.onclick = async () => {
+    removeBtn.disabled = true; topMsg.textContent = "Removing…";
+    let r; try { r = await api("POST", `/mural/${id}/remove`); await afterChange(r.murals); SESS = null; }
+    catch (err) { removeBtn.disabled = false; topMsg.textContent = "Not removed: " + err.message; return; }
+    toast(`Removed ${id} “${nameVal}”. `, undoButton(r.history, () => { toast("Undone."); go(`#/m/${id}`); }));
+    backToList();
+  };
+  const into = el("input", { type: "text", placeholder: "M0000", size: 7 });
+  const mergeBtn = el("button", { type: "button" }, "Merge");
+  mergeBtn.onclick = async () => {
+    const t = into.value.trim(); if (!t) { into.focus(); return; }
+    if (needClean()) return;
+    mergeBtn.disabled = true; topMsg.textContent = "Merging…";
+    try { const r = await mergeMurals(id, t); go(`#/m/${r.mural}`); }
+    catch (err) { mergeBtn.disabled = false; topMsg.textContent = "Not merged: " + err.message; }
+  };
+  into.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); mergeBtn.click(); } };
+  const firstTime = tiles.map(t => t.p.captured).filter(Boolean).sort()[0];
+  side.append(el("div", { class: "admintop" },
+    el("div", {}, removeBtn, " ", splitBtn),
+    el("div", {}, "Merge this into ", into, " ", mergeBtn),
+    firstTime ? el("div", {}, el("a", { href: `#/timeline?at=${encodeURIComponent(firstTime)}&m=${id}` }, "See these photos on the timeline")) : null,
+    topMsg));
 
-  // ---- the rest of the record
-  const name = txt("name", "Title", rec.name, { required: true });
-  const nameKo = txt("name_ko", "Korean title", rec.name_ko);
-  const artist = txt("artist", "Artist", rec.artist);
-  const status = el("select", { name: "status" }, ...["unknown", "extant", "altered", "faded", "destroyed"]
+  const hints = el("div", { class: "hints" });
+  side.append(hints);
+  const renderHints = () => {
+    const c = sameCandidates(id, 5);
+    if (!c.length) { hints.replaceChildren(el("p", { class: "muted small" }, "No other mural looks like the same one.")); return; }
+    hints.replaceChildren(el("strong", {}, "Possibly the same"),
+      ...c.map(x => { const o = x.b;
+        return el("div", { class: "hint" },
+          el("a", { href: `#/m/${o.id}` }, el("img", { src: img(o) || "", alt: "", loading: "lazy" })),
+          el("div", {}, el("a", { href: `#/m/${o.id}` }, `${o.id} ${o.name}`), el("br"),
+            el("small", { class: "muted" }, sameReason(x)), el("br"),
+            keepButtons(x, "Keep this", `Keep ${o.id}`, (what, r) => {
+              if (what === "notsame") return renderHints();
+              go(`#/m/${r.mural}`);
+            })));
+      }));
+  };
+  if (!LEGACY) loadSessions().then(renderHints).catch(e => hints.append(el("p", { class: "muted small" }, "Couldn't check for possible duplicates: " + e.message)));
+
+  // ---- the record's fields
+  const f = el("form", { class: "edit" });
+  const txt = (label, val, attrs = {}) => { const i = el("input", { type: "text", value: val ?? "", ...attrs }); f.append(el("label", {}, label), i); return i; };
+  const nameKo = txt("Korean title", rec.name_ko);
+  const artist = txt("Artist", rec.artist);
+  const status = el("select", {}, ...["unknown", "extant", "altered", "faded", "destroyed"]
     .map(s => el("option", { value: s, selected: (rec.status || "unknown") === s }, s)));
   f.append(el("label", {}, "Status"), status);
-  const desc = el("textarea", { name: "description" }); desc.value = rec.description || "";
+  const desc = el("textarea", {}); desc.value = rec.description || "";
   f.append(el("label", {}, "Description (public)"), desc);
-  const notes = el("textarea", { name: "notes" }); notes.value = rec.notes || "";
-  f.append(el("label", {}, "Private notes (kept in the database, never published)"), notes);
-
+  const notes = el("textarea", {}); notes.value = rec.notes || "";
+  f.append(el("label", {}, "Private notes (never published)"), notes);
   const topicInputs = {};
   for (const k of ["mode", "distinction", "address", "signifiers"]) {
-    const cur = rec.topics?.[k] || [];
+    const curv = rec.topics?.[k] || [];
     const box = el("div", { class: "checks" });
-    const vocab = [...new Set([...(VOCAB[k] || []), ...cur])];
-    topicInputs[k] = vocab.map(v => { const c = el("input", { type: "checkbox", value: v, checked: cur.includes(v) });
+    topicInputs[k] = [...new Set([...(VOCAB[k] || []), ...curv])].map(v => {
+      const c = el("input", { type: "checkbox", value: v, checked: curv.includes(v) });
       box.append(el("label", {}, c, " ", v)); return c; });
     f.append(el("label", {}, FACET_LABELS[k]), box);
   }
-  const extraSig = txt("sig_extra", "Other signifiers (comma separated, added to the list above)", "");
-  const tags = txt("tags", "Tags (comma separated)", (rec.topics?.tags || []).join(", "));
-  if (!rec.topics_reviewed)
-    f.append(el("p", { class: "unrev" }, "These topics are automatic suggestions. Saving marks them reviewed."));
-
+  const extraSig = txt("Other signifiers (comma separated)", "");
+  const tags = txt("Tags (comma separated; or + beside the tags on the left)", (rec.topics?.tags || []).join(", "));
+  if (!rec.topics_reviewed) f.append(el("p", { class: "unrev" }, "These topics are automatic suggestions. Saving marks them reviewed."));
   const lat = el("input", { type: "number", step: "any", value: rec.lat ?? "" });
   const lon = el("input", { type: "number", step: "any", value: rec.lon ?? "" });
-  f.append(el("label", {}, "Location (latitude, longitude) — or click the map below"),
-    el("div", { class: "two" }, lat, lon));
+  f.append(el("label", {}, "Location (latitude, longitude), or click the map"), el("div", { class: "two" }, lat, lon));
   const pm = el("div", { class: "mm" }); f.append(pm);
   let pmap, pmark;
   const pin = () => { if (!pmap) return; const a = parseFloat(lat.value), b = parseFloat(lon.value);
     if (isNaN(a) || isNaN(b)) return; pmark ? pmark.setLatLng([a, b]) : (pmark = L.marker([a, b]).addTo(pmap)); pmap.setView([a, b], Math.max(pmap.getZoom(), 15)); };
-  lat.onchange = lon.onchange = pin;
-  setTimeout(() => { pmap = baseMap(pm); others(pmap, m.id, false); pmap.on("click", e => { lat.value = e.latlng.lat.toFixed(6); lon.value = e.latlng.lng.toFixed(6); pin(); }); pin(); }, 0);
+  lat.onchange = lon.onchange = () => { pin(); dirty(); };
+  setTimeout(() => { pmap = baseMap(pm); map = pmap; others(pmap, id, false);
+    pmap.on("click", e => { lat.value = e.latlng.lat.toFixed(6); lon.value = e.latlng.lng.toFixed(6); pin(); dirty(); }); pin(); }, 0);
 
+  const msg = el("span", { class: "muted" });
+  const unsaved = el("span", { class: "unsaved" });
+  f.append(el("div", { class: "savebar" }, el("button", { type: "submit" }, "Save"), " ", unsaved, " ", msg,
+    el("div", { class: "muted small" }, "Enter saves and takes you back. In a text box, Ctrl+Enter.")));
+
+  const tagList = () => tags.value.split(",").map(s => s.trim()).filter(Boolean);
   const collect = () => {
     const topics = {};
     for (const [k, boxes] of Object.entries(topicInputs)) topics[k] = boxes.filter(c => c.checked).map(c => c.value);
     topics.signifiers.push(...extraSig.value.split(",").map(s => s.trim()).filter(Boolean));
-    topics.tags = tags.value.split(",").map(s => s.trim()).filter(Boolean);
+    topics.tags = tagList();
     const ph = {};
     for (const t of tiles)
-      if (!t.on !== t.was || t.cap.value.trim() !== t.wasCap) ph[t.p.key] = { hidden: !t.on, caption: t.cap.value };
-    return { name: name.value, name_ko: nameKo.value, artist: artist.value, status: status.value,
+      if (t.on === !!t.p.hidden || t.cap.trim() !== (t.p.caption || "")) ph[t.p.key] = { hidden: !t.on, caption: t.cap };
+    return { name: nameVal, name_ko: nameKo.value, artist: artist.value, status: status.value,
       description: desc.value, notes: notes.value, topics, photos: ph, cover_key: cover || null,
       location: { lat: lat.value, lon: lon.value } };
   };
   const initial = JSON.stringify(collect());
+  const isDirty = () => JSON.stringify(collect()) !== initial;
+  function dirty() { unsaved.textContent = isDirty() ? "Unsaved changes" : ""; topMsg.textContent = ""; }
+  f.oninput = f.onchange = () => { dirty(); renderChips(); };
+  f.onkeydown = (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && e.target.tagName === "TEXTAREA") { e.preventDefault(); save(); } };
+  f.onsubmit = (e) => { e.preventDefault(); save(); };
+
+  // ---- tags on the left, with + to add one
+  const addTag = el("button", { type: "button", class: "chip add", title: "Add a tag" }, "+");
+  const tagIn = el("input", { type: "text", class: "tagin", placeholder: "new tag, Enter", size: 14 });
+  let tagOpen = false;
+  addTag.onclick = () => { tagOpen = true; renderChips(); tagIn.focus(); };
+  tagIn.onkeydown = (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      const v = tagIn.value.trim();
+      if (!v) { save(); return; }                       // an empty Enter saves, like everywhere else
+      if (!tagList().includes(v)) tags.value = [...tagList(), v].join(", ");
+      tagIn.value = ""; renderChips(); dirty(); tagIn.focus();
+    } else if (e.key === "Escape") { tagIn.value = ""; tagOpen = false; renderChips(); }
+  };
+  function renderChips() { chips.replaceChildren(...chipLinks(collect().topics), tagOpen ? tagIn : addTag); }
+
+  async function save() {
+    if (saving) return;
+    const body = collect();
+    if (JSON.stringify(body) === initial) { backToList(); return; }
+    saving = true; msg.textContent = "Saving…";
+    try {
+      const r = await api("PUT", `/mural/${id}`, body);
+      if (r.changed.length) {
+        await afterChange(r.murals);
+        toast("Saved ", el("a", { href: `#/m/${id}` }, `${id} “${body.name}”`), `: ${r.changed.join(", ")}. `, undoButton(r.history, undoneThenReload));
+      }
+      backToList();
+    } catch (err) { saving = false; msg.textContent = "Not saved: " + err.message; }
+  }
 
   splitGo.onclick = async () => {
-    if (JSON.stringify(collect()) !== initial) { splitMsg.textContent = "Save your other changes first: splitting reloads this mural."; return; }
+    if (needClean()) { splitMsg.textContent = "Save your other changes first: splitting reloads this mural."; return; }
     const body = { keys: tiles.filter(t => t.mark).map(t => t.p.key) };
     if (toNew.checked) { body.target = "new"; body.name = newName.value.trim();
       if (!body.name) { splitMsg.textContent = "Give the new mural a name."; newName.focus(); return; } }
@@ -691,42 +895,235 @@ async function editForm(m, wrap) {
       if (!body.target) { splitMsg.textContent = "Type the mural's number."; oldId.focus(); return; } }
     splitGo.disabled = true; splitMsg.textContent = "Moving photos…";
     try {
-      const r = await api("POST", `/mural/${m.id}/split`, body);
-      await afterChange(r.murals);
-      FLASH = { id: m.id, msg: [`Moved ${plural(r.moved, "photo")} to ${r.new ? "new mural " : ""}`,
-        el("a", { href: `#/m/${r.mural}` }, `${r.mural} “${r.name}”`), `. ${r.left} left here. `,
-        r.skipped ? `${r.skipped} were already in ${r.mural}. ` : "", undoButton(r.history, () => { FLASH = { id: m.id, msg: ["Undone."] }; route(); })] };
-      if (r.left > 1) SPLIT_AGAIN = m.id;
+      const r = await api("POST", `/mural/${id}/split`, body);
+      await afterChange(r.murals); SESS = null;
+      toast(`Moved ${plural(r.moved, "photo")} from ${id} to ${r.new ? "new mural " : ""}`,
+        el("a", { href: `#/m/${r.mural}` }, `${r.mural} “${r.name}”`), `. ${r.left} left. `,
+        r.skipped ? `${r.skipped} were already there. ` : "", undoButton(r.history, undoneThenReload));
+      if (r.left > 1) SPLIT_AGAIN = id;
       route();
     } catch (err) { splitGo.disabled = false; splitMsg.textContent = "Not split: " + err.message; }
   };
-  if (SPLIT_AGAIN === m.id) {               // just split something off: stay in split mode for the next group
-    SPLIT_AGAIN = null; setSplit(true); setTimeout(() => splitBar.scrollIntoView({ block: "start" }), 50); }
 
-  const msg = el("span", { class: "muted" });
-  f.append(el("div", { class: "savebar" }, el("button", { type: "submit" }, "Save"), " ", msg));
-  f.onsubmit = async (e) => {
-    e.preventDefault(); msg.textContent = "Saving…";
-    try {
-      const r = await api("PUT", `/mural/${m.id}`, collect());
-      if (!r.changed.length) { msg.textContent = "Nothing changed."; return; }
-      await afterChange(r.murals);
-      FLASH = { id: m.id, msg: [`Saved: ${r.changed.join(", ")}. `, undoButton(r.history, () => { FLASH = { id: m.id, msg: ["Undone."] }; route(); })] };
-      route();
-    } catch (err) { msg.textContent = "Not saved: " + err.message; }
+  side.append(f);
+  tiles.forEach(paint); count(); renderChips();
+  if (SPLIT_AGAIN === id) { SPLIT_AGAIN = null; setSplit(true); }
+}
+
+/* ---------------- Timeline (admin) ---------------- */
+// Every dated photo in the order it was taken, labelled with the mural it is in. The photos just before
+// and after an unsorted one show where it was taken. Select photos and move them to a mural.
+const unsortedP = (p) => !p.m || p.removed;
+const hue = (id) => `hsl(${(parseInt(id.slice(1), 10) * 137) % 360} 60% 42%)`;
+function fmtGap(min) {
+  if (min < 60) return `${Math.round(min)} min`;
+  if (min < 24 * 60) { const h = Math.floor(min / 60), m = Math.round(min % 60); return m ? `${h} h ${m} min` : `${h} h`; }
+  return plural(Math.round(min / 1440), "day");
+}
+const minutesBetween = (a, b) => (Date.parse(b.replace(" ", "T") + "Z") - Date.parse(a.replace(" ", "T") + "Z")) / 60000;
+function dayLabel(d) {
+  const t = new Date(d + "T12:00:00Z");
+  return t.toLocaleDateString([], { weekday: "short", year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+}
+
+async function viewTimeline(q) {
+  const wrap = el("div", { class: "pad wide" });
+  view.append(wrap);
+  if (!TOKEN) { wrap.append(el("p", {}, "Log in as admin first.")); return; }
+  const ticket = TICKET, hl = q.get("m");
+  let photos = [], figs = [], sel = new Set(), anchor = null, focusAt = null;
+  const list = el("div", { class: "tl" });
+  const status = el("span", { class: "muted small" });
+  const earlier = el("button", { type: "button" }, "Earlier photos");
+  const later = el("button", { type: "button" }, "Later photos");
+  const prevU = el("button", { type: "button" }, "← Previous unsorted");
+  const nextU = el("button", { type: "button" }, "Next unsorted →");
+  const date = el("input", { type: "date" });
+  const dateGo = el("button", { type: "button" }, "Go");
+  // what to do with the selected photos
+  const selCount = el("strong");
+  const into = el("input", { type: "text", placeholder: "M0000", size: 7 });
+  const moveBtn = el("button", { type: "button", class: "go" }, "Move");
+  const newName = el("input", { type: "text", placeholder: "name of a new mural" });
+  const newBtn = el("button", { type: "button" }, "Make new mural");
+  const selMsg = el("span", { class: "muted" });
+  const bar = el("div", { class: "selbar", hidden: true }, selCount, " · Move them to mural ", into, " ", moveBtn,
+    " · or to a new mural ", newName, " ", newBtn, " · ",
+    el("button", { type: "button", onclick: () => { sel.clear(); paintSel(); } }, "Clear"), " ", selMsg);
+  wrap.append(el("h1", {}, "Timeline"),
+    el("p", { class: "muted small" }, "Every dated photo in the order it was taken, labelled with its mural. Click photos to select them (shift-click for a range), then move them to a mural. ⤢ opens a photo large. Times are as the camera recorded them."),
+    el("div", { class: "tlctl" }, prevU, " ", nextU, " · Go to a day ", date, " ", dateGo, " ", status),
+    bar, el("p", {}, earlier), list, el("p", {}, later));
+
+  const get = (params) => api("GET", "/timeline?" + new URLSearchParams(params));
+  const remember = () => { if (!focusAt) return;
+    history.replaceState(null, "", "#/timeline?" + new URLSearchParams({ at: focusAt.c, key: focusAt.k, ...(hl ? { m: hl } : {}) })); };
+  const items = () => photos.map(p => ({ d: pic(p.k, "d"),
+    label: [p.c, p.m ? `${p.m} ${p.name}${p.removed ? " (removed)" : ""}` : "unsorted", p.f].join(" · ") }));
+
+  function render() {
+    list.replaceChildren(); figs = [];
+    let day = null, run = null, prev = null;
+    photos.forEach((p, i) => {
+      const d = p.c.slice(0, 10);
+      if (d !== day) { day = d; list.append(el("h3", { class: "tlday" }, dayLabel(d))); run = null; }
+      const label = unsortedP(p) ? "_" : p.m;
+      if (!run || run.label !== label) {
+        const gap = prev ? minutesBetween(prev.c, p.c) : null;
+        const head = el("div", { class: "runhead" },
+          unsortedP(p) ? el("strong", {}, p.m ? `Unsorted (in removed ${p.m})` : "Unsorted") : el("a", { href: `#/m/${p.m}` }, `${p.m} ${p.name}`),
+          el("span", { class: "muted" }, ` · from ${p.c.slice(11, 16)}` + (gap != null && gap >= 1 ? ` · ${fmtGap(gap)} after the photo before` : "")));
+        const strip = el("div", { class: "tlstrip" });
+        list.append(el("div", { class: "run" + (unsortedP(p) ? " unsorted" : "") + (hl && p.m === hl ? " hl" : ""),
+          style: unsortedP(p) ? null : `border-left-color:${hue(p.m)}` }, head, strip));
+        run = { label, strip };
+      }
+      const fig = el("figure", { class: "tt" + (sel.has(p.k) ? " sel" : "") + (p.hidden ? " off" : ""),
+        title: [p.f, p.c, p.cam, p.lat != null ? `GPS ${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}` : "no GPS"].filter(Boolean).join("\n"),
+        onclick: (e) => pick(i, e.shiftKey) },
+        el("img", { src: pic(p.k, "t"), alt: "", loading: "lazy",
+          onerror: (e) => e.target.replaceWith(el("div", { class: "nopic" }, p.kind, el("br"), p.f)) }),
+        el("figcaption", {}, p.c.slice(11, 16), p.lat != null ? " · GPS" : ""),
+        el("button", { type: "button", class: "zoom", title: "Open large",
+          onclick: (e) => { e.stopPropagation(); openViewer("Timeline", items(), i); } }, "⤢"));
+      figs.push(fig); run.strip.append(fig); prev = p;
+    });
+    if (!photos.length) list.append(el("p", { class: "muted" }, "No dated photos here."));
+    earlier.disabled = !photos.length; later.disabled = !photos.length;
+  }
+  function paintSel() {
+    figs.forEach((f, i) => f.classList.toggle("sel", sel.has(photos[i].k)));
+    bar.hidden = !sel.size; selCount.textContent = `${plural(sel.size, "photo")} selected`; selMsg.textContent = "";
+  }
+  function pick(i, shift) {
+    const val = !sel.has(photos[i].k);
+    const [a, b] = shift && anchor != null ? [Math.min(anchor, i), Math.max(anchor, i)] : [i, i];
+    for (let k = a; k <= b; k++) val ? sel.add(photos[k].k) : sel.delete(photos[k].k);
+    anchor = i; focusAt = photos[i]; remember(); paintSel();
+  }
+  const dedupe = (arr) => { const seen = new Set(); return arr.filter(p => !seen.has(p.k) && seen.add(p.k)); };
+  const focusOn = (k) => {
+    const i = photos.findIndex(p => p.k === k); if (i < 0) return;
+    focusAt = photos[i]; remember();
+    figs[i].classList.add("focus"); setTimeout(() => figs[i]?.classList.remove("focus"), 2500);
+    figs[i].scrollIntoView({ block: "center" });
   };
-  tiles.forEach(paint); count();
-  wrap.append(f);
+  async function loadAround(at, key, n = 240) {
+    status.textContent = "Loading…";
+    try { const r = await get({ dir: "around", at, key: key || "", n, count: photos.length ? 0 : 1 });
+      if (ticket !== TICKET) return;
+      photos = dedupe(r.photos); anchor = null; render(); paintSel();
+      status.textContent = r.undated ? `${plural(r.undated, "photo")} have no capture time and aren't shown.` : "";
+      const target = photos.find(p => p.c > at || (p.c === at && p.k >= (key || ""))) || photos.at(-1);
+      if (target) focusOn(target.k);
+    } catch (e) { status.textContent = "Couldn't load: " + e.message; }
+  }
+  earlier.onclick = async () => {
+    earlier.disabled = true;
+    const f = photos[0], r = await get({ dir: "before", at: f.c, key: f.k, n: 200 });
+    if (!r.photos.length) { earlier.textContent = "No earlier photos"; return; }
+    const h0 = view.scrollHeight, s0 = view.scrollTop;
+    photos = dedupe([...r.photos, ...photos]); anchor = null; render(); paintSel();
+    view.scrollTop = s0 + (view.scrollHeight - h0);
+  };
+  later.onclick = async () => {
+    later.disabled = true;
+    const l = photos.at(-1), r = await get({ dir: "after", excl: 1, at: l.c, key: l.k, n: 200 });
+    if (!r.photos.length) { later.textContent = "No later photos"; return; }
+    const s0 = view.scrollTop;
+    photos = dedupe([...photos, ...r.photos]); anchor = null; render(); paintSel(); view.scrollTop = s0;
+  };
+  // Next unsorted: skip to the end of the unsorted run we're on, then ask for the next one.
+  const jumpUnsorted = async (back) => {
+    let i = focusAt ? photos.findIndex(p => p.k === focusAt.k) : (back ? photos.length : -1);
+    const step = back ? -1 : 1;
+    if (i >= 0 && i < photos.length && unsortedP(photos[i])) while (photos[i + step] && unsortedP(photos[i + step])) i += step;
+    const from = photos[i] || (back ? photos[0] : photos.at(-1)) || { c: "0000", k: "" };
+    status.textContent = "Looking…";
+    const r = await api("GET", "/timeline/unsorted?" + new URLSearchParams({ at: from.c, key: from.k, dir: back ? "before" : "after" }));
+    if (!r.at) { status.textContent = back ? "No unsorted photos before this." : "No unsorted photos after this."; return; }
+    status.textContent = "";
+    if (photos.some(p => p.k === r.key)) focusOn(r.key); else await loadAround(r.at, r.key);
+  };
+  nextU.onclick = () => jumpUnsorted(false);
+  prevU.onclick = () => jumpUnsorted(true);
+  dateGo.onclick = () => { if (date.value) loadAround(date.value + " 00:00:00", "", 240); };
+  date.onkeydown = (e) => { if (e.key === "Enter") dateGo.click(); };
+
+  const moveTo = async (target, name) => {
+    selMsg.textContent = "Moving…"; moveBtn.disabled = newBtn.disabled = true;
+    try {
+      const r = await api("POST", "/place", { keys: [...sel], target, name });
+      await afterChange(r.murals); SESS = null;
+      toast(`Moved ${plural(sel.size, "photo")} to ${r.new ? "new mural " : ""}`, el("a", { href: `#/m/${r.mural}` }, `${r.mural} “${r.name}”`), ". ",
+        undoButton(r.history, undoneThenReload));
+      sel.clear(); into.value = ""; newName.value = "";
+      const f = photos[0], s0 = view.scrollTop;
+      const again = await get({ dir: "after", at: f.c, key: f.k, n: Math.min(photos.length, 400) });
+      photos = dedupe(again.photos); render(); paintSel(); view.scrollTop = s0;
+    } catch (e) { selMsg.textContent = "Not moved: " + e.message; }
+    moveBtn.disabled = newBtn.disabled = false;
+  };
+  moveBtn.onclick = () => { const t = into.value.trim(); if (!t) return into.focus(); moveTo(t); };
+  newBtn.onclick = () => { const n = newName.value.trim(); if (!n) return newName.focus(); moveTo("new", n); };
+  into.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); moveBtn.click(); } };
+  newName.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); newBtn.click(); } };
+
+  const at = q.get("at");
+  if (at) await loadAround(at, q.get("key") || "");
+  else {                                    // start at the first unsorted photo
+    try { const r = await api("GET", "/timeline/unsorted?at=0000");
+      await loadAround(r.at || "0000", r.key || ""); } catch (e) { status.textContent = "Couldn't load: " + e.message; }
+  }
+  if (hl && !q.get("key")) { const first = photos.find(p => p.m === hl); if (first) focusOn(first.k); }
+}
+
+/* ---------------- Possibly the same (admin) ---------------- */
+async function viewSames() {
+  const wrap = el("div", { class: "pad" });
+  view.append(wrap);
+  if (!TOKEN) { wrap.append(el("p", {}, "Log in as admin first.")); return; }
+  const ticket = TICKET;
+  const count = el("p", { class: "muted" }, "Comparing…");
+  const list = el("div", { class: "pairs" });
+  const more = el("button", { type: "button", hidden: true }, "More");
+  wrap.append(el("h1", {}, "Possibly the same"),
+    el("p", { class: "muted small" }, `Pairs of murals within ${SAME_NEAR} m of each other, or photographed within ${SAME_GAP} minutes of each other and within ${SAME_WIDE} m (or with one not yet located). Closest first. “Keep” moves the other mural's photos into the one you keep and removes the other, with Undo. “Not the same” stops suggesting the pair.`),
+    count, list, more);
+  try { await loadSessions(true); } catch (e) { count.textContent = "Couldn't load: " + e.message; return; }
+  if (ticket !== TICKET) return;
+  let pairs = allSamePairs(), shown = 0;
+  const rows = [];
+  count.textContent = `${pairs.length} pairs.`;
+  const side = (m) => el("a", { href: `#/m/${m.id}`, class: "pside" }, el("img", { src: img(m) || "", alt: "", loading: "lazy" }),
+    el("span", {}, el("strong", {}, m.id), " ", m.name, el("br"), el("small", { class: "muted" }, [years(m), plural(m.photo_count, "photo")].join(" · "))));
+  const drop = (pred) => { for (const r of rows) if (r.node.isConnected && pred(r.x)) r.node.remove(); };
+  const page = () => {
+    for (const x of pairs.slice(shown, shown + 40)) {
+      const node = el("div", { class: "pair" }, side(x.a), side(x.b),
+        el("div", { class: "why" }, el("small", {}, sameReason(x)), el("br"),
+          keepButtons(x, `Keep ${x.a.id}`, `Keep ${x.b.id}`, (what, r) => {
+            if (what === "notsame") return node.remove();
+            const gone = r.mural === x.a.id ? x.b.id : x.a.id;     // the merged-away mural leaves every pair
+            drop(y => y.a.id === gone || y.b.id === gone);
+          })));
+      rows.push({ x, node }); list.append(node);
+    }
+    shown += 40; more.hidden = shown >= pairs.length;
+  };
+  more.onclick = page;
+  page();
 }
 
 /* ---------------- photo viewer ---------------- */
 const dlg = document.getElementById("viewer");
 let cur = null;
-function openViewer(title, items, i) { cur = { title, items, i }; show(); dlg.showModal(); }
+function openViewer(title, items, i, extra) { cur = { title, items, i, extra }; show(); dlg.showModal(); }
 function show() { const it = cur.items[cur.i]; dlg.querySelector("img").src = it.d;
-  dlg.querySelector("figcaption").textContent = `${cur.title} — ${it.label}`; }
+  dlg.querySelector("figcaption").replaceChildren(`${cur.title} — ${it.label}`, cur.extra ? cur.extra(cur.i) : ""); }
 dlg.querySelector(".close").onclick = () => dlg.close();
 dlg.querySelector(".prev").onclick = () => { cur.i = (cur.i - 1 + cur.items.length) % cur.items.length; show(); };
 dlg.querySelector(".next").onclick = () => { cur.i = (cur.i + 1) % cur.items.length; show(); };
-dlg.addEventListener("keydown", e => { if (e.key === "ArrowLeft") dlg.querySelector(".prev").click();
+dlg.addEventListener("keydown", e => { if (e.target.matches("input, textarea")) return;
+  if (e.key === "ArrowLeft") dlg.querySelector(".prev").click();
   if (e.key === "ArrowRight") dlg.querySelector(".next").click(); });

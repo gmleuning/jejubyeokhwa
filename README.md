@@ -42,8 +42,15 @@ This README describes the system as it is on 11 December 2026 (afternoon) and th
 
 **Working now**
 - The live site: map, mural pages, browse (including search by photo file name), topics.
-- Live admin (log in with "Admin" at the bottom of any page): edit fields, location and topics; click photos to hide or show them; split photos off into a new or existing mural (stays in split mode for the next group); merge into another mural; remove a mural (one click, with Undo). Maps on mural pages show nearby murals.
-- Data on the site: 762 murals, 6,473 photos (85 murals without a location).
+- Live admin (log in with "Admin" at the bottom of any page). On a mural page the photos sit right under the title, larger, for visitors and admin alike. Admin adds a column on the right:
+  - At the top: *Remove this mural* (one click, with Undo), *Split off photos…*, *Merge this into…*, and *See these photos on the timeline*.
+  - *Possibly the same*: up to five murals that look like this one, each with *Keep this*, *Keep the other* (a merge, with Undo) and *Not the same* (never suggested again for that pair).
+  - The fields: Korean title, artist, status, description, private notes, topics, tags, location.
+  - Click the title to rename it. Click a photo to hide or show it (shift-click for a run of photos); its ⤢ button opens it large with a caption box, *Make cover* and *Hide*. The *+* after the tags adds a tag.
+  - **Enter saves and goes back to the list you came from** (Ctrl+Enter in the description or notes). With nothing changed, Enter just goes back. Every save shows a note with Undo.
+- Admin → *timeline*: every dated photo in time order, grouped into runs by mural; unsorted runs have a red dashed border and the gap since the photo before is shown. Select photos (shift-click for a run) and move them to a mural or a new one, with Undo. *Next unsorted* jumps to the next photo that is in no mural.
+- Admin → *possibly the same*: every pair of murals that are 40 m apart or less, or were photographed within 20 minutes of each other and are 150 m apart or less, closest first, with the same three buttons.
+- Data on the site (after the import on 11 December): 939 murals, 13,521 photos, 12,847 of them placed in a mural.
 
 **The switch to the database (built 11 December; live once the import and first publish are done)**
 - Admin edits now write to the database, never to GitHub. Each one rewrites the public files of the murals it touched, so it shows within seconds, and each can be undone (right away, or later from Admin → *changes*). Private notes can be edited on the live site; they stay in the database.
@@ -71,7 +78,7 @@ Do these one at a time; each one is checked before the next starts.
 2. ~~Connect the `jeju-byeokhwa` database.~~ Done 11 December.
 3. ~~Create the tables.~~ Done 11 December (applied by the Worker from `db/schema.sql`).
 4. ~~Switch the Worker to the database.~~ Built 11 December: every admin action is a database write plus a rewrite of the touched murals' public files; the site reads those files; photo addresses are `p/<key>`. Editing by commits and the edit queue are gone.
-5. **Import and publish.** `python tools/build_import.py --out <folder outside this repository>` writes `import.json` and `REPORT.md` (placement rules are in the script's header). Grant reads the report; then, logged in on the live site, Admin → *import* → choose `import.json` → *Import into the database*, then *Check web copies*, then *Publish the public files*. Re-running any of them is harmless. Then check that an edit shows on the public site within seconds and that its Undo works.
+5. ~~Import and publish.~~ Done 11 December. `python tools/build_import.py --out <folder outside this repository>` writes `import.json` and `REPORT.md` (placement rules are in the script's header). Grant reads the report; then, logged in on the live site, Admin → *import* → choose `import.json` → *Import into the database*, then *Check web copies*, then *Publish the public files*. Re-running any of them is harmless. Then check that an edit shows on the public site within seconds and that its Undo works.
 6. **Unsorted view in admin**, with time and GPS suggestions shown per photo.
 7. **Add-photos tool** for new material (upload with metadata, add as unsorted). Long runs show a progress bar.
 8. **Retire the old pipeline:** (old tools already deleted) delete `site/data/murals.json`, `site/data/edits/`, `site/data/removed.json`, the old `img/` web copies (once nothing points at them) and this section of the README.
