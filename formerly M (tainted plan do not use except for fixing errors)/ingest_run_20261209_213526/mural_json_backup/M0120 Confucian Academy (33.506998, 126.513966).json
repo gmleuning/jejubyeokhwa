@@ -1,0 +1,59 @@
+{
+  "id": "M120",
+  "name": "Confucian Academy",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.506998,
+    "lon": 126.513965972222,
+    "source": "photo GPS (median of 4)",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-21_172746_IMG_20190621_172744690_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-21 17:27:46",
+      "gps": [
+        33.506998,
+        126.513966
+      ]
+    },
+    {
+      "file": "2019-06-21_172751_IMG_20190621_172747943_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-21 17:27:51",
+      "gps": [
+        33.506998,
+        126.513966
+      ]
+    },
+    {
+      "file": "2019-06-21_172756_IMG_20190621_172754090_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-21 17:27:56",
+      "gps": [
+        33.506998,
+        126.513966
+      ]
+    },
+    {
+      "file": "2019-06-21_172807_IMG_20190621_172802988_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-21 17:28:07",
+      "gps": [
+        33.506998,
+        126.513966
+      ]
+    }
+  ]
+}

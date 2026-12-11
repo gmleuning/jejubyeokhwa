@@ -1,0 +1,145 @@
+{
+  "id": "M0231",
+  "name": "Unnamed site, Jeju City (2019-06-18)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.503686,
+    "lon": 126.515079,
+    "source": "photo GPS (median of 7)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2019-06-18 1913 (33.50369, 126.51508) Unsorted Location Dots (14 photos)': 14 files, GPS points within 17 m of the centre. Not yet checked whether this is one mural, several, or none.",
+  "instances": [
+    {
+      "file": "2019-06-18_191337_IMG_0105.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:13:37",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_191348_IMG_0106.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:13:48",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_191357_IMG_0107.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:13:57",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_191400_IMG_20190618_191359214.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:14:00",
+      "gps": [
+        33.503616,
+        126.51492
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_191405_IMG_0108.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:14:05",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_191405_IMG_20190618_191404105.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:14:05",
+      "gps": [
+        33.503616,
+        126.51492
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_191410_IMG_0109.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:14:10",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_191412_IMG_20190618_191410916.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:14:12",
+      "gps": [
+        33.503616,
+        126.51492
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_191415_IMG_0110.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:14:15",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_191417_IMG_20190618_191413956_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:14:17",
+      "gps": [
+        33.503686,
+        126.515079
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_191422_IMG_0111.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:14:22",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_191423_IMG_20190618_191422445.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:14:23",
+      "gps": [
+        33.503686,
+        126.515079
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_191425_IMG_20190618_191424566.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:14:25",
+      "gps": [
+        33.503686,
+        126.515079
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_191431_IMG_20190618_191430386.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:14:31",
+      "gps": [
+        33.503686,
+        126.515079
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    }
+  ]
+}

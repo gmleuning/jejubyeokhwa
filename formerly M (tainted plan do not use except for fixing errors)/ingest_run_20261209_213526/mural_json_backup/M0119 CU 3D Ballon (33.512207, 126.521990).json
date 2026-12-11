@@ -1,0 +1,59 @@
+{
+  "id": "M119",
+  "name": "CU 3D Ballon",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.5122069722222,
+    "lon": 126.52199,
+    "source": "photo GPS (median of 4)",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-21_100542_IMG_20190621_100541369.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-21 10:05:42",
+      "gps": [
+        33.512207,
+        126.52199
+      ]
+    },
+    {
+      "file": "2019-06-21_100549_IMG_20190621_100549088.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-21 10:05:49",
+      "gps": [
+        33.512207,
+        126.52199
+      ]
+    },
+    {
+      "file": "2019-06-21_100554_IMG_20190621_100551787.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-21 10:05:54",
+      "gps": [
+        33.512207,
+        126.52199
+      ]
+    },
+    {
+      "file": "2019-06-21_100602_IMG_20190621_100559513_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-21 10:06:02",
+      "gps": [
+        33.512207,
+        126.52199
+      ]
+    }
+  ]
+}

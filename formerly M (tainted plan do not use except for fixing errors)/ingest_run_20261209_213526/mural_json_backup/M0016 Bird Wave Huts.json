@@ -1,0 +1,31 @@
+{
+  "id": "M016",
+  "name": "Bird Wave Huts",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2013-06-09_111916_IMG_3863.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-09 11:19:16"
+    },
+    {
+      "file": "2013-06-09_144733_IMG_3893.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-09 14:47:33"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "M037",
+  "name": "Jeju-Si Old Haenyeo Photo",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2013-06-10_133145_IMG_3980.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-10 13:31:45"
+    },
+    {
+      "file": "2013-06-10_133151_IMG_3981.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-10 13:31:51"
+    },
+    {
+      "file": "2013-06-10_133156_IMG_3982.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-10 13:31:56"
+    }
+  ]
+}

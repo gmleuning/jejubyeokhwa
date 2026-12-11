@@ -1,0 +1,31 @@
+{
+  "id": "M008",
+  "name": "Seongsan Ilchubong Decay",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.3881254,
+    "lon": 126.8917284,
+    "source": "folder name",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2013-06-08_172708_IMG_3780.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-08 17:27:08"
+    },
+    {
+      "file": "2013-06-08_172714_IMG_3781.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-08 17:27:14"
+    }
+  ]
+}

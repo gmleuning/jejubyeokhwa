@@ -1,0 +1,458 @@
+{
+  "id": "M154",
+  "name": "Hillclimb Lightboxes and Murals",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.514827,
+    "lon": 126.51648,
+    "source": "folder name",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2016-07-24_065357_IMG_0602.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:53:57"
+    },
+    {
+      "file": "2016-07-24_065410_IMG_0603.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:54:10"
+    },
+    {
+      "file": "2016-07-24_065427_IMG_0604.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:54:27"
+    },
+    {
+      "file": "2016-07-24_065441_IMG_0605.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:54:41"
+    },
+    {
+      "file": "2016-07-24_065452_IMG_0606.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:54:52"
+    },
+    {
+      "file": "2016-07-24_065502_IMG_0607.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:55:02"
+    },
+    {
+      "file": "2016-07-24_065512_IMG_0608.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:55:12"
+    },
+    {
+      "file": "2016-07-24_065516_IMG_0609.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:55:16"
+    },
+    {
+      "file": "2016-07-24_065526_IMG_0610.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:55:26"
+    },
+    {
+      "file": "2016-07-24_065533_IMG_0611.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:55:33"
+    },
+    {
+      "file": "2016-07-24_065537_IMG_0612.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:55:37"
+    },
+    {
+      "file": "2016-07-24_065541_IMG_0613.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:55:41"
+    },
+    {
+      "file": "2016-07-24_065546_IMG_0614.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:55:46"
+    },
+    {
+      "file": "2016-07-24_065550_IMG_0615.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:55:50"
+    },
+    {
+      "file": "2016-07-24_065552_IMG_0616.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:55:52"
+    },
+    {
+      "file": "2016-07-24_065556_IMG_0617.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:55:56"
+    },
+    {
+      "file": "2016-07-24_065600_IMG_0618.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:56:00"
+    },
+    {
+      "file": "2016-07-24_065604_IMG_0619.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:56:04"
+    },
+    {
+      "file": "2016-07-24_065606_IMG_0620.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:56:06"
+    },
+    {
+      "file": "2016-07-24_065610_IMG_0621.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:56:10"
+    },
+    {
+      "file": "2016-07-24_065615_IMG_0622.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:56:15"
+    },
+    {
+      "file": "2016-07-24_065621_IMG_0623.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:56:21"
+    },
+    {
+      "file": "2016-07-24_065628_IMG_0624.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:56:28"
+    },
+    {
+      "file": "2016-07-24_065630_IMG_0625.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:56:30"
+    },
+    {
+      "file": "2016-07-24_065633_IMG_0626.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:56:33"
+    },
+    {
+      "file": "2016-07-24_065639_IMG_0627.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:56:39"
+    },
+    {
+      "file": "2016-07-24_065735_IMG_0628.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:57:35"
+    },
+    {
+      "file": "2016-07-24_065740_IMG_0629.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:57:40"
+    },
+    {
+      "file": "2016-07-24_065745_IMG_0630.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:57:45"
+    },
+    {
+      "file": "2016-07-24_065751_IMG_0631.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:57:51"
+    },
+    {
+      "file": "2016-07-24_065759_IMG_0632.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:57:59"
+    },
+    {
+      "file": "2016-07-24_065805_IMG_0633.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:58:05"
+    },
+    {
+      "file": "2016-07-24_065814_IMG_0634.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:58:14"
+    },
+    {
+      "file": "2016-07-24_065824_IMG_0635.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:58:24"
+    },
+    {
+      "file": "2016-07-24_065827_IMG_0636.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:58:27"
+    },
+    {
+      "file": "2016-07-24_065829_IMG_0637.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:58:29"
+    },
+    {
+      "file": "2016-07-24_065835_IMG_0638.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:58:35"
+    },
+    {
+      "file": "2016-07-24_065845_IMG_0639.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:58:45"
+    },
+    {
+      "file": "2016-07-24_065853_IMG_0640.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:58:53"
+    },
+    {
+      "file": "2016-07-24_071044_IMG_0658.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:10:44"
+    },
+    {
+      "file": "2016-07-24_071048_IMG_0659.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:10:48"
+    },
+    {
+      "file": "2016-07-24_071104_IMG_0660.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:11:04"
+    },
+    {
+      "file": "2016-07-24_071108_IMG_0661.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:11:08"
+    },
+    {
+      "file": "2016-07-24_071113_IMG_0662.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:11:13"
+    },
+    {
+      "file": "2016-07-24_071115_IMG_0663.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:11:15"
+    },
+    {
+      "file": "2016-07-24_071119_IMG_0664.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:11:19"
+    },
+    {
+      "file": "2016-07-24_071131_IMG_0665.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:11:31"
+    },
+    {
+      "file": "2016-07-24_071135_IMG_0666.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:11:35"
+    },
+    {
+      "file": "2016-07-24_071140_IMG_0667.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:11:40"
+    },
+    {
+      "file": "2016-07-24_071144_IMG_0668.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:11:44"
+    },
+    {
+      "file": "2016-07-24_071148_IMG_0669.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:11:48"
+    },
+    {
+      "file": "2016-07-24_071152_IMG_0670.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:11:52"
+    },
+    {
+      "file": "2016-07-24_071155_IMG_0671.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:11:55"
+    },
+    {
+      "file": "2016-07-24_071159_IMG_0672.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:11:59"
+    },
+    {
+      "file": "2016-07-24_071204_IMG_0673.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:12:04"
+    },
+    {
+      "file": "2016-07-24_071208_IMG_0674.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:12:08"
+    },
+    {
+      "file": "2016-07-24_071213_IMG_0675.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:12:13"
+    },
+    {
+      "file": "2016-07-24_071218_IMG_0676.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:12:18"
+    },
+    {
+      "file": "2016-07-24_071222_IMG_0677.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:12:22"
+    },
+    {
+      "file": "2016-07-24_071230_IMG_0678.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:12:30"
+    },
+    {
+      "file": "2016-07-24_071236_IMG_0679.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:12:36"
+    },
+    {
+      "file": "2016-07-24_071238_IMG_0680.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:12:38"
+    },
+    {
+      "file": "2016-07-24_071247_IMG_0681.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:12:47"
+    },
+    {
+      "file": "2016-07-24_071253_IMG_0682.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:12:53"
+    },
+    {
+      "file": "2016-07-24_071257_IMG_0683.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:12:57"
+    },
+    {
+      "file": "2016-07-24_071301_IMG_0684.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:13:01"
+    },
+    {
+      "file": "2016-07-24_071309_IMG_0685.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:13:09"
+    },
+    {
+      "file": "2016-07-24_071318_IMG_0686.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:13:18"
+    },
+    {
+      "file": "2016-07-24_071330_IMG_0687.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:13:30"
+    },
+    {
+      "file": "2016-07-24_071349_IMG_0688.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:13:49"
+    },
+    {
+      "file": "2016-07-24_071350_IMG_0689.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 07:13:50"
+    },
+    {
+      "file": "naver.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)"
+    },
+    {
+      "file": "naver_2.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)",
+      "duplicate_of": "naver.png"
+    }
+  ]
+}

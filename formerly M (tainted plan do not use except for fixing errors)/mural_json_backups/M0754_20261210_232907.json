@@ -1,0 +1,41 @@
+{
+  "id": "M0754",
+  "name": "Unnamed site, North coast (2026-08-28)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.556357,
+    "lon": 126.760337,
+    "source": "photo GPS (median of 2)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2026-08-28 1101 (33.55636, 126.76034) (2 photos)': 2 files, GPS points within 10 m of the centre. Not yet checked whether this is one mural, several, or none.",
+  "instances": [
+    {
+      "file": "PXL_20260828_020154022.MP.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-08-28 11:01:54",
+      "gps": [
+        33.5563,
+        126.760414
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260828_020402012.MP.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-08-28 11:04:02",
+      "gps": [
+        33.556414,
+        126.760261
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    }
+  ]
+}

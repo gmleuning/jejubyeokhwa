@@ -1,0 +1,25 @@
+{
+  "id": "M032",
+  "name": "Seogwipo Raft (Storyteller)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2013-06-07_093552_IMG_3581.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-07 09:35:52"
+    }
+  ]
+}

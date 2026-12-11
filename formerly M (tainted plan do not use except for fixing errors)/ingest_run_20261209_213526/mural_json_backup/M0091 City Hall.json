@@ -1,0 +1,25 @@
+{
+  "id": "M091",
+  "name": "City Hall",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-18_084150_IMG_20190618_084147000_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 08:41:50"
+    }
+  ]
+}

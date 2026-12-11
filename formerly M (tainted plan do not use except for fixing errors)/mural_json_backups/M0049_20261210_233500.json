@@ -1,0 +1,31 @@
+{
+  "id": "M0049",
+  "name": "Interview Street",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-17_183001_IMG_20190617_183001212.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 18:30:01"
+    },
+    {
+      "file": "2019-06-17_190145_IMG_20190617_190144520.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 19:01:45"
+    }
+  ]
+}

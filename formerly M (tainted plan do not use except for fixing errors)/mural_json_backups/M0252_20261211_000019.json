@@ -1,0 +1,79 @@
+{
+  "id": "M0252",
+  "name": "North of Market Mural (2019-06-23)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.511353,
+    "lon": 126.528257,
+    "source": "photo GPS (median of 1)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2019-06-23 1438 (33.51135, 126.52826) 623 North of Market Mural (8 photos)': 8 files, GPS points within 0 m of the centre. Not yet checked whether this is one mural, several, or none.",
+  "instances": [
+    {
+      "file": "2019-06-23_143847_IMG_0270.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 14:38:47",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-23_143849_IMG_0271.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 14:38:49",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-23_143908_IMG_0272.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 14:39:08",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-23_143928_IMG_0273.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 14:39:28",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-23_143941_IMG_0274.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 14:39:41",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-23_143946_IMG_20190623_143945294.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 14:39:46",
+      "gps": [
+        33.511353,
+        126.528257
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-23_143948_IMG_0275.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 14:39:48",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-23_144007_IMG_0276.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 14:40:07",
+      "note": "from GPS cluster folder on 2026-12-09"
+    }
+  ]
+}

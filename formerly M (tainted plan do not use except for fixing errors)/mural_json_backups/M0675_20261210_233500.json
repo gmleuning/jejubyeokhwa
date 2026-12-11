@@ -1,0 +1,41 @@
+{
+  "id": "M0675",
+  "name": "Unnamed site, West (2025-12-03)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.289069,
+    "lon": 126.321944,
+    "source": "photo GPS (median of 2)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2025-12-03 1220 (33.28907, 126.32194) (2 photos)': 2 files, GPS points within 0 m of the centre. Not yet checked whether this is one mural, several, or none.",
+  "instances": [
+    {
+      "file": "PXL_20251203_032024450.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2025,
+      "captured": "2025-12-03 12:20:24",
+      "gps": [
+        33.289069,
+        126.321944
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20251203_032047693.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2025,
+      "captured": "2025-12-03 12:20:47",
+      "gps": [
+        33.289069,
+        126.321944
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    }
+  ]
+}

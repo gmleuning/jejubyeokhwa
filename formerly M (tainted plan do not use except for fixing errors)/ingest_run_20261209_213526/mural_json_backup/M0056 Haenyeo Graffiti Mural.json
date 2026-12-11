@@ -1,0 +1,43 @@
+{
+  "id": "M056",
+  "name": "Haenyeo Graffiti Mural",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-13_190518_IMG_20190613_190517263.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-13 19:05:18"
+    },
+    {
+      "file": "2019-06-13_190526_IMG_20190613_190522955_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-13 19:05:26"
+    },
+    {
+      "file": "2019-06-13_190540_IMG_20190613_190536893_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-13 19:05:40"
+    },
+    {
+      "file": "2019-06-13_190602_IMG_20190613_190602195.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-13 19:06:02"
+    }
+  ]
+}

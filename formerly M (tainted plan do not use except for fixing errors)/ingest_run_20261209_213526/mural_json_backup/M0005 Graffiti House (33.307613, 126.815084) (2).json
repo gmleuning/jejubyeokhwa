@@ -1,0 +1,113 @@
+{
+  "id": "M0005",
+  "name": "Graffiti House",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.3076128,
+    "lon": 126.8150841,
+    "source": "folder name",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2011.png",
+      "kind": "reference",
+      "year": 2011,
+      "note": "street-view capture (source to confirm: Google / Kakao / Naver); year = imagery year in filename"
+    },
+    {
+      "file": "2011_2.png",
+      "kind": "reference",
+      "year": 2011,
+      "note": "street-view capture (source to confirm: Google / Kakao / Naver); year = imagery year in filename",
+      "duplicate_of": "2011.png"
+    },
+    {
+      "file": "2013-06-07_161458_IMG_3679.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-07 16:14:58"
+    },
+    {
+      "file": "2013-06-07_161519_IMG_3680.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-07 16:15:19"
+    },
+    {
+      "file": "2013-06-07_161527_IMG_3681.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-07 16:15:27"
+    },
+    {
+      "file": "2013-06-07_161533_IMG_3682.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-07 16:15:33"
+    },
+    {
+      "file": "2013-06-07_161552_IMG_3683.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-07 16:15:52"
+    },
+    {
+      "file": "2013-06-07_161606_IMG_3684.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-07 16:16:06"
+    },
+    {
+      "file": "2013-06-07_161615_IMG_3685.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-07 16:16:15"
+    },
+    {
+      "file": "2015.png",
+      "kind": "reference",
+      "year": 2015,
+      "note": "street-view capture (source to confirm: Google / Kakao / Naver); year = imagery year in filename"
+    },
+    {
+      "file": "2015_2.png",
+      "kind": "reference",
+      "year": 2015,
+      "note": "street-view capture (source to confirm: Google / Kakao / Naver); year = imagery year in filename",
+      "duplicate_of": "2015.png"
+    },
+    {
+      "file": "2017.png",
+      "kind": "reference",
+      "year": 2017,
+      "note": "street-view capture (source to confirm: Google / Kakao / Naver); year = imagery year in filename"
+    },
+    {
+      "file": "2017_2.png",
+      "kind": "reference",
+      "year": 2017,
+      "note": "street-view capture (source to confirm: Google / Kakao / Naver); year = imagery year in filename",
+      "duplicate_of": "2017.png"
+    },
+    {
+      "file": "2019.png",
+      "kind": "reference",
+      "year": 2019,
+      "note": "street-view capture (source to confirm: Google / Kakao / Naver); year = imagery year in filename"
+    },
+    {
+      "file": "2019_2.png",
+      "kind": "reference",
+      "year": 2019,
+      "note": "street-view capture (source to confirm: Google / Kakao / Naver); year = imagery year in filename",
+      "duplicate_of": "2019.png"
+    }
+  ]
+}

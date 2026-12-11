@@ -1,0 +1,43 @@
+{
+  "id": "M172",
+  "name": "Blank Pumps",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "33.3149219,126.837634 Blank.png",
+      "kind": "reference",
+      "year": null,
+      "note": "map/street view capture"
+    },
+    {
+      "file": "33.3164369,126.8399713 Blank built in 2013.png",
+      "kind": "reference",
+      "year": 2013,
+      "note": "street-view capture (source to confirm: Google / Kakao / Naver); year = imagery year in filename"
+    },
+    {
+      "file": "33.3360308,126.8475316 Blank built 2013.png",
+      "kind": "reference",
+      "year": 2013,
+      "note": "street-view capture (source to confirm: Google / Kakao / Naver); year = imagery year in filename"
+    },
+    {
+      "file": "33.3389981,126.8527215 Blueblank.png",
+      "kind": "reference",
+      "year": null,
+      "note": "map/street view capture"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+=== git pull
+From https://github.com/gmleuning/jejubyeokhwa
+ * branch            main       -> FETCH_HEAD
+   0f0e936..ce964a0  main       -> origin/main
+Updating 0f0e936..ce964a0
+Fast-forward
+ functions/api/[[path]].js  |  44 +++-
+ site/app.js                |  70 ++---
+ site/data/edits/M0001.json |  50 ++++
+ site/data/edits/M0012.json |  31 +++
+ site/data/edits/M0047.json |   6 +
+ site/data/edits/M0049.json |   6 +
+ site/data/edits/M0052.json |   6 +
+ site/data/edits/M0090.json |  23 ++
+ site/data/edits/M0289.json |  36 +++
+ site/data/edits/M0675.json |   6 +
+ site/data/edits/M0766.json |  14 +
+ site/data/murals.json      |   2 +-
+ site/data/removed.json     | 621 +++++++++++++++++++++++++++++++++++++++++++++
+ tools/archive_ops.py       |  19 ++
+ tools/attach_by_time.py    | 138 ++++++++++
+ tools/build_site.py        |   3 +
+ tools/serve.py             |  12 +-
+ 17 files changed, 1046 insertions(+), 41 deletions(-)
+ create mode 100644 site/data/edits/M0001.json
+ create mode 100644 site/data/edits/M0012.json
+ create mode 100644 site/data/edits/M0047.json
+ create mode 100644 site/data/edits/M0049.json
+ create mode 100644 site/data/edits/M0052.json
+ create mode 100644 site/data/edits/M0090.json
+ create mode 100644 site/data/edits/M0289.json
+ create mode 100644 site/data/edits/M0675.json
+ create mode 100644 site/data/edits/M0766.json
+ create mode 100644 site/data/removed.json
+ create mode 100644 tools/attach_by_time.py
+=== attach Canon photos by time
+3564 GPS-tagged photos in 762 murals to match against
+to attach 489 -> 38 murals; ambiguous 594; nothing near 5767; undated 0
+report: M:\Jeju\Mural Map\_sort_logs\attach_by_time_20261210_232907.md
+done. undo: M:\Jeju\Mural Map\_sort_logs\undo_attach_by_time_20261210_232907.ps1
+=== build
+  split 3 file(s) off M0289 -> M0763 Umbrella
+M0289: split 3 file(s) off into M0763 (from the live site)
+  split 2 file(s) off M0289 -> M0764 Flower Children
+M0289: split 2 file(s) off into M0764 (from the live site)
+  split 2 file(s) off M0289 -> M0765 Leafs
+M0289: split 2 file(s) off into M0765 (from the live site)
+  removed M0675: M0675 Unnamed site, West (2025-12-03) -> M:\Jeju\Mural Map\_removed murals\M0675 Unnamed site, West (2025-12-03)
+M0675: removed (from the live site); folder now in M:\Jeju\Mural Map\_removed murals\M0675 Unnamed site, West (2025-12-03)
+M0001: applied an edit from the live site
+M0001: applied an edit from the live site
+M0012: applied an edit from the live site
+  removed M0049: M0049 Interview Street -> M:\Jeju\Mural Map\_removed murals\M0049 Interview Street
+M0049: removed (from the live site); folder now in M:\Jeju\Mural Map\_removed murals\M0049 Interview Street
+  removed M0052: M0052 Busan Station to Terminal Mural -> M:\Jeju\Mural Map\_removed murals\M0052 Busan Station to Terminal Mural
+M0052: removed (from the live site); folder now in M:\Jeju\Mural Map\_removed murals\M0052 Busan Station to Terminal Mural
+  removed M0047: M0047 Photo Zone -> M:\Jeju\Mural Map\_removed murals\M0047 Photo Zone
+M0047: removed (from the live site); folder now in M:\Jeju\Mural Map\_removed murals\M0047 Photo Zone
+!! M0090: couldn't apply a live-site split: 'charmap' codec can't encode characters in position 37-39: character maps to <undefined>  (left in the queue)
+!! M0090: couldn't apply a live-site split: 'charmap' codec can't encode characters in position 37-39: character maps to <undefined>  (left in the queue)
+  split 3 file(s) off M0766 -> M0767 Loverboy
+M0766: split 3 file(s) off into M0767 (from the live site)
+  25/763 murals done, 0 images made
+  50/763 murals done, 0 images made
+  75/763 murals done, 0 images made
+  100/763 murals done, 0 images made
+  125/763 murals done, 0 images made
+  150/763 murals done, 33 images made
+  175/763 murals done, 33 images made
+  200/763 murals done, 171 images made
+  225/763 murals done, 253 images made
+  250/763 murals done, 286 images made
+  275/763 murals done, 349 images made
+  300/763 murals done, 370 images made
+  325/763 murals done, 378 images made
+  350/763 murals done, 430 images made
+  375/763 murals done, 458 images made
+  400/763 murals done, 458 images made
+  425/763 murals done, 458 images made
+  450/763 murals done, 458 images made
+  475/763 murals done, 458 images made
+  500/763 murals done, 458 images made
+  525/763 murals done, 458 images made
+  550/763 murals done, 458 images made
+  575/763 murals done, 458 images made
+  600/763 murals done, 458 images made
+  625/763 murals done, 458 images made
+  650/763 murals done, 458 images made
+  675/763 murals done, 458 images made
+  700/763 murals done, 458 images made
+  725/763 murals done, 460 images made
+  750/763 murals done, 489 images made
+  763/763 murals done, 489 images made
+
+763 murals in site\data\murals.json (679 on the map); 489 images (re)made
+=== upload new photos
+=== publish
+[main e798a71] Attach Canon photos by time; rebuild
+ 9 files changed, 1 insertion(+), 156 deletions(-)
+ delete mode 100644 site/data/edits/M0001.json
+ delete mode 100644 site/data/edits/M0012.json
+ delete mode 100644 site/data/edits/M0047.json
+ delete mode 100644 site/data/edits/M0049.json
+ delete mode 100644 site/data/edits/M0052.json
+ delete mode 100644 site/data/edits/M0289.json
+ delete mode 100644 site/data/edits/M0675.json
+ delete mode 100644 site/data/edits/M0766.json
+From https://github.com/gmleuning/jejubyeokhwa
+ * branch            main       -> FETCH_HEAD
+   ce964a0..e464662  main       -> origin/main
+Rebasing (1/1)CONFLICT (modify/delete): site/data/edits/M0766.json deleted in e798a71 (Attach Canon photos by time; rebuild) and modified in HEAD.  Version HEAD of site/data/edits/M0766.json left in tree.
+Auto-merging site/data/murals.json
+CONFLICT (content): Merge conflict in site/data/murals.json
+error: could not apply e798a71... Attach Canon photos by time; rebuild
+hint: Resolve all conflicts manually, mark them as resolved with
+hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
+hint: You can instead skip this commit: run "git rebase --skip".
+hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
+Could not apply e798a71... # Attach Canon photos by time; rebuild
+To https://github.com/gmleuning/jejubyeokhwa.git
+ ! [rejected]        main -> main (non-fast-forward)
+error: failed to push some refs to 'https://github.com/gmleuning/jejubyeokhwa.git'
+hint: Updates were rejected because a pushed branch tip is behind its remote
+hint: counterpart. If you want to integrate the remote changes, use 'git pull'
+hint: before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+=== FINISHED

@@ -1,0 +1,89 @@
+{
+  "id": "M063",
+  "name": "Chungchun Near JNU Mural Project Info Mural",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.498953,
+    "lon": 126.528858972222,
+    "source": "photo GPS (median of 1)",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-14_132152_IMG_20190614_132151517.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:21:52"
+    },
+    {
+      "file": "2019-06-14_132227_IMG_20190614_132224539_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:22:27"
+    },
+    {
+      "file": "2019-06-14_132230_IMG_20190614_132230102.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:22:30"
+    },
+    {
+      "file": "2019-06-14_132236_IMG_20190614_132236315.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:22:36"
+    },
+    {
+      "file": "2019-06-14_132245_IMG_20190614_132242970_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:22:45"
+    },
+    {
+      "file": "2019-06-14_132253_IMG_20190614_132252871.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:22:53"
+    },
+    {
+      "file": "2019-06-14_132321_IMG_20190614_132320268.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:23:21"
+    },
+    {
+      "file": "2019-06-14_132601_IMG_20190614_132559744_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:26:01"
+    },
+    {
+      "file": "2019-06-14_132607_IMG_20190614_132605244_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:26:07"
+    },
+    {
+      "file": "2019-06-18_181954_IMG_20190618_181953179.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 18:19:54",
+      "gps": [
+        33.498953,
+        126.528859
+      ]
+    },
+    {
+      "file": "IMG_20190614_132304000.png",
+      "kind": "screenshot",
+      "year": 2019,
+      "note": "phone screenshot"
+    }
+  ]
+}

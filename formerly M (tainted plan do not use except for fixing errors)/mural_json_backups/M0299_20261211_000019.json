@@ -1,0 +1,122 @@
+{
+  "id": "M0299",
+  "name": "Dubaengi Alley (2019-06-28)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.511243,
+    "lon": 126.535166,
+    "source": "photo GPS (median of 3)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2019-06-28 1738 (33.51124, 126.53517) 628 Dubaengi Alley (13 photos)': 13 files, GPS points within 10 m of the centre. Not yet checked whether this is one mural, several, or none.",
+  "instances": [
+    {
+      "file": "2019-06-28_173822_IMG_0925.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-28 17:38:22",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-28_173824_IMG_0926.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-28 17:38:24",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-28_173835_IMG_20190628_173833065_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-28 17:38:35",
+      "gps": [
+        33.511243,
+        126.535166
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-28_173837_IMG_0927.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-28 17:38:37",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-28_173838_IMG_0928.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-28 17:38:38",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-28_173857_IMG_0929.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-28 17:38:57",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-28_173902_IMG_0930.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-28 17:39:02",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-28_173907_IMG_0931.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-28 17:39:07",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-28_174033_IMG_20190628_174032641.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-28 17:40:33",
+      "gps": [
+        33.511243,
+        126.535166
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-28_174035_IMG_0934.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-28 17:40:35",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-28_174036_IMG_20190628_174035375.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-28 17:40:36",
+      "gps": [
+        33.511218,
+        126.535068
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-28_174045_IMG_0935.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-28 17:40:45",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-28_174056_IMG_0936.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-28 17:40:56",
+      "note": "from GPS cluster folder on 2026-12-09"
+    }
+  ]
+}

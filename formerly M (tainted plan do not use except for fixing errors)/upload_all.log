@@ -1,0 +1,58 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261211001321
+Username: SKIL\thegr
+RunAs User: SKIL\thegr
+Configuration Name: 
+Machine: SKIL (Microsoft Windows NT 10.0.26300.0)
+Host Application: powershell -NoProfile -ExecutionPolicy Bypass -File M:\Jeju\Mural Map\_sort_logs\upload_all.ps1
+Process ID: 9000
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+git : fatal: no rebase in progress
+At M:\Jeju\Mural Map\_sort_logs\upload_all.ps1:5 char:1
++ git rebase --abort 2>$null
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: no rebase in progress:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+remote: Enumerating objects: 22, done.
+remote: Counting objects: 100% (22/22), done.
+remote: Compressing objects: 100% (12/12), done.
+remote: Total 18 (delta 12), reused 12 (delta 6), pack-reused 0 (from 0)
+Unpacking objects: 100% (18/18), 10.08 KiB | 7.00 KiB/s, done.
+From https://github.com/gmleuning/jejubyeokhwa
+   b85e686..da79b6a  main       -> origin/main
+HEAD is now at da79b6a upload_all: progress bar
+[##########################----]  87.9%  27600/31398 photos  uploaded           105.9 min gone, ~  15 min left  (3 unrea
+[##########################----]  88.9%  27900/31398 photos  uploaded           107.0 min gone, ~  13 min left  (3 unrea
+[##########################----]  89.8%  28200/31398 photos  uploaded           108.1 min gone, ~  12 min left  (3 unrea
+[###########################---]  90.8%  28500/31398 photos  uploaded           109.4 min gone, ~  11 min left  (3 unrea
+[###########################---]  91.7%  28800/31398 photos  uploaded           110.5 min gone, ~  10 min left  (3 unrea
+[###########################---]  92.7%  29100/31398 photos  uploaded           111.6 min gone, ~   9 min left  (3 unrea
+[############################--]  93.6%  29400/31398 photos  uploaded           113.0 min gone, ~   8 min left  (3 unrea
+[############################--]  94.6%  29700/31398 photos  uploaded           114.1 min gone, ~   7 min left  (3 unrea
+[############################--]  95.5%  30000/31398 photos  uploaded           115.4 min gone, ~   5 min left  (3 unrea
+[############################--]  96.5%  30300/31398 photos  uploaded           116.6 min gone, ~   4 min left  (3 unrea
+[#############################-]  97.5%  30600/31398 photos  uploaded           118.0 min gone, ~   3 min left  (3 unrea
+[#############################-]  98.4%  30900/31398 photos  uploaded           119.2 min gone, ~   2 min left  (3 unrea
+[#############################-]  99.4%  31200/31398 photos  uploaded           120.3 min gone, ~   1 min left  (3 unrea
+[#############################-] 100.0%  31390/31398 photos  making web copies  120.8 min gone, ~   0 min left  C:\Users
+\thegr\AppData\Local\Programs\Python\Python313\Lib\site-packages\PIL\Image.py:1047: UserWarning: Palette images with Tra
+nsparency expressed in bytes should be converted to RGBA images
+  warnings.warn(
+[##############################] 100.0%  31398/31398 photos  uploaded           121.3 min gone, ~   0 min left  (3 unrea
+dable)  !! couldn't push the photo list; it is in site\data\photos.jsonl
+
+FINISHED: all photos uploaded
+**********************
+Windows PowerShell transcript end
+End time: 20261211021508
+**********************

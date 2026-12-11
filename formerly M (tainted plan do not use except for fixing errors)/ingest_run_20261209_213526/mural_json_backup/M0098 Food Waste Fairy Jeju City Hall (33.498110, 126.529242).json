@@ -1,0 +1,149 @@
+{
+  "id": "M098",
+  "name": "Food Waste Fairy Jeju City Hall",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.4981099722222,
+    "lon": 126.529241972222,
+    "source": "photo GPS (median of 1)",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-18_143030_IMG_0050.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:30:30"
+    },
+    {
+      "file": "2019-06-18_143038_IMG_0051.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:30:38"
+    },
+    {
+      "file": "2019-06-18_143042_IMG_0052.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:30:42"
+    },
+    {
+      "file": "2019-06-18_143050_IMG_0053.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:30:50"
+    },
+    {
+      "file": "2019-06-18_143057_IMG_20190618_143055239_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:30:57"
+    },
+    {
+      "file": "2019-06-18_143058_IMG_0054.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:30:58"
+    },
+    {
+      "file": "2019-06-18_143103_IMG_0055.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:31:03"
+    },
+    {
+      "file": "2019-06-18_143104_IMG_20190618_143103936.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:31:04"
+    },
+    {
+      "file": "2019-06-18_143108_IMG_0056.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:31:08"
+    },
+    {
+      "file": "2019-06-18_143111_IMG_20190618_143111299.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:31:11"
+    },
+    {
+      "file": "2019-06-18_143115_IMG_0057.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:31:15"
+    },
+    {
+      "file": "2019-06-18_143120_IMG_20190618_143118660_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:31:20"
+    },
+    {
+      "file": "2019-06-18_143123_IMG_0058.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:31:23"
+    },
+    {
+      "file": "2019-06-18_143127_IMG_0059.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:31:27"
+    },
+    {
+      "file": "2019-06-18_143127_IMG_20190618_143127127.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:31:27"
+    },
+    {
+      "file": "2019-06-18_143132_IMG_0060.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:31:32"
+    },
+    {
+      "file": "2019-06-18_143143_IMG_0061.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:31:43"
+    },
+    {
+      "file": "2019-06-18_143150_IMG_0062.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:31:50"
+    },
+    {
+      "file": "2019-06-18_143207_IMG_0063.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:32:07"
+    },
+    {
+      "file": "2019-06-18_143215_IMG_0064.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:32:15"
+    },
+    {
+      "file": "2019-06-18_182126_IMG_20190618_182125700.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 18:21:26",
+      "gps": [
+        33.49811,
+        126.529242
+      ]
+    }
+  ]
+}

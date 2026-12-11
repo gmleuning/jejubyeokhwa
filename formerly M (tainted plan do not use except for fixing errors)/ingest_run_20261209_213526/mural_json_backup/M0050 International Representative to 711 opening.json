@@ -1,0 +1,114 @@
+{
+  "id": "M050",
+  "name": "International Representative to 711 opening",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-30_175017_IMG_1436.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 17:50:17"
+    },
+    {
+      "file": "2019-06-30_175026_IMG_1437.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 17:50:26"
+    },
+    {
+      "file": "2019-06-30_175127_IMG_1438.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 17:51:27"
+    },
+    {
+      "file": "2019-06-30_175143_IMG_1440.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 17:51:43"
+    },
+    {
+      "file": "2019-06-30_175151_IMG_1441.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 17:51:51"
+    },
+    {
+      "file": "2019-06-30_175156_IMG_1443.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 17:51:56"
+    },
+    {
+      "file": "2019-06-30_175208_IMG_1444.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 17:52:08"
+    },
+    {
+      "file": "2019-06-30_175218_IMG_1445.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 17:52:18"
+    },
+    {
+      "file": "2019-06-30_175225_IMG_1446.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 17:52:25"
+    },
+    {
+      "file": "2019-06-30_181200_IMG_1447.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 18:12:00"
+    },
+    {
+      "file": "2019-06-30_183907_IMG_1450.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 18:39:07"
+    },
+    {
+      "file": "2019-06-30_183912_IMG_1451.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 18:39:12"
+    },
+    {
+      "file": "2019-06-30_183941_IMG_1454.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 18:39:41"
+    },
+    {
+      "file": "2019-06-30_184115_IMG_1456.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 18:41:15"
+    },
+    {
+      "file": "2019-06-30_184120_IMG_1457.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 18:41:20"
+    }
+  ],
+  "location_suggestion": {
+    "lat": 33.434619,
+    "lon": 126.272834,
+    "basis": "median of 8 GPS-tagged photos taken within 5 min of this mural's photos (closest 46 s apart; spread 164 m). Check before accepting."
+  }
+}

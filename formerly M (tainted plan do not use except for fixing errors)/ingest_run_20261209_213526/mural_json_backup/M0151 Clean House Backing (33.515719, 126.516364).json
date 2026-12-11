@@ -1,0 +1,44 @@
+{
+  "id": "M151",
+  "name": "Clean House Backing",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.515719,
+    "lon": 126.516364,
+    "source": "folder name",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2016-07-24_065157_IMG_0595.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:51:57"
+    },
+    {
+      "file": "2016-07-24_065202_IMG_0596.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:52:02"
+    },
+    {
+      "file": "naver.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)"
+    },
+    {
+      "file": "naver_2.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)",
+      "duplicate_of": "naver.png"
+    }
+  ]
+}

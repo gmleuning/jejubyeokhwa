@@ -1,0 +1,133 @@
+{
+  "id": "M103",
+  "name": "Recycling Center",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-18_143220_IMG_0065.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:32:20"
+    },
+    {
+      "file": "2019-06-18_143235_IMG_0066.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:32:35"
+    },
+    {
+      "file": "2019-06-18_143240_IMG_0067.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:32:40"
+    },
+    {
+      "file": "2019-06-18_143248_IMG_0068.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:32:48"
+    },
+    {
+      "file": "2019-06-18_143253_IMG_0069.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:32:53"
+    },
+    {
+      "file": "2019-06-18_143258_IMG_0070.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:32:58"
+    },
+    {
+      "file": "2019-06-18_143306_IMG_0071.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:33:06"
+    },
+    {
+      "file": "2019-06-18_143311_IMG_20190618_143309402_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:33:11"
+    },
+    {
+      "file": "2019-06-18_143313_IMG_0072.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:33:13"
+    },
+    {
+      "file": "2019-06-18_143321_IMG_0073.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:33:21"
+    },
+    {
+      "file": "2019-06-18_143323_IMG_20190618_143321687_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:33:23"
+    },
+    {
+      "file": "2019-06-18_143327_IMG_0074.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:33:27"
+    },
+    {
+      "file": "2019-06-18_143333_IMG_0075.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:33:33"
+    },
+    {
+      "file": "2019-06-18_143337_IMG_20190618_143335487_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:33:37"
+    },
+    {
+      "file": "2019-06-18_143338_IMG_0076.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:33:38"
+    },
+    {
+      "file": "2019-06-18_143413_IMG_20190618_143410939_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:34:13"
+    },
+    {
+      "file": "2019-06-18_143418_IMG_20190618_143418070.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:34:18"
+    },
+    {
+      "file": "2019-06-18_143428_IMG_20190618_143425283_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:34:28"
+    },
+    {
+      "file": "2019-06-18_143605_IMG_20190618_143601407_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:36:05"
+    }
+  ]
+}

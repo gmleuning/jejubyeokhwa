@@ -1,0 +1,196 @@
+{
+  "id": "M0261",
+  "name": "Jungangno and Midcity (2019-06-25)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.506834,
+    "lon": 126.527408,
+    "source": "photo GPS (median of 4)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2019-06-25 1602 (33.50683, 126.52741) 625 Jungangno and Midcity (23 photos)': 23 files, GPS points within 13 m of the centre. Not yet checked whether this is one mural, several, or none.",
+  "instances": [
+    {
+      "file": "2019-06-25_160246_IMG_0573.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:02:46",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_160301_IMG_0574.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:03:01",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_160313_IMG_0575.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:03:13",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_160321_IMG_0576.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:03:21",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_160327_IMG_20190625_160326309.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:03:27",
+      "gps": [
+        33.50672,
+        126.52742
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_160330_IMG_0577.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:03:30",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_160344_IMG_0578.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:03:44",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_160358_IMG_0579.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:03:58",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_160405_IMG_0580.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:04:05",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_160435_IMG_0581.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:04:35",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_160443_IMG_0582.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:04:43",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_160451_IMG_0583.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:04:51",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_160455_IMG_0584.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:04:55",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_160459_IMG_0585.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:04:59",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_160500_IMG_0586.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:05:00",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_160501_IMG_0587.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:05:01",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_160513_IMG_0588.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:05:13",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_160525_IMG_20190625_160524454.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:05:25",
+      "gps": [
+        33.506844,
+        126.527467
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_160529_IMG_0589.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:05:29",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_160544_IMG_0590.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:05:44",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_160554_IMG_0591.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:05:54",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_160627_IMG_20190625_160626711.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:06:27",
+      "gps": [
+        33.506834,
+        126.527395
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_160720_IMG_20190625_160719428.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:07:20",
+      "gps": [
+        33.506834,
+        126.527395
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    }
+  ]
+}

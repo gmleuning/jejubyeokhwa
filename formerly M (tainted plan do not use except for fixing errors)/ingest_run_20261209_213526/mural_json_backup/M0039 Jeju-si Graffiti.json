@@ -1,0 +1,25 @@
+{
+  "id": "M039",
+  "name": "Jeju-si Graffiti",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2013-06-10_154843_IMG_3999.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-10 15:48:43"
+    }
+  ]
+}

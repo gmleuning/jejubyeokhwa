@@ -1,0 +1,37 @@
+{
+  "id": "M022",
+  "name": "Mod Waterfall - 서림수산 - Seorim Fish Farm",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.243635,
+    "lon": 126.216718,
+    "source": "folder name",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2013-06-06_114409_IMG_3513.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-06 11:44:09"
+    },
+    {
+      "file": "2013-06-06_114414_IMG_3514.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-06 11:44:14"
+    },
+    {
+      "file": "IMG_3513 - Google Maps 2015 Version.jpg",
+      "kind": "reference",
+      "year": 2015,
+      "note": "street-view capture (source to confirm: Google / Kakao / Naver); year = imagery year in filename"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "M122",
+  "name": "Student Walk Mural",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.5102509722222,
+    "lon": 126.523737972222,
+    "source": "photo GPS (median of 1)",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-21_172626_IMG_20190621_172625828.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-21 17:26:26",
+      "gps": [
+        33.510251,
+        126.523738
+      ]
+    }
+  ]
+}

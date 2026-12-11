@@ -1,0 +1,49 @@
+{
+  "id": "M102",
+  "name": "Pigman Moon Mural City Hall",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.499876,
+    "lon": 126.528104972222,
+    "source": "photo GPS (median of 3)",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-18_145719_IMG_20190618_145718612.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:57:19",
+      "gps": [
+        33.499512,
+        126.528343
+      ]
+    },
+    {
+      "file": "2019-06-18_145724_IMG_20190618_145723444.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:57:24",
+      "gps": [
+        33.499876,
+        126.528105
+      ]
+    },
+    {
+      "file": "2019-06-18_145728_IMG_20190618_145727810.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:57:28",
+      "gps": [
+        33.499876,
+        126.528105
+      ]
+    }
+  ]
+}

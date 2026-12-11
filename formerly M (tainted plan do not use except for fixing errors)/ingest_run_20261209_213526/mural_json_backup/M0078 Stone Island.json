@@ -1,0 +1,43 @@
+{
+  "id": "M078",
+  "name": "Stone Island",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-15_113254_IMG_8105.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-15 11:32:54"
+    },
+    {
+      "file": "2019-06-15_113316_IMG_8106.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-15 11:33:16"
+    },
+    {
+      "file": "2019-06-15_113326_IMG_8107.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-15 11:33:26"
+    },
+    {
+      "file": "IMG_20190615_112545000.png",
+      "kind": "screenshot",
+      "year": 2019,
+      "note": "phone screenshot"
+    }
+  ]
+}

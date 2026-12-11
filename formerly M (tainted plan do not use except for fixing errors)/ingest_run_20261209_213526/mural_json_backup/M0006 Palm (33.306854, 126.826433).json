@@ -1,0 +1,141 @@
+{
+  "id": "M006",
+  "name": "Palm and Biosafety Aquaculture System",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.306854,
+    "lon": 126.826433,
+    "source": "site admin edit",
+    "set_on": "2026-12-09",
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2013-06-07_162218_IMG_3693.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-07 16:22:18"
+    },
+    {
+      "file": "2015 - Palm 33.3068535,126.8264333.png",
+      "kind": "reference",
+      "year": 2015,
+      "note": "street-view capture (source to confirm: Google / Kakao / Naver); year = imagery year in filename"
+    },
+    {
+      "file": "2015 - Palm 33.3068535,126.8264333_2.png",
+      "kind": "reference",
+      "year": 2015,
+      "note": "street-view capture (source to confirm: Google / Kakao / Naver); year = imagery year in filename",
+      "duplicate_of": "2015 - Palm 33.3068535,126.8264333.png"
+    },
+    {
+      "file": "2016-08-01_095840_IMG_3254 33.3078951,126.819589.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-08-01 09:58:40",
+      "duplicate_of": "2016-08-01_095840_IMG_3254.JPG"
+    },
+    {
+      "file": "2016-08-01_095840_IMG_3254.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-08-01 09:58:40"
+    },
+    {
+      "file": "2016-08-01_100055_IMG_3255.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-08-01 10:00:55"
+    },
+    {
+      "file": "2016-08-01_100149_IMG_3256.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-08-01 10:01:49"
+    },
+    {
+      "file": "2016-08-01_100158_IMG_3257.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-08-01 10:01:58"
+    },
+    {
+      "file": "2016-08-01_100214_IMG_3258.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-08-01 10:02:14"
+    },
+    {
+      "file": "2016-08-01_100234_IMG_3259.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-08-01 10:02:34"
+    },
+    {
+      "file": "2016-08-01_100259_IMG_3260.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-08-01 10:02:59"
+    },
+    {
+      "file": "2016-08-01_100307_IMG_3261.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-08-01 10:03:07"
+    },
+    {
+      "file": "2016-08-01_100310_IMG_3262.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-08-01 10:03:10"
+    },
+    {
+      "file": "2016-08-01_100320_IMG_3263.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-08-01 10:03:20"
+    },
+    {
+      "file": "2016-08-01_100321_IMG_3264.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-08-01 10:03:21"
+    },
+    {
+      "file": "2016-08-01_100333_IMG_3265.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-08-01 10:03:33"
+    },
+    {
+      "file": "2016-08-01_100347_IMG_3266.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-08-01 10:03:47"
+    }
+  ],
+  "topics": {
+    "mode": [],
+    "distinction": [],
+    "address": [],
+    "signifiers": [],
+    "tags": []
+  },
+  "location_history": [
+    {
+      "lat": 33.3068535,
+      "lon": 126.8264333,
+      "source": "folder name",
+      "set_on": null,
+      "note": "",
+      "replaced_on": "2026-12-09"
+    }
+  ],
+  "edited_at": "2026-12-09T12:22:53+09:00"
+}

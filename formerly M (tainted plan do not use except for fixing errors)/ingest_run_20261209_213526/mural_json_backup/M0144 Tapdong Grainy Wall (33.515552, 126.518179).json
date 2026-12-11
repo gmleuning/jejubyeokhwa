@@ -1,0 +1,50 @@
+{
+  "id": "M144",
+  "name": "Tapdong Grainy Wall",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.515552,
+    "lon": 126.518179,
+    "source": "folder name",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2016-07-24_063940_IMG_0547.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:39:40"
+    },
+    {
+      "file": "2016-07-24_064001_IMG_0548.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:40:01"
+    },
+    {
+      "file": "2016-07-24_064013_IMG_0549.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:40:13"
+    },
+    {
+      "file": "pre-paint on naver.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)"
+    },
+    {
+      "file": "pre-paint on naver_2.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)",
+      "duplicate_of": "pre-paint on naver.png"
+    }
+  ]
+}

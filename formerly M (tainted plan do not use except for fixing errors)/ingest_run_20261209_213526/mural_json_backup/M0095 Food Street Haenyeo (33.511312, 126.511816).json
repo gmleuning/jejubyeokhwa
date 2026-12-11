@@ -1,0 +1,29 @@
+{
+  "id": "M095",
+  "name": "Food Street Haenyeo",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.5113119722222,
+    "lon": 126.511815972222,
+    "source": "photo GPS (median of 1)",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-18_204440_IMG_20190618_204439314.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 20:44:40",
+      "gps": [
+        33.511312,
+        126.511816
+      ]
+    }
+  ]
+}

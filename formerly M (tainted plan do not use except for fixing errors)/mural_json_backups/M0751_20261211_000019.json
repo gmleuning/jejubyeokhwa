@@ -1,0 +1,109 @@
+{
+  "id": "M0751",
+  "name": "Unnamed site, North coast (2026-08-28)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.539319,
+    "lon": 126.664789,
+    "source": "photo GPS (median of 5)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2026-08-28 0828 (33.53932, 126.66479) (10 photos)': 10 files, GPS points within 0 m of the centre. Not yet checked whether this is one mural, several, or none.",
+  "instances": [
+    {
+      "file": "IMG_4413.JPG",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-08-28 08:28:21",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "IMG_4414.JPG",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-08-28 08:28:30",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "IMG_4415.JPG",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-08-28 08:28:46",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "IMG_4416.JPG",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-08-28 08:29:12",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "IMG_4418.JPG",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-08-28 08:29:40",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260827_232911408.MP.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-08-28 08:29:11",
+      "gps": [
+        33.539319,
+        126.664789
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260827_232917022.MP.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-08-28 08:29:17",
+      "gps": [
+        33.539319,
+        126.664789
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260827_232924149.MP.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-08-28 08:29:24",
+      "gps": [
+        33.539319,
+        126.664789
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260827_232926216.MP.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-08-28 08:29:26",
+      "gps": [
+        33.539319,
+        126.664789
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260827_232933438.MP.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-08-28 08:29:33",
+      "gps": [
+        33.539319,
+        126.664789
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "M082",
+  "name": "Texture Mural",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-15_111824_IMG_20190615_111820966_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-15 11:18:24"
+    },
+    {
+      "file": "2019-06-15_112526_IMG_8099.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-15 11:25:26"
+    },
+    {
+      "file": "2019-06-15_112531_IMG_8100.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-15 11:25:31"
+    },
+    {
+      "file": "2019-06-15_112547_IMG_8101.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-15 11:25:47"
+    },
+    {
+      "file": "2019-06-15_112605_IMG_8102.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-15 11:26:05"
+    },
+    {
+      "file": "2019-06-15_112620_IMG_8103.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-15 11:26:20"
+    },
+    {
+      "file": "2019-06-15_112638_IMG_8104.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-15 11:26:38"
+    },
+    {
+      "file": "IMG_20190615_111847000.png",
+      "kind": "screenshot",
+      "year": 2019,
+      "note": "phone screenshot"
+    }
+  ]
+}

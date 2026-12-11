@@ -1,0 +1,55 @@
+{
+  "id": "M054",
+  "name": "Cop Photo Mural",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-12_173004_IMG_20190612_172959818_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-12 17:30:04"
+    },
+    {
+      "file": "2019-06-12_173009_IMG_20190612_173006835_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-12 17:30:09"
+    },
+    {
+      "file": "2019-06-12_173014_IMG_20190612_173012572_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-12 17:30:14"
+    },
+    {
+      "file": "2019-06-12_173023_IMG_20190612_173021226_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-12 17:30:23"
+    },
+    {
+      "file": "2019-06-12_173030_IMG_20190612_173028029_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-12 17:30:30"
+    },
+    {
+      "file": "2019-06-12_173043_IMG_20190612_173039895_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-12 17:30:43"
+    }
+  ]
+}

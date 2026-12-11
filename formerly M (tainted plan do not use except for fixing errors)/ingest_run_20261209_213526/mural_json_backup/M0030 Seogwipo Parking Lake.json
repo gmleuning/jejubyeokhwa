@@ -1,0 +1,31 @@
+{
+  "id": "M030",
+  "name": "Seogwipo Parking Lake",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2013-06-07_093314_IMG_3572.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-07 09:33:14"
+    },
+    {
+      "file": "2013-06-07_093323_IMG_3573.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-07 09:33:23"
+    }
+  ]
+}

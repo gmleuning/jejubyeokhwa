@@ -1,0 +1,25 @@
+{
+  "id": "M048",
+  "name": "Big Market",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-17_153707_IMG_20190617_153706679.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 15:37:07"
+    }
+  ]
+}

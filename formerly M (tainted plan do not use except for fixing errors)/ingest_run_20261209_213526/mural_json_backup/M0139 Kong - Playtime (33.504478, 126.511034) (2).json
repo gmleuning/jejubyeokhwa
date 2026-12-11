@@ -1,0 +1,481 @@
+{
+  "id": "M0139",
+  "name": "Kong - Playtime",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.5044779722222,
+    "lon": 126.511033972222,
+    "source": "photo GPS (median of 3)",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-16_135732_IMG_8378.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 13:57:32"
+    },
+    {
+      "file": "2019-06-16_135737_IMG_8379.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 13:57:37"
+    },
+    {
+      "file": "2019-06-16_141523_IMG_8417.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 14:15:23"
+    },
+    {
+      "file": "2019-06-16_141527_IMG_8418.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 14:15:27"
+    },
+    {
+      "file": "2019-06-16_141552_IMG_8419.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 14:15:52"
+    },
+    {
+      "file": "2019-06-16_141600_IMG_8420.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 14:16:00"
+    },
+    {
+      "file": "2019-06-17_165958_IMG_0003.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 16:59:58"
+    },
+    {
+      "file": "2019-06-17_170009_IMG_0004.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:00:09"
+    },
+    {
+      "file": "2019-06-17_170055_IMG_0005.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:00:55"
+    },
+    {
+      "file": "2019-06-17_170120_IMG_0006.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:01:20"
+    },
+    {
+      "file": "2019-06-17_170158_IMG_0007.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:01:58"
+    },
+    {
+      "file": "2019-06-17_170210_IMG_0008.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:02:10"
+    },
+    {
+      "file": "2019-06-17_170216_IMG_0009.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:02:16"
+    },
+    {
+      "file": "2019-06-17_170231_IMG_0010.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:02:31"
+    },
+    {
+      "file": "2019-06-17_170238_IMG_0011.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:02:38"
+    },
+    {
+      "file": "2019-06-17_170245_IMG_0012.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:02:45"
+    },
+    {
+      "file": "2019-06-17_170252_IMG_0013.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:02:52"
+    },
+    {
+      "file": "2019-06-17_170255_IMG_0014.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:02:55"
+    },
+    {
+      "file": "2019-06-17_170301_IMG_0015.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:03:01"
+    },
+    {
+      "file": "2019-06-17_170310_IMG_0016.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:03:10"
+    },
+    {
+      "file": "2019-06-17_170318_IMG_0017.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:03:18"
+    },
+    {
+      "file": "2019-06-17_170325_IMG_0018.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:03:25"
+    },
+    {
+      "file": "2019-06-17_170331_IMG_0019.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:03:31"
+    },
+    {
+      "file": "2019-06-17_170336_IMG_0020.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:03:36"
+    },
+    {
+      "file": "2019-06-17_170342_IMG_0021.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:03:42"
+    },
+    {
+      "file": "2019-06-17_170348_IMG_0022.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:03:48"
+    },
+    {
+      "file": "2019-06-17_170355_IMG_0023.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:03:55"
+    },
+    {
+      "file": "2019-06-17_170400_IMG_0024.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:04:00"
+    },
+    {
+      "file": "2019-06-17_170405_IMG_0025.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:04:05"
+    },
+    {
+      "file": "2019-06-17_170439_IMG_0026.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:04:39"
+    },
+    {
+      "file": "2019-06-17_170540_IMG_0027.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:05:40"
+    },
+    {
+      "file": "2019-06-17_170546_IMG_0028.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:05:46"
+    },
+    {
+      "file": "2019-06-17_170553_IMG_0029.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:05:53"
+    },
+    {
+      "file": "2019-06-17_170559_IMG_0030.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:05:59"
+    },
+    {
+      "file": "2019-06-17_170611_IMG_0031.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:06:11"
+    },
+    {
+      "file": "2019-06-17_170617_IMG_0032.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:06:17"
+    },
+    {
+      "file": "2019-06-17_170623_IMG_0033.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:06:23"
+    },
+    {
+      "file": "2019-06-17_170629_IMG_0034.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 17:06:29"
+    },
+    {
+      "file": "2019-06-19_140848_IMG_20190619_140847582.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-19 14:08:48",
+      "gps": [
+        33.504478,
+        126.511034
+      ]
+    },
+    {
+      "file": "2019-06-19_140903_IMG_20190619_140902482.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-19 14:09:03",
+      "gps": [
+        33.504478,
+        126.511034
+      ]
+    },
+    {
+      "file": "2019-06-19_144731_IMG_0204.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-19 14:47:31"
+    },
+    {
+      "file": "2019-06-19_144739_IMG_0205.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-19 14:47:39"
+    },
+    {
+      "file": "2019-06-19_181618_IMG_0216.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-19 18:16:18"
+    },
+    {
+      "file": "2019-06-19_181633_IMG_0217.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-19 18:16:33"
+    },
+    {
+      "file": "2019-06-19_181634_IMG_0218.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-19 18:16:34"
+    },
+    {
+      "file": "2019-06-19_181645_IMG_0219.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-19 18:16:45"
+    },
+    {
+      "file": "2019-06-19_181659_IMG_0220.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-19 18:16:59"
+    },
+    {
+      "file": "2019-06-19_181709_IMG_0221.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-19 18:17:09"
+    },
+    {
+      "file": "2019-06-19_181723_IMG_0222.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-19 18:17:23"
+    },
+    {
+      "file": "2019-06-19_181734_IMG_0223.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-19 18:17:34"
+    },
+    {
+      "file": "2019-06-19_181815_IMG_0224.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-19 18:18:15"
+    },
+    {
+      "file": "2019-06-19_181835_IMG_0225.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-19 18:18:35"
+    },
+    {
+      "file": "2019-06-19_181844_IMG_0226.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-19 18:18:44"
+    },
+    {
+      "file": "2019-06-19_181848_IMG_0227.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-19 18:18:48"
+    },
+    {
+      "file": "2019-06-19_181851_IMG_0228.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-19 18:18:51"
+    },
+    {
+      "file": "2019-06-19_182006_IMG_0229.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-19 18:20:06"
+    },
+    {
+      "file": "2019-06-19_182015_IMG_0230.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-19 18:20:15"
+    },
+    {
+      "file": "2019-06-19_182027_IMG_0231.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-19 18:20:27"
+    },
+    {
+      "file": "2019-06-19_182036_IMG_0232.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-19 18:20:36"
+    },
+    {
+      "file": "2019-06-19_182041_IMG_0233.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-19 18:20:41"
+    },
+    {
+      "file": "2019-06-19_182047_IMG_0234.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-19 18:20:47"
+    },
+    {
+      "file": "2019-06-19_182104_IMG_0235.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-19 18:21:04"
+    },
+    {
+      "file": "2019-06-19_182115_IMG_0236.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-19 18:21:15"
+    },
+    {
+      "file": "2019-06-19_182131_IMG_0237.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-19 18:21:31"
+    },
+    {
+      "file": "2019-06-19_182149_IMG_0238.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-19 18:21:49"
+    },
+    {
+      "file": "2019-06-21_144104_IMG_20190621_144101306_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-21 14:41:04",
+      "gps": [
+        33.504583,
+        126.511125
+      ]
+    },
+    {
+      "file": "2019-06-21_160529_IMG_0251.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-21 16:05:29"
+    },
+    {
+      "file": "2019-06-21_160531_IMG_0252.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-21 16:05:31"
+    },
+    {
+      "file": "2019-06-21_160543_IMG_0253.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-21 16:05:43"
+    },
+    {
+      "file": "MVI_0001.MOV",
+      "kind": "video",
+      "year": null,
+      "note": "video"
+    },
+    {
+      "file": "VID_20190617_170525332_HL.mp4",
+      "kind": "video",
+      "year": null,
+      "note": "video"
+    },
+    {
+      "file": "VID_20190617_170656758.mp4",
+      "kind": "video",
+      "year": null,
+      "note": "video"
+    },
+    {
+      "file": "VID_20190617_172907612.mp4",
+      "kind": "video",
+      "year": null,
+      "note": "video"
+    },
+    {
+      "file": "VID_20190619_150128807.mp4",
+      "kind": "video",
+      "year": null,
+      "note": "video"
+    },
+    {
+      "file": "VID_20190619_150137454.mp4",
+      "kind": "video",
+      "year": null,
+      "note": "video"
+    }
+  ]
+}

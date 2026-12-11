@@ -1,0 +1,68 @@
+{
+  "id": "M163",
+  "name": "Seomun 6 - Yellow Birdcage",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.514027,
+    "lon": 126.517424,
+    "source": "folder name",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2016-07-24_094248_IMG_0759.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:42:48"
+    },
+    {
+      "file": "2016-07-24_094250_IMG_0760.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:42:50"
+    },
+    {
+      "file": "2016-07-24_094259_IMG_0761.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:42:59"
+    },
+    {
+      "file": "2016-07-24_094305_IMG_0762.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:43:05"
+    },
+    {
+      "file": "2016-07-24_094311_IMG_0763.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:43:11"
+    },
+    {
+      "file": "2016-07-24_094341_IMG_0765.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:43:41"
+    },
+    {
+      "file": "naver.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)"
+    },
+    {
+      "file": "naver_2.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)",
+      "duplicate_of": "naver.png"
+    }
+  ]
+}

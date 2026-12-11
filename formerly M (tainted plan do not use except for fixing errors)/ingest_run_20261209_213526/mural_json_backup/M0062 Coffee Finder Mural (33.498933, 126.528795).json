@@ -1,0 +1,81 @@
+{
+  "id": "M062",
+  "name": "Coffee Finder Mural",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.498933,
+    "lon": 126.528795,
+    "source": "photo GPS (median of 2)",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-14_132056_IMG_20190614_132054695_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:20:56"
+    },
+    {
+      "file": "2019-06-14_132109_IMG_20190614_132105167_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:21:09"
+    },
+    {
+      "file": "2019-06-14_132112_IMG_20190614_132110061_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:21:12"
+    },
+    {
+      "file": "2019-06-14_132119_IMG_20190614_132116659_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:21:19"
+    },
+    {
+      "file": "2019-06-14_132122_IMG_20190614_132120678_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:21:22"
+    },
+    {
+      "file": "2019-06-14_132127_IMG_20190614_132124899_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:21:27"
+    },
+    {
+      "file": "2019-06-14_132131_IMG_20190614_132129577_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:21:31"
+    },
+    {
+      "file": "2019-06-18_182021_IMG_20190618_182020123.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 18:20:21",
+      "gps": [
+        33.498933,
+        126.528795
+      ]
+    },
+    {
+      "file": "2019-06-18_182032_IMG_20190618_182030141_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 18:20:32",
+      "gps": [
+        33.498933,
+        126.528795
+      ]
+    }
+  ]
+}

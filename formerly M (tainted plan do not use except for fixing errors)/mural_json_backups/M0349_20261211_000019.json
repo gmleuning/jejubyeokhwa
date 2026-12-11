@@ -1,0 +1,129 @@
+{
+  "id": "M0349",
+  "name": "Unnamed site, West (2019-07-02)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.447037,
+    "lon": 126.299625,
+    "source": "photo GPS (median of 10)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2019-07-02 1222 (33.44704, 126.29963) (10 photos)': 10 files, GPS points within 14 m of the centre. Not yet checked whether this is one mural, several, or none.",
+  "instances": [
+    {
+      "file": "2019-07-02_122201_IMG_20190702_122158412_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 12:22:01",
+      "gps": [
+        33.447033,
+        126.299625
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-07-02_122203_IMG_20190702_122201227_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 12:22:03",
+      "gps": [
+        33.447033,
+        126.299625
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-07-02_122211_IMG_20190702_122209198_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 12:22:11",
+      "gps": [
+        33.447033,
+        126.299625
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-07-02_122219_IMG_20190702_122218927.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 12:22:19",
+      "gps": [
+        33.447033,
+        126.299625
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-07-02_122229_IMG_20190702_122229306.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 12:22:29",
+      "gps": [
+        33.447033,
+        126.299625
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-07-02_122314_IMG_20190702_122314130.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 12:23:14",
+      "gps": [
+        33.447041,
+        126.299485
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-07-02_122323_IMG_20190702_122321431_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 12:23:23",
+      "gps": [
+        33.447114,
+        126.299745
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-07-02_122334_IMG_20190702_122333795.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 12:23:34",
+      "gps": [
+        33.447114,
+        126.299745
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-07-02_122341_IMG_20190702_122340642.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 12:23:41",
+      "gps": [
+        33.447114,
+        126.299745
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-07-02_122343_IMG_20190702_122342996.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 12:23:43",
+      "gps": [
+        33.447114,
+        126.299745
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    }
+  ]
+}

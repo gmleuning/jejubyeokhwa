@@ -1,0 +1,37 @@
+{
+  "id": "M174",
+  "name": "Jeju-si. Magpies and Camellias",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.51510193636687,
+    "lon": 126.5151818691736,
+    "source": "folder name",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2016-07-25_062812_IMG_0873.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-25 06:28:12"
+    },
+    {
+      "file": "2016-07-25_062821_IMG_0874.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-25 06:28:21"
+    },
+    {
+      "file": "2016-07-25_062840_IMG_0875.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-25 06:28:40"
+    }
+  ]
+}

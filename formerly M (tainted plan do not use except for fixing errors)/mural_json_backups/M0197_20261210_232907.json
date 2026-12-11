@@ -1,0 +1,63 @@
+{
+  "id": "M0197",
+  "name": "Unnamed site, East (2017-09-20)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.369955,
+    "lon": 126.79779,
+    "source": "photo GPS (median of 4)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2017-09-20 1024 (33.36996, 126.79779) (4 photos)': 4 files, GPS points within 3 m of the centre. Not yet checked whether this is one mural, several, or none.",
+  "instances": [
+    {
+      "file": "2017-09-20_102455_20170920_102455.jpg",
+      "kind": "photo",
+      "year": 2017,
+      "captured": "2017-09-20 10:24:55",
+      "gps": [
+        33.369962,
+        126.797794
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2017-09-20_102516_20170920_102516.jpg",
+      "kind": "photo",
+      "year": 2017,
+      "captured": "2017-09-20 10:25:16",
+      "gps": [
+        33.369957,
+        126.797789
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2017-09-20_102519_20170920_102520.jpg",
+      "kind": "photo",
+      "year": 2017,
+      "captured": "2017-09-20 10:25:19",
+      "gps": [
+        33.369953,
+        126.797792
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2017-09-20_102525_20170920_102526.jpg",
+      "kind": "photo",
+      "year": 2017,
+      "captured": "2017-09-20 10:25:25",
+      "gps": [
+        33.369941,
+        126.797767
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "M060",
+  "name": "Cops Mural",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-14_130658_IMG_20190614_130654990_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:06:58"
+    },
+    {
+      "file": "2019-06-14_130708_IMG_20190614_130707509.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:07:08"
+    },
+    {
+      "file": "2019-06-14_130727_IMG_20190614_130723725_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:07:27"
+    },
+    {
+      "file": "2019-06-14_130733_IMG_20190614_130732717.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:07:33"
+    }
+  ]
+}

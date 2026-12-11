@@ -1,0 +1,39 @@
+{
+  "id": "M112",
+  "name": "Jeju Open Gate Mural",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.5042919722222,
+    "lon": 126.521655972222,
+    "source": "photo GPS (median of 2)",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-20_112716_IMG_20190620_112712826_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-20 11:27:16",
+      "gps": [
+        33.504292,
+        126.521656
+      ]
+    },
+    {
+      "file": "2019-06-20_112718_IMG_20190620_112715116_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-20 11:27:18",
+      "gps": [
+        33.504292,
+        126.521656
+      ]
+    }
+  ]
+}

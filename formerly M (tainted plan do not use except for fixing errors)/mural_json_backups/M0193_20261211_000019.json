@@ -1,0 +1,66 @@
+{
+  "id": "M0193",
+  "name": "Unnamed site, East (2017-09-17)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.277073,
+    "lon": 126.719035,
+    "source": "photo GPS (median of 1)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2017-09-17 1632 (33.27707, 126.71904) (1 photo)': 1 files, GPS points within 0 m of the centre. Not yet checked whether this is one mural, several, or none.",
+  "instances": [
+    {
+      "file": "2017-09-17_163235_20170917_163236.jpg",
+      "kind": "photo",
+      "year": 2017,
+      "captured": "2017-09-17 16:32:35",
+      "gps": [
+        33.277073,
+        126.719035
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2017-09-17_163124_IMG_0804.JPG",
+      "kind": "photo",
+      "year": 2017,
+      "captured": "2017-09-17 16:31:24",
+      "note": "Canon, no GPS: attached by time, 1.2 min from 2017-09-17_163235_20170917_163236.jpg (2017-09-17 1629 2017 murals (9 photos), 2026-12-10)"
+    },
+    {
+      "file": "2017-09-17_163145_IMG_0805.JPG",
+      "kind": "photo",
+      "year": 2017,
+      "captured": "2017-09-17 16:31:45",
+      "note": "Canon, no GPS: attached by time, 0.8 min from 2017-09-17_163235_20170917_163236.jpg (2017-09-17 1629 2017 murals (9 photos), 2026-12-10)"
+    },
+    {
+      "file": "2017-09-17_163152_IMG_0806.JPG",
+      "kind": "photo",
+      "year": 2017,
+      "captured": "2017-09-17 16:31:52",
+      "note": "Canon, no GPS: attached by time, 0.7 min from 2017-09-17_163235_20170917_163236.jpg (2017-09-17 1629 2017 murals (9 photos), 2026-12-10)"
+    },
+    {
+      "file": "2017-09-17_163241_IMG_0807.JPG",
+      "kind": "photo",
+      "year": 2017,
+      "captured": "2017-09-17 16:32:41",
+      "note": "Canon, no GPS: attached by time, 0.1 min from 2017-09-17_163235_20170917_163236.jpg (2017-09-17 1632 2017 murals (8 photos), 2026-12-10)"
+    },
+    {
+      "file": "2017-09-17_163252_IMG_0808.JPG",
+      "kind": "photo",
+      "year": 2017,
+      "captured": "2017-09-17 16:32:52",
+      "note": "Canon, no GPS: attached by time, 0.3 min from 2017-09-17_163235_20170917_163236.jpg (2017-09-17 1632 2017 murals (8 photos), 2026-12-10)"
+    }
+  ],
+  "edited_at": "2026-12-10T23:34:55+09:00"
+}

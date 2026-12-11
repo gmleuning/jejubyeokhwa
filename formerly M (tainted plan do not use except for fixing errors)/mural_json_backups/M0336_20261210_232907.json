@@ -1,0 +1,52 @@
+{
+  "id": "M0336",
+  "name": "Unnamed site, North coast (2019-07-02)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.466091,
+    "lon": 126.323786,
+    "source": "photo GPS (median of 3)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2019-07-02 1031 (33.46609, 126.32379) (3 photos)': 3 files, GPS points within 0 m of the centre. Not yet checked whether this is one mural, several, or none.",
+  "instances": [
+    {
+      "file": "2019-07-02_103159_IMG_20190702_103156637_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 10:31:59",
+      "gps": [
+        33.466091,
+        126.323786
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-07-02_103208_IMG_20190702_103206576_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 10:32:08",
+      "gps": [
+        33.466091,
+        126.323786
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-07-02_103220_IMG_20190702_103215824_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 10:32:20",
+      "gps": [
+        33.466091,
+        126.323786
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    }
+  ]
+}

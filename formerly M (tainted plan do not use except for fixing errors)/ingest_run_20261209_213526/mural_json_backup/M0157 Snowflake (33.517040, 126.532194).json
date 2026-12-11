@@ -1,0 +1,38 @@
+{
+  "id": "M157",
+  "name": "Snowflake",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.51704,
+    "lon": 126.532194,
+    "source": "folder name",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2016-07-24_081533_IMG_0711.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 08:15:33"
+    },
+    {
+      "file": "naver.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)"
+    },
+    {
+      "file": "naver_2.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)",
+      "duplicate_of": "naver.png"
+    }
+  ]
+}

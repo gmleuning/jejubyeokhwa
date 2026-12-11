@@ -1,0 +1,52 @@
+{
+  "id": "M0276",
+  "name": "Murals (2019-06-27)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.480339,
+    "lon": 126.416115,
+    "source": "photo GPS (median of 1)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2019-06-27 1612 (33.48034, 126.41612) 2019 Murals (1 photo)': 1 files, GPS points within 0 m of the centre. Not yet checked whether this is one mural, several, or none.",
+  "instances": [
+    {
+      "file": "2019-06-27_161211_IMG_20190627_161207366_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-27 16:12:11",
+      "gps": [
+        33.480339,
+        126.416115
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-27_161356_IMG_0659.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-27 16:13:56",
+      "note": "Canon, no GPS: attached by time, 1.8 min from 2019-06-27_161211_IMG_20190627_161207366_HDR.jpg (2019-06-27 1613 627 West of Jeju and Water Towers (3 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-06-27_161359_IMG_0660.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-27 16:13:59",
+      "note": "Canon, no GPS: attached by time, 1.8 min from 2019-06-27_161211_IMG_20190627_161207366_HDR.jpg (2019-06-27 1613 627 West of Jeju and Water Towers (3 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-06-27_161413_IMG_0661.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-27 16:14:13",
+      "note": "Canon, no GPS: attached by time, 2.0 min from 2019-06-27_161211_IMG_20190627_161207366_HDR.jpg (2019-06-27 1613 627 West of Jeju and Water Towers (3 photos), 2026-12-10)"
+    }
+  ],
+  "edited_at": "2026-12-10T23:34:57+09:00"
+}

@@ -1,0 +1,80 @@
+{
+  "id": "M165",
+  "name": "Seomun 7 - Whales",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.514175,
+    "lon": 126.517183,
+    "source": "folder name",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2016-07-24_094435_IMG_0766.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:44:35"
+    },
+    {
+      "file": "2016-07-24_094457_IMG_0767.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:44:57"
+    },
+    {
+      "file": "2016-07-24_094513_IMG_0768.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:45:13"
+    },
+    {
+      "file": "2016-07-24_094539_IMG_0769.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:45:39"
+    },
+    {
+      "file": "2016-07-24_094547_IMG_0770.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:45:47"
+    },
+    {
+      "file": "2016-07-24_094603_IMG_0771.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:46:03"
+    },
+    {
+      "file": "2016-07-24_094625_IMG_0772.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:46:25"
+    },
+    {
+      "file": "2016-07-24_094629_IMG_0773.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:46:29"
+    },
+    {
+      "file": "naver.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)"
+    },
+    {
+      "file": "naver_2.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)",
+      "duplicate_of": "naver.png"
+    }
+  ]
+}

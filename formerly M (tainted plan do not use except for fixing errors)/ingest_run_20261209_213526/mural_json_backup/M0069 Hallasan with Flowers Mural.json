@@ -1,0 +1,109 @@
+{
+  "id": "M069",
+  "name": "Hallasan with Flowers Mural",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-14_125344_IMG_20190614_125342042_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:53:44"
+    },
+    {
+      "file": "2019-06-14_125346_IMG_20190614_125343289_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:53:46"
+    },
+    {
+      "file": "2019-06-14_125402_IMG_20190614_125359696_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:54:02"
+    },
+    {
+      "file": "2019-06-14_125410_IMG_20190614_125408277_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:54:10"
+    },
+    {
+      "file": "2019-06-14_125412_IMG_20190614_125410434_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:54:12"
+    },
+    {
+      "file": "2019-06-14_125420_IMG_20190614_125418006_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:54:20"
+    },
+    {
+      "file": "2019-06-14_125425_IMG_20190614_125423360_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:54:25"
+    },
+    {
+      "file": "2019-06-14_125446_IMG_20190614_125446340.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:54:46"
+    },
+    {
+      "file": "2019-06-14_125457_IMG_20190614_125456565.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:54:57"
+    },
+    {
+      "file": "2019-06-14_125524_IMG_20190614_125523497.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:55:24"
+    },
+    {
+      "file": "2019-06-14_125635_IMG_20190614_125634392.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:56:35"
+    },
+    {
+      "file": "2019-06-14_125646_IMG_20190614_125645407.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:56:46"
+    },
+    {
+      "file": "2019-06-14_125649_IMG_20190614_125648801.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:56:49"
+    },
+    {
+      "file": "2019-06-14_125655_IMG_20190614_125655459.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:56:55"
+    },
+    {
+      "file": "IMG_20190614_125718000.png",
+      "kind": "screenshot",
+      "year": 2019,
+      "note": "phone screenshot"
+    }
+  ]
+}

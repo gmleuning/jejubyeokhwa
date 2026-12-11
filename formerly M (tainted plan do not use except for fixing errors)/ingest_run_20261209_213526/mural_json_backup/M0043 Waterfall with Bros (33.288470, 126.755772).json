@@ -1,0 +1,64 @@
+{
+  "id": "M043",
+  "name": "Waterfall with Bros",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.28847,
+    "lon": 126.755772,
+    "source": "folder name",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2011 Version.png",
+      "kind": "reference",
+      "year": 2011,
+      "note": "street-view capture (source to confirm: Google / Kakao / Naver); year = imagery year in filename"
+    },
+    {
+      "file": "2011 Version_2.png",
+      "kind": "reference",
+      "year": 2011,
+      "note": "street-view capture (source to confirm: Google / Kakao / Naver); year = imagery year in filename",
+      "duplicate_of": "2011 Version.png"
+    },
+    {
+      "file": "2013-06-07_151848_IMG_3669.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-07 15:18:48"
+    },
+    {
+      "file": "2019 Decay.png",
+      "kind": "reference",
+      "year": 2019,
+      "note": "street-view capture (source to confirm: Google / Kakao / Naver); year = imagery year in filename"
+    },
+    {
+      "file": "2019 Decay_2.png",
+      "kind": "reference",
+      "year": 2019,
+      "note": "street-view capture (source to confirm: Google / Kakao / Naver); year = imagery year in filename",
+      "duplicate_of": "2019 Decay.png"
+    },
+    {
+      "file": "2020-08-22 18_06_59-2013 Murals.png",
+      "kind": "screen-capture",
+      "year": null,
+      "note": "desktop screen capture of own archive (not a new year)"
+    },
+    {
+      "file": "2020-08-22 18_06_59-2013 Murals_2.png",
+      "kind": "screen-capture",
+      "year": null,
+      "note": "desktop screen capture of own archive (not a new year)",
+      "duplicate_of": "2020-08-22 18_06_59-2013 Murals.png"
+    }
+  ]
+}

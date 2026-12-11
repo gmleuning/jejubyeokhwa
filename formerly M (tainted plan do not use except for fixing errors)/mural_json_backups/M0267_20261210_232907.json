@@ -1,0 +1,44 @@
+{
+  "id": "M0267",
+  "name": "Jungangno and Midcity (2019-06-25)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.502262,
+    "lon": 126.532498,
+    "source": "photo GPS (median of 1)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2019-06-25 1627 (33.50226, 126.53250) 625 Jungangno and Midcity (3 photos)': 3 files, GPS points within 0 m of the centre. Not yet checked whether this is one mural, several, or none.",
+  "instances": [
+    {
+      "file": "2019-06-25_162721_IMG_0630.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:27:21",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_162730_IMG_0631.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:27:30",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_162730_IMG_20190625_162729380.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:27:30",
+      "gps": [
+        33.502262,
+        126.532498
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "M088",
+  "name": "Dolmen Corner near Yongdam",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-17_160751_IMG_20190617_160746818_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 16:07:51"
+    }
+  ]
+}

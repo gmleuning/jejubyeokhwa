@@ -1,0 +1,42 @@
+{
+  "id": "M092",
+  "name": "City Hall WOnderwoman",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-18_145523_IMG_20190618_145520901_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:55:23"
+    },
+    {
+      "file": "2019-06-18_145536_IMG_20190618_145535392.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:55:36"
+    },
+    {
+      "file": "2019-06-18_145542_IMG_20190618_145539634_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:55:42"
+    }
+  ],
+  "location_suggestion": {
+    "lat": 33.499512,
+    "lon": 126.528343,
+    "basis": "median of 3 GPS-tagged photos taken within 5 min of this mural's photos (closest 97 s apart; spread 0 m). Check before accepting."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "M093",
+  "name": "End of Mural Alley (with Graffiti",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-18_142115_IMG_20190618_142114418.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:21:15"
+    },
+    {
+      "file": "2019-06-18_145024_IMG_20190618_145023927.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:50:24"
+    }
+  ]
+}

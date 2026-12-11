@@ -1,0 +1,109 @@
+{
+  "id": "M083",
+  "name": "Isaeg Lotus and Carp",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-16_135405_IMG_20190616_135401811_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 13:54:05"
+    },
+    {
+      "file": "2019-06-16_135849_IMG_8383.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 13:58:49"
+    },
+    {
+      "file": "2019-06-16_135856_IMG_8384.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 13:58:56"
+    },
+    {
+      "file": "2019-06-16_135923_IMG_8385.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 13:59:23"
+    },
+    {
+      "file": "2019-06-16_135951_IMG_8386.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 13:59:51"
+    },
+    {
+      "file": "2019-06-16_135959_IMG_8387.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 13:59:59"
+    },
+    {
+      "file": "2019-06-16_140100_IMG_8388.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 14:01:00"
+    },
+    {
+      "file": "2019-06-16_140121_IMG_8389.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 14:01:21"
+    },
+    {
+      "file": "2019-06-16_140129_IMG_8390.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 14:01:29"
+    },
+    {
+      "file": "2019-06-16_140155_IMG_8391.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 14:01:55"
+    },
+    {
+      "file": "2019-06-16_140203_IMG_8392.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 14:02:03"
+    },
+    {
+      "file": "2019-06-16_140250_IMG_8393.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 14:02:50"
+    },
+    {
+      "file": "2019-06-16_140253_IMG_8394.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 14:02:53"
+    },
+    {
+      "file": "2019-06-16_140311_IMG_8395.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 14:03:11"
+    },
+    {
+      "file": "2019-06-16_140315_IMG_8396.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 14:03:15"
+    }
+  ]
+}

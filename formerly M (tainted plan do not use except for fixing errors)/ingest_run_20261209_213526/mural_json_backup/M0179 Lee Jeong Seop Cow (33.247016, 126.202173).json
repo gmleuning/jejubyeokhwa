@@ -1,0 +1,43 @@
+{
+  "id": "M179",
+  "name": "Lee Jeong Seop Cow",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.2470164,
+    "lon": 126.2021732,
+    "source": "folder name",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2013-06-06_113818_IMG_3509.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-06 11:38:18"
+    },
+    {
+      "file": "2013-06-06_113930_IMG_3511.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-06 11:39:30"
+    },
+    {
+      "file": "2013-06-06_113940_IMG_3512.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-06 11:39:40"
+    },
+    {
+      "file": "33.2470164,126.2021732 Noeulhaean-ro, Daejeong-eup, Seogwipo, Jeju-do, South Korea.png",
+      "kind": "reference",
+      "year": null,
+      "note": "map/street view capture"
+    }
+  ]
+}

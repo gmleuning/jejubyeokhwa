@@ -1,0 +1,25 @@
+{
+  "id": "M042",
+  "name": "Ugly Jungle",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.269856,
+    "lon": 126.685701,
+    "source": "folder name",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2013-06-07_144056_IMG_3644.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-07 14:40:56"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "M015",
+  "name": "Curly Foot",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2013-06-08_190323_IMG_3818.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-08 19:03:23"
+    },
+    {
+      "file": "2013-06-08_190354_IMG_3819.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-08 19:03:54"
+    },
+    {
+      "file": "IMG_3819-crop.png",
+      "kind": "derivative",
+      "year": null,
+      "note": "cropped copy of a photo"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "M104",
+  "name": "Sage Piece",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-18_143921_IMG_20190618_143919935.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:39:21"
+    }
+  ]
+}

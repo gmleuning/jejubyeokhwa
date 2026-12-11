@@ -1,0 +1,67 @@
+{
+  "id": "M076",
+  "name": "Tigerlillies and Goats and Cows",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-15_110805_IMG_8081.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-15 11:08:05"
+    },
+    {
+      "file": "2019-06-15_110818_IMG_8082.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-15 11:08:18"
+    },
+    {
+      "file": "2019-06-15_110831_IMG_8083.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-15 11:08:31"
+    },
+    {
+      "file": "2019-06-15_110856_IMG_8084.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-15 11:08:56"
+    },
+    {
+      "file": "2019-06-15_110907_IMG_8085.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-15 11:09:07"
+    },
+    {
+      "file": "2019-06-15_110923_IMG_8086.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-15 11:09:23"
+    },
+    {
+      "file": "2019-06-15_110955_IMG_8087.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-15 11:09:55"
+    },
+    {
+      "file": "2019-06-15_111053_IMG_8088.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-15 11:10:53"
+    }
+  ]
+}

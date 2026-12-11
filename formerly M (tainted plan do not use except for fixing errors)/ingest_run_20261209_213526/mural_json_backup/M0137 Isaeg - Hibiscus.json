@@ -1,0 +1,337 @@
+{
+  "id": "M137",
+  "name": "Isaeg - Hibiscus",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-16_120346_IMG_8352.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 12:03:46"
+    },
+    {
+      "file": "2019-06-16_120820_IMG_8353.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 12:08:20"
+    },
+    {
+      "file": "2019-06-16_120832_IMG_8354.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 12:08:32"
+    },
+    {
+      "file": "2019-06-16_120845_IMG_8355.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 12:08:45"
+    },
+    {
+      "file": "2019-06-16_120907_IMG_8356.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 12:09:07"
+    },
+    {
+      "file": "2019-06-16_121423_IMG_20190616_121419906_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 12:14:23"
+    },
+    {
+      "file": "2019-06-16_122121_IMG_8357.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 12:21:21"
+    },
+    {
+      "file": "2019-06-16_122129_IMG_8358.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 12:21:29"
+    },
+    {
+      "file": "2019-06-16_122153_IMG_8359.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 12:21:53"
+    },
+    {
+      "file": "2019-06-16_122255_IMG_8360.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 12:22:55"
+    },
+    {
+      "file": "2019-06-16_122319_IMG_8361.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 12:23:19"
+    },
+    {
+      "file": "2019-06-16_122336_IMG_8362.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 12:23:36"
+    },
+    {
+      "file": "2019-06-16_122618_IMG_8364.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 12:26:18"
+    },
+    {
+      "file": "2019-06-16_122643_IMG_8365.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 12:26:43"
+    },
+    {
+      "file": "2019-06-16_122656_IMG_8366.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 12:26:56"
+    },
+    {
+      "file": "2019-06-16_122658_IMG_8367.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 12:26:58"
+    },
+    {
+      "file": "2019-06-16_122736_IMG_8368.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 12:27:36"
+    },
+    {
+      "file": "2019-06-16_124935_IMG_8369.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 12:49:35"
+    },
+    {
+      "file": "2019-06-16_124957_IMG_8370.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 12:49:57"
+    },
+    {
+      "file": "2019-06-16_130427_IMG_20190616_130426309.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 13:04:27"
+    },
+    {
+      "file": "2019-06-16_132420_IMG_8377.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 13:24:20"
+    },
+    {
+      "file": "2019-06-16_160334_IMG_8426.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 16:03:34"
+    },
+    {
+      "file": "2019-06-16_160538_IMG_8427.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 16:05:38"
+    },
+    {
+      "file": "2019-06-16_160546_IMG_8428.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 16:05:46"
+    },
+    {
+      "file": "2019-06-16_161743_IMG_20190616_161740029_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 16:17:43"
+    },
+    {
+      "file": "2019-06-16_162424_IMG_8430.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 16:24:24"
+    },
+    {
+      "file": "2019-06-16_162433_IMG_8431.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 16:24:33"
+    },
+    {
+      "file": "2019-06-16_162445_IMG_8432.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 16:24:45"
+    },
+    {
+      "file": "2019-06-16_162458_IMG_8433.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 16:24:58"
+    },
+    {
+      "file": "2019-06-16_163235_IMG_8434.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 16:32:35"
+    },
+    {
+      "file": "2019-06-16_163259_IMG_8435.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 16:32:59"
+    },
+    {
+      "file": "2019-06-16_163304_IMG_8436.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 16:33:04"
+    },
+    {
+      "file": "2019-06-16_163326_IMG_8437.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 16:33:26"
+    },
+    {
+      "file": "2019-06-16_163425_IMG_8438.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 16:34:25"
+    },
+    {
+      "file": "2019-06-16_163428_IMG_8439.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 16:34:28"
+    },
+    {
+      "file": "2019-06-16_163448_IMG_8440.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 16:34:48"
+    },
+    {
+      "file": "2019-06-16_171019_IMG_8446.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 17:10:19"
+    },
+    {
+      "file": "2019-06-16_171023_IMG_8447.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 17:10:23"
+    },
+    {
+      "file": "2019-06-16_171040_IMG_8448.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 17:10:40"
+    },
+    {
+      "file": "2019-06-16_171046_IMG_8449.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 17:10:46"
+    },
+    {
+      "file": "2019-06-16_171053_IMG_8450.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 17:10:53"
+    },
+    {
+      "file": "2019-06-16_171102_IMG_8451.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 17:11:02"
+    },
+    {
+      "file": "2019-06-16_171115_IMG_8452.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 17:11:15"
+    },
+    {
+      "file": "2019-06-16_171126_IMG_8453.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 17:11:26"
+    },
+    {
+      "file": "2019-06-16_171150_IMG_8454.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 17:11:50"
+    },
+    {
+      "file": "2019-06-16_171204_IMG_8455.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 17:12:04"
+    },
+    {
+      "file": "2019-06-16_171314_IMG_8456.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 17:13:14"
+    },
+    {
+      "file": "2019-06-16_171321_IMG_8457.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 17:13:21"
+    },
+    {
+      "file": "2019-06-16_171331_IMG_8458.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 17:13:31"
+    },
+    {
+      "file": "2019-06-16_171401_IMG_8459.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 17:14:01"
+    },
+    {
+      "file": "2019-06-16_171434_IMG_8460.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 17:14:34"
+    },
+    {
+      "file": "2019-06-16_171445_IMG_8461.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 17:14:45"
+    },
+    {
+      "file": "isaeg - mural interview one.mp3",
+      "kind": "audio",
+      "year": null,
+      "note": "audio"
+    }
+  ]
+}

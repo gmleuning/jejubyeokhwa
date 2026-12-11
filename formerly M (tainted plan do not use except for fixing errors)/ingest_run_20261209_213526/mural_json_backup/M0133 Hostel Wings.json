@@ -1,0 +1,42 @@
+{
+  "id": "M133",
+  "name": "Hostel Wings",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-30_151928_IMG_1209.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 15:19:28"
+    },
+    {
+      "file": "2019-06-30_151933_IMG_1210.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 15:19:33"
+    },
+    {
+      "file": "2019-06-30_151934_IMG_1211.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 15:19:34"
+    }
+  ],
+  "location_suggestion": {
+    "lat": 33.426963,
+    "lon": 126.268906,
+    "basis": "median of 3 GPS-tagged photos taken within 5 min of this mural's photos (closest 161 s apart; spread 0 m). Check before accepting."
+  }
+}

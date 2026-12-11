@@ -1,0 +1,62 @@
+{
+  "id": "M152",
+  "name": "Abstract Suspension Bridge and Yongduam Rock leaving Tapdong",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.515064,
+    "lon": 126.516457,
+    "source": "folder name",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2016-07-24_065249_IMG_0597.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:52:49"
+    },
+    {
+      "file": "2016-07-24_065250_IMG_0598.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:52:50"
+    },
+    {
+      "file": "2016-07-24_065252_IMG_0599.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:52:52"
+    },
+    {
+      "file": "2016-07-24_065323_IMG_0600.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:53:23"
+    },
+    {
+      "file": "2016-07-24_065337_IMG_0601.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:53:37"
+    },
+    {
+      "file": "naver1.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)"
+    },
+    {
+      "file": "naver1_2.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)",
+      "duplicate_of": "naver1.png"
+    }
+  ]
+}

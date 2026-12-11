@@ -1,0 +1,63 @@
+{
+  "id": "M0250",
+  "name": "North of Market Mural (2019-06-22)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.511491,
+    "lon": 126.527769,
+    "source": "photo GPS (median of 4)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2019-06-22 1912 to 06-23 (33.51149, 126.52777) 623 North of Market Mural (4 photos)': 4 files, GPS points within 4 m of the centre. Not yet checked whether this is one mural, several, or none.",
+  "instances": [
+    {
+      "file": "2019-06-22_191218_IMG_20190622_191217861.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-22 19:12:18",
+      "gps": [
+        33.51146,
+        126.527792
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-23_142812_IMG_20190623_142811691.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 14:28:12",
+      "gps": [
+        33.511506,
+        126.52775
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-23_142820_IMG_20190623_142817838_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 14:28:20",
+      "gps": [
+        33.511506,
+        126.52775
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-23_143353_IMG_20190623_143348993_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 14:33:53",
+      "gps": [
+        33.511477,
+        126.527788
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    }
+  ]
+}

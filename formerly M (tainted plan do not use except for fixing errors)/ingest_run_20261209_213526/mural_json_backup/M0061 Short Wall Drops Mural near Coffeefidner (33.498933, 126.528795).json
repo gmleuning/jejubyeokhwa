@@ -1,0 +1,71 @@
+{
+  "id": "M061",
+  "name": "Short Wall Drops Mural near Coffeefidner",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.498933,
+    "lon": 126.528795,
+    "source": "photo GPS (median of 1)",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-14_131855_IMG_20190614_131853529_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:18:55"
+    },
+    {
+      "file": "2019-06-14_131904_IMG_20190614_131904129.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:19:04"
+    },
+    {
+      "file": "2019-06-14_131911_IMG_20190614_131911335.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:19:11"
+    },
+    {
+      "file": "2019-06-14_131928_IMG_20190614_131928280.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:19:28"
+    },
+    {
+      "file": "2019-06-14_131939_IMG_20190614_131935919.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:19:39"
+    },
+    {
+      "file": "2019-06-14_132010_IMG_20190614_132008526_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:20:10"
+    },
+    {
+      "file": "2019-06-18_182018_IMG_20190618_182013470_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 18:20:18",
+      "gps": [
+        33.498933,
+        126.528795
+      ]
+    },
+    {
+      "file": "IMG_20190614_131955000.png",
+      "kind": "screenshot",
+      "year": 2019,
+      "note": "phone screenshot"
+    }
+  ]
+}

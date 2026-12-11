@@ -1,0 +1,59 @@
+{
+  "id": "M131",
+  "name": "Rich Walls North Jeju",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.479128,
+    "lon": 126.533848,
+    "source": "photo GPS (median of 4)",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-27_115328_IMG_20190627_115326000_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-27 11:53:28",
+      "gps": [
+        33.479128,
+        126.533848
+      ]
+    },
+    {
+      "file": "2019-06-27_115336_IMG_20190627_115334330_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-27 11:53:36",
+      "gps": [
+        33.479128,
+        126.533848
+      ]
+    },
+    {
+      "file": "2019-06-27_115345_IMG_20190627_115344456.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-27 11:53:45",
+      "gps": [
+        33.479128,
+        126.533848
+      ]
+    },
+    {
+      "file": "2019-06-27_115359_IMG_20190627_115355977_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-27 11:53:59",
+      "gps": [
+        33.479128,
+        126.533848
+      ]
+    }
+  ]
+}

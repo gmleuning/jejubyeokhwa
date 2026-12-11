@@ -1,0 +1,85 @@
+{
+  "id": "M064",
+  "name": "Rounded House Sea Mural",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-14_124104_IMG_20190614_124103657.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:41:04"
+    },
+    {
+      "file": "2019-06-14_124113_IMG_20190614_124112575.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:41:13"
+    },
+    {
+      "file": "2019-06-14_124130_IMG_20190614_124127741_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:41:30"
+    },
+    {
+      "file": "2019-06-14_124137_IMG_20190614_124135071_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:41:37"
+    },
+    {
+      "file": "2019-06-14_124143_IMG_20190614_124141163_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:41:43"
+    },
+    {
+      "file": "2019-06-14_124322_IMG_20190614_124321300.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:43:22"
+    },
+    {
+      "file": "2019-06-14_124329_IMG_20190614_124326524_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:43:29"
+    },
+    {
+      "file": "2019-06-14_124341_IMG_20190614_124339470_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:43:41"
+    },
+    {
+      "file": "2019-06-14_124353_IMG_20190614_124351300_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:43:53"
+    },
+    {
+      "file": "2019-06-14_124405_IMG_20190614_124402730_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:44:05"
+    },
+    {
+      "file": "IMG_20190614_124444000.png",
+      "kind": "screenshot",
+      "year": 2019,
+      "note": "phone screenshot"
+    }
+  ]
+}

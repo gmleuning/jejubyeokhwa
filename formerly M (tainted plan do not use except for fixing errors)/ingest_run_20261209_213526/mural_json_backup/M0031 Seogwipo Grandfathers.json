@@ -1,0 +1,49 @@
+{
+  "id": "M031",
+  "name": "Seogwipo Grandfathers",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2013-06-07_093342_IMG_3574.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-07 09:33:42"
+    },
+    {
+      "file": "2013-06-07_093355_IMG_3575.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-07 09:33:55"
+    },
+    {
+      "file": "2013-06-07_093411_IMG_3576.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-07 09:34:11"
+    },
+    {
+      "file": "2013-06-07_093416_IMG_3577.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-07 09:34:16"
+    },
+    {
+      "file": "2013-06-07_093438_IMG_3578.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-07 09:34:38"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "M033",
+  "name": "UFO tower",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.270826,
+    "lon": 126.68018,
+    "source": "folder name",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2013-06-07_143635_IMG_3641.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-07 14:36:35"
+    }
+  ]
+}

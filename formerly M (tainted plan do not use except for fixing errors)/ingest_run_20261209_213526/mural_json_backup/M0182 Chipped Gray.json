@@ -1,0 +1,53 @@
+{
+  "id": "M182",
+  "name": "Chipped Gray",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.502025,
+    "lon": 126.517328,
+    "source": "sorting desk: photo metadata",
+    "set_on": "2026-12-09",
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-18_184346_IMG_20190618_184345792.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 18:43:46",
+      "gps": [
+        33.502025,
+        126.517328
+      ],
+      "note": "sorted from '2019-06-18 1843 (33.50203, 126.51733) Unsorted Location Dots (3 photos)' on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_184355_IMG_20190618_184354944.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 18:43:55",
+      "gps": [
+        33.502025,
+        126.517328
+      ],
+      "note": "sorted from '2019-06-18 1843 (33.50203, 126.51733) Unsorted Location Dots (3 photos)' on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_184404_IMG_20190618_184403999.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 18:44:04",
+      "gps": [
+        33.502025,
+        126.517328
+      ],
+      "note": "sorted from '2019-06-18 1843 (33.50203, 126.51733) Unsorted Location Dots (3 photos)' on 2026-12-09"
+    }
+  ],
+  "edited_at": "2026-12-09T11:57:16+09:00"
+}

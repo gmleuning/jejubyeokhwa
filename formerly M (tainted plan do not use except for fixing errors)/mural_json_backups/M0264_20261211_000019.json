@@ -1,0 +1,74 @@
+{
+  "id": "M0264",
+  "name": "Jungangno and Midcity (2019-06-25)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.505745,
+    "lon": 126.528084,
+    "source": "photo GPS (median of 5)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2019-06-25 1618 (33.50574, 126.52808) 625 Jungangno and Midcity (5 photos)': 5 files, GPS points within 11 m of the centre. Not yet checked whether this is one mural, several, or none.",
+  "instances": [
+    {
+      "file": "2019-06-25_161829_IMG_20190625_161827161_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:18:29",
+      "gps": [
+        33.505745,
+        126.528084
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_161836_IMG_20190625_161836368.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:18:36",
+      "gps": [
+        33.505745,
+        126.528084
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_161839_IMG_20190625_161838934.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:18:39",
+      "gps": [
+        33.505745,
+        126.528084
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_161857_IMG_20190625_161857231.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:18:57",
+      "gps": [
+        33.505745,
+        126.528084
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_161904_IMG_20190625_161903492.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 16:19:04",
+      "gps": [
+        33.505648,
+        126.528053
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    }
+  ]
+}

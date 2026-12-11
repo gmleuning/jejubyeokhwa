@@ -1,0 +1,561 @@
+{
+  "id": "M0235",
+  "name": "Unnamed site, Jeju City (2019-06-18)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.504025,
+    "lon": 126.5154,
+    "source": "photo GPS (median of 48)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2019-06-18 1929 to 2026-01-17 (33.50402, 126.51540) Unsorted Location Dots (50 photos)': 50 files, GPS points within 16 m of the centre. Not yet checked whether this is one mural, several, or none.",
+  "instances": [
+    {
+      "file": "2019-06-18_192927_IMG_20190618_192926925.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:29:27",
+      "gps": [
+        33.504032,
+        126.515477
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_192940_IMG_20190618_192939932.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:29:40",
+      "gps": [
+        33.504032,
+        126.515477
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_192945_IMG_0161.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:29:45",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_192947_IMG_0162.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:29:47",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014246967.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:42:46",
+      "gps": [
+        33.504025,
+        126.515386
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014253365.RAW-01.MP.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:42:53",
+      "gps": [
+        33.504025,
+        126.515386
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014316975.RAW-01.MP.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:43:16",
+      "gps": [
+        33.504025,
+        126.515386
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014323199.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:43:23",
+      "gps": [
+        33.504025,
+        126.515386
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014337660.RAW-01.MP.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:43:37",
+      "gps": [
+        33.504025,
+        126.515386
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014346775.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:43:46",
+      "gps": [
+        33.504025,
+        126.515386
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014358978.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:43:58",
+      "gps": [
+        33.504025,
+        126.515386
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014405090.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:44:05",
+      "gps": [
+        33.504025,
+        126.515386
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014408022.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:44:08",
+      "gps": [
+        33.504025,
+        126.515386
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014419824.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:44:19",
+      "gps": [
+        33.504025,
+        126.515386
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014424042.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:44:24",
+      "gps": [
+        33.504025,
+        126.515386
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014429495.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:44:29",
+      "gps": [
+        33.504025,
+        126.515386
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014446187.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:44:46",
+      "gps": [
+        33.504025,
+        126.515386
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014452260.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:44:52",
+      "gps": [
+        33.504025,
+        126.515386
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014507661.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:45:07",
+      "gps": [
+        33.504025,
+        126.515386
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014517454.RAW-01.COVER (2).jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:45:17",
+      "gps": [
+        33.504025,
+        126.515386
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014517454.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:45:17",
+      "gps": [
+        33.504025,
+        126.515386
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014520286.RAW-01.COVER (2).jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:45:20",
+      "gps": [
+        33.504025,
+        126.515386
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014520286.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:45:20",
+      "gps": [
+        33.504025,
+        126.515386
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014541118.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:45:41",
+      "gps": [
+        33.504025,
+        126.515386
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014557774.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:45:57",
+      "gps": [
+        33.504025,
+        126.515386
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014610449.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:46:10",
+      "gps": [
+        33.504025,
+        126.515386
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014625217.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:46:25",
+      "gps": [
+        33.504025,
+        126.515386
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014633601.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:46:33",
+      "gps": [
+        33.503883,
+        126.5154
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014650620.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:46:50",
+      "gps": [
+        33.503883,
+        126.5154
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014657500.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:46:57",
+      "gps": [
+        33.503883,
+        126.5154
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014659189.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:46:59",
+      "gps": [
+        33.503883,
+        126.5154
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014706081.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:47:06",
+      "gps": [
+        33.503883,
+        126.5154
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014723802.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:47:23",
+      "gps": [
+        33.503883,
+        126.5154
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014728152.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:47:28",
+      "gps": [
+        33.503883,
+        126.5154
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014737386.RAW-01.MP.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:47:37",
+      "gps": [
+        33.503883,
+        126.5154
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014744940.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:47:44",
+      "gps": [
+        33.503883,
+        126.5154
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014750002.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:47:50",
+      "gps": [
+        33.503883,
+        126.5154
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014800276.RAW-01.MP.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:48:00",
+      "gps": [
+        33.503883,
+        126.5154
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014811700.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:48:11",
+      "gps": [
+        33.503883,
+        126.5154
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014821516.RAW-01.MP.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:48:21",
+      "gps": [
+        33.503883,
+        126.5154
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014836782.RAW-01.MP.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:48:36",
+      "gps": [
+        33.503883,
+        126.5154
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014843402.RAW-01.MP.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:48:43",
+      "gps": [
+        33.503883,
+        126.5154
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014851027.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:48:51",
+      "gps": [
+        33.503883,
+        126.5154
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014858084.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:48:58",
+      "gps": [
+        33.503883,
+        126.5154
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014902855.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:49:02",
+      "gps": [
+        33.503883,
+        126.5154
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014916897.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:49:16",
+      "gps": [
+        33.503883,
+        126.5154
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014928470.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:49:28",
+      "gps": [
+        33.503883,
+        126.5154
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014938669.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:49:38",
+      "gps": [
+        33.503883,
+        126.5154
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_014959004.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:49:59",
+      "gps": [
+        33.503883,
+        126.5154
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260117_015010613.RAW-01.COVER.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-01-17 10:50:10",
+      "gps": [
+        33.503883,
+        126.5154
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    }
+  ]
+}

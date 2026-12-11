@@ -1,0 +1,61 @@
+{
+  "id": "M085",
+  "name": "Mr Starzoo Butterfly and Flowers",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-16_140440_IMG_8400.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 14:04:40"
+    },
+    {
+      "file": "2019-06-16_140458_IMG_8401.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 14:04:58"
+    },
+    {
+      "file": "2019-06-16_140544_IMG_8403.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 14:05:44"
+    },
+    {
+      "file": "2019-06-16_140604_IMG_8404.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 14:06:04"
+    },
+    {
+      "file": "2019-06-16_140621_IMG_8405.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 14:06:21"
+    },
+    {
+      "file": "2019-06-16_140632_IMG_8406.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 14:06:32"
+    },
+    {
+      "file": "2019-06-17_183703_IMG_20190617_183702672.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-17 18:37:03"
+    }
+  ]
+}

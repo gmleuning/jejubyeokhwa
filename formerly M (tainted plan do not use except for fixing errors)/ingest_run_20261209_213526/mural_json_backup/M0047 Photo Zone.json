@@ -1,0 +1,31 @@
+{
+  "id": "M047",
+  "name": "Photo Zone",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-14_092339_IMG_20190614_092338452.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 09:23:39"
+    },
+    {
+      "file": "2019-06-14_092342_IMG_20190614_092341560.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 09:23:42"
+    }
+  ]
+}

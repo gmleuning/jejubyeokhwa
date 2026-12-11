@@ -1,0 +1,150 @@
+{
+  "id": "M0277",
+  "name": "Murals (2019-06-27)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.476806,
+    "lon": 126.417191,
+    "source": "photo GPS (median of 1)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2019-06-27 1619 (33.47681, 126.41719) 2019 Murals (11 photos)': 11 files, GPS points within 0 m of the centre. Not yet checked whether this is one mural, several, or none.",
+  "instances": [
+    {
+      "file": "2019-06-27_161906_IMG_0676.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-27 16:19:06",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-27_161917_IMG_0677.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-27 16:19:17",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-27_161919_IMG_0678.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-27 16:19:19",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-27_161933_IMG_0679.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-27 16:19:33",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-27_161939_IMG_0680.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-27 16:19:39",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-27_161945_IMG_0681.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-27 16:19:45",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-27_161952_IMG_0682.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-27 16:19:52",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-27_162006_IMG_20190627_162002040_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-27 16:20:06",
+      "gps": [
+        33.476806,
+        126.417191
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-27_162015_IMG_0683.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-27 16:20:15",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-27_162027_IMG_0684.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-27 16:20:27",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-27_162031_IMG_0685.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-27 16:20:31",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-27_161754_IMG_0671.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-27 16:17:54",
+      "note": "Canon, no GPS: attached by time, 2.2 min from 2019-06-27_162006_IMG_20190627_162002040_HDR.jpg (2019-06-27 1617 627 West of Jeju and Water Towers (1 photo), 2026-12-10)"
+    },
+    {
+      "file": "2019-06-27_161830_IMG_0672.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-27 16:18:30",
+      "note": "Canon, no GPS: attached by time, 1.6 min from 2019-06-27_162006_IMG_20190627_162002040_HDR.jpg (2019-06-27 1618 (33.47681, 126.41719) 2019 Murals (15 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-06-27_161834_IMG_0673.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-27 16:18:34",
+      "note": "Canon, no GPS: attached by time, 1.5 min from 2019-06-27_162006_IMG_20190627_162002040_HDR.jpg (2019-06-27 1618 (33.47681, 126.41719) 2019 Murals (15 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-06-27_161848_IMG_0674.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-27 16:18:48",
+      "note": "Canon, no GPS: attached by time, 1.3 min from 2019-06-27_162006_IMG_20190627_162002040_HDR.jpg (2019-06-27 1618 (33.47681, 126.41719) 2019 Murals (15 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-06-27_161849_IMG_0675.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-27 16:18:49",
+      "note": "Canon, no GPS: attached by time, 1.3 min from 2019-06-27_162006_IMG_20190627_162002040_HDR.jpg (2019-06-27 1618 (33.47681, 126.41719) 2019 Murals (15 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-06-27_162202_IMG_0686.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-27 16:22:02",
+      "note": "Canon, no GPS: attached by time, 1.9 min from 2019-06-27_162006_IMG_20190627_162002040_HDR.jpg (2019-06-27 1622 627 West of Jeju and Water Towers (2 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-06-27_162203_IMG_0687.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-27 16:22:03",
+      "note": "Canon, no GPS: attached by time, 1.9 min from 2019-06-27_162006_IMG_20190627_162002040_HDR.jpg (2019-06-27 1622 627 West of Jeju and Water Towers (2 photos), 2026-12-10)"
+    }
+  ],
+  "edited_at": "2026-12-10T23:34:57+09:00"
+}

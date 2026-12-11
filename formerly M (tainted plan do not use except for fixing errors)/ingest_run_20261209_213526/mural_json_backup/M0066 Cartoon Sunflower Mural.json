@@ -1,0 +1,43 @@
+{
+  "id": "M066",
+  "name": "Cartoon Sunflower Mural",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-14_124212_IMG_20190614_124211653.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:42:12"
+    },
+    {
+      "file": "2019-06-14_124223_IMG_20190614_124221532_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:42:23"
+    },
+    {
+      "file": "2019-06-14_124229_IMG_20190614_124228864.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:42:29"
+    },
+    {
+      "file": "2019-06-14_124239_IMG_20190614_124239067.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:42:39"
+    }
+  ]
+}

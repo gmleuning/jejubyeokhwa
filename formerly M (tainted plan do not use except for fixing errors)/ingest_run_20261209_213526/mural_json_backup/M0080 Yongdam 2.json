@@ -1,0 +1,67 @@
+{
+  "id": "M080",
+  "name": "Yongdam 2",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-15_144650_IMG_8121.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-15 14:46:50"
+    },
+    {
+      "file": "2019-06-15_144706_IMG_8122.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-15 14:47:06"
+    },
+    {
+      "file": "2019-06-15_144736_IMG_8123.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-15 14:47:36"
+    },
+    {
+      "file": "2019-06-15_144745_IMG_8124.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-15 14:47:45"
+    },
+    {
+      "file": "2019-06-15_144757_IMG_8125.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-15 14:47:57"
+    },
+    {
+      "file": "2019-06-15_144801_IMG_8126.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-15 14:48:01"
+    },
+    {
+      "file": "2019-06-15_144822_IMG_8127.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-15 14:48:22"
+    },
+    {
+      "file": "2019-06-15_144830_IMG_8128.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-15 14:48:30"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "M0258",
+  "name": "Jungangno and Midcity (2019-06-25)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.507204,
+    "lon": 126.524417,
+    "source": "photo GPS (median of 1)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2019-06-25 1504 (33.50720, 126.52442) 625 Jungangno and Midcity (8 photos)': 8 files, GPS points within 0 m of the centre. Not yet checked whether this is one mural, several, or none.",
+  "instances": [
+    {
+      "file": "2019-06-25_150407_IMG_0554.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 15:04:07",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_150414_IMG_0555.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 15:04:14",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_150416_IMG_20190625_150412341_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 15:04:16",
+      "gps": [
+        33.507204,
+        126.524417
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_150417_IMG_0556.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 15:04:17",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_150437_IMG_0557.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 15:04:37",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_150445_IMG_0558.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 15:04:45",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_150459_IMG_0559.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 15:04:59",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-25_150505_IMG_0560.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-25 15:05:05",
+      "note": "from GPS cluster folder on 2026-12-09"
+    }
+  ]
+}

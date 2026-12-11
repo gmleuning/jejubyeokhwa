@@ -1,0 +1,84 @@
+{
+  "id": "M0746",
+  "name": "Near M0111 Jeju Byeokhwa at Work (2026-08-27)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.524708,
+    "lon": 126.585175,
+    "source": "photo GPS (median of 4)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2026-08-27 1516 (33.52471, 126.58517) near M0111 (7 photos)': 7 files, GPS points within 12 m of the centre. Not yet checked whether this is one mural, several, or none. Within 25 m of M0111 Jeju Byeokhwa at Work.",
+  "instances": [
+    {
+      "file": "IMG_4297.JPG",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-08-27 15:16:38",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "IMG_4301.JPG",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-08-27 15:17:25",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "IMG_4302.JPG",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-08-27 15:17:33",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260827_061728045.MP.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-08-27 15:17:28",
+      "gps": [
+        33.524731,
+        126.5853
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260827_061730731.MP.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-08-27 15:17:30",
+      "gps": [
+        33.524719,
+        126.585256
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260827_061740557.MP.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-08-27 15:17:40",
+      "gps": [
+        33.524697,
+        126.585094
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260827_061743213.MP.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-08-27 15:17:43",
+      "gps": [
+        33.524692,
+        126.58505
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "M146",
+  "name": "Tan Grandpas",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.516111,
+    "lon": 126.517965,
+    "source": "folder name",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2016-07-24_064335_IMG_0559.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:43:35"
+    },
+    {
+      "file": "2016-07-24_064355_IMG_0560.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:43:55"
+    },
+    {
+      "file": "2016-07-24_064416_IMG_0561.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:44:16"
+    },
+    {
+      "file": "2016-07-24_064440_IMG_0562.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:44:40"
+    },
+    {
+      "file": "2016-07-24_064448_IMG_0563.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:44:48"
+    },
+    {
+      "file": "2016-07-24_064452_IMG_0564.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:44:52"
+    },
+    {
+      "file": "pre-paint on naver.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)"
+    },
+    {
+      "file": "pre-paint on naver_2.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)",
+      "duplicate_of": "pre-paint on naver.png"
+    }
+  ]
+}

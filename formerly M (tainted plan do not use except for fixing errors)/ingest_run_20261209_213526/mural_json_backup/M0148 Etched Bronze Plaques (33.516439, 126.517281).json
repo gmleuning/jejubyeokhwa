@@ -1,0 +1,104 @@
+{
+  "id": "M148",
+  "name": "Etched Bronze Plaques",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.516439,
+    "lon": 126.517281,
+    "source": "folder name",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2016-07-24_064628_IMG_0569.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:46:28"
+    },
+    {
+      "file": "2016-07-24_064640_IMG_0570.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:46:40"
+    },
+    {
+      "file": "2016-07-24_064647_IMG_0571.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:46:47"
+    },
+    {
+      "file": "2016-07-24_064652_IMG_0572.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:46:52"
+    },
+    {
+      "file": "2016-07-24_064656_IMG_0573.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:46:56"
+    },
+    {
+      "file": "2016-07-24_064704_IMG_0574.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:47:04"
+    },
+    {
+      "file": "2016-07-24_064708_IMG_0575.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:47:08"
+    },
+    {
+      "file": "2016-07-24_064728_IMG_0576.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:47:28"
+    },
+    {
+      "file": "2016-07-24_064730_IMG_0577.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:47:30"
+    },
+    {
+      "file": "2016-07-24_064747_IMG_0578.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:47:47"
+    },
+    {
+      "file": "2016-07-24_064751_IMG_0579.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:47:51"
+    },
+    {
+      "file": "2016-07-24_064757_IMG_0580.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:47:57"
+    },
+    {
+      "file": "pre-paint on naver.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)"
+    },
+    {
+      "file": "pre-paint on naver_2.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)",
+      "duplicate_of": "pre-paint on naver.png"
+    }
+  ]
+}

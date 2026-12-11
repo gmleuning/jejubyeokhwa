@@ -1,0 +1,29 @@
+{
+  "id": "M127",
+  "name": "Near Yeungduam",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.5145169722222,
+    "lon": 126.510585,
+    "source": "photo GPS (median of 1)",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-22_155538_IMG_20190622_155537281.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-22 15:55:38",
+      "gps": [
+        33.514517,
+        126.510585
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "M065",
+  "name": "Tree Brick Mural",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-14_124152_IMG_20190614_124150802_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:41:52"
+    },
+    {
+      "file": "2019-06-14_124156_IMG_20190614_124156050.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:41:56"
+    },
+    {
+      "file": "2019-06-14_124249_IMG_20190614_124248692.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:42:49"
+    },
+    {
+      "file": "2019-06-14_124255_IMG_20190614_124253782.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 12:42:55"
+    }
+  ]
+}

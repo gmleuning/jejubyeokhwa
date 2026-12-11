@@ -1,0 +1,50 @@
+{
+  "id": "M160",
+  "name": "Seomun 3 -Purple Haenyeo",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.514214,
+    "lon": 126.517703,
+    "source": "folder name",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2016-07-24_093729_IMG_0737.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:37:29"
+    },
+    {
+      "file": "2016-07-24_093734_IMG_0738.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:37:34"
+    },
+    {
+      "file": "2016-07-24_093759_IMG_0739.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:37:59"
+    },
+    {
+      "file": "naver.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)"
+    },
+    {
+      "file": "naver_2.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)",
+      "duplicate_of": "naver.png"
+    }
+  ]
+}

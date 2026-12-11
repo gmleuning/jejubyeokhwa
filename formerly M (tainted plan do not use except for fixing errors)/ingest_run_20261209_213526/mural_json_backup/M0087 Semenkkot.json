@@ -1,0 +1,49 @@
+{
+  "id": "M087",
+  "name": "Semenkkot",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-16_135807_IMG_8380.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 13:58:07"
+    },
+    {
+      "file": "2019-06-16_135812_IMG_8381.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 13:58:12"
+    },
+    {
+      "file": "2019-06-16_135831_IMG_8382.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 13:58:31"
+    },
+    {
+      "file": "2019-06-16_161933_IMG_20190616_161933073.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 16:19:33"
+    },
+    {
+      "file": "2019-06-16_161945_IMG_20190616_161944731.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-16 16:19:45"
+    }
+  ]
+}

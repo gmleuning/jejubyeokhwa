@@ -1,0 +1,56 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261211000017
+Username: SKIL\thegr
+RunAs User: SKIL\thegr
+Configuration Name: 
+Machine: SKIL (Microsoft Windows NT 10.0.26300.0)
+Host Application: powershell -NoProfile -ExecutionPolicy Bypass -File M:\Jeju\Mural Map\_sort_logs\publish_from_M.ps1 -Attach
+Process ID: 19700
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+=== Getting the latest code and site data from GitHub
+git : fatal: no rebase in progress
+At M:\Jeju\Mural Map\_sort_logs\publish_from_M.ps1:11 char:1
++ git rebase --abort 2>$null
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: no rebase in progress:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+remote: Enumerating objects: 29, done.
+remote: Counting objects: 100% (29/29), done.
+remote: Compressing objects: 100% (15/15), done.
+remote: Total 22 (delta 14), reused 6 (delta 5), pack-reused 0 (from 0)
+Unpacking objects: 100% (22/22), 4.19 KiB | 11.00 KiB/s, done.
+From https://github.com/gmleuning/jejubyeokhwa
+   25f389e..b85e686  main       -> origin/main
+HEAD is now at b85e686 Split 1 photo(s) off M0225 into M0769 on the live site
+=== Attaching Canon photos by time, and making no-location murals by visit
+reading capture times in 1183 unassigned folders
+  100/1183 folders read, 0 to attach so far
+  200/1183 folders read, 0 to attach so far
+  300/1183 folders read, 0 to attach so far
+  400/1183 folders read, 0 to attach so far
+  500/1183 folders read, 0 to attach so far
+  600/1183 folders read, 0 to attach so far
+  700/1183 folders read, 0 to attach so far
+  800/1183 folders read, 0 to attach so far
+  900/1183 folders read, 44 to attach so far
+  1000/1183 folders read, 143 to attach so far
+  1100/1183 folders read, 446 to attach so far
+  1183/1183 folders read, 594 to attach so far
+to attach 594 -> 58 murals (of which 514 near-ties); 5767 with nothing near -> 170 new murals; undated 0
+report: M:\Jeju\Mural Map\_sort_logs\attach_by_time_20261211_000019.md
+  50/170 new murals made
+  100/170 new murals made
+  150/170 new murals made
+done. undo: M:\Jeju\Mural Map\_sort_logs\undo_attach_by_time_20261211_000019.ps1
+=== Building (live-site changes carried out on M:, web copies made)
+

@@ -1,0 +1,371 @@
+{
+  "id": "M0196",
+  "name": "Unnamed site, South coast (2017-09-19)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.270269,
+    "lon": 126.691686,
+    "source": "photo GPS (median of 32)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2017-09-19 1412 to 2022-10-19 (33.27027, 126.69169) (32 photos)': 32 files, GPS points within 14 m of the centre. Not yet checked whether this is one mural, several, or none.",
+  "instances": [
+    {
+      "file": "2017-09-19_141240_20170919_141241.jpg",
+      "kind": "photo",
+      "year": 2017,
+      "captured": "2017-09-19 14:12:40",
+      "gps": [
+        33.270297,
+        126.691778
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2017-09-19_141243_20170919_141244.jpg",
+      "kind": "photo",
+      "year": 2017,
+      "captured": "2017-09-19 14:12:43",
+      "gps": [
+        33.270296,
+        126.691775
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2017-09-19_141249_20170919_141249.jpg",
+      "kind": "photo",
+      "year": 2017,
+      "captured": "2017-09-19 14:12:49",
+      "gps": [
+        33.270308,
+        126.691752
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2017-09-19_141253_20170919_141253.jpg",
+      "kind": "photo",
+      "year": 2017,
+      "captured": "2017-09-19 14:12:53",
+      "gps": [
+        33.270308,
+        126.691757
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2017-09-19_141302_20170919_141303.jpg",
+      "kind": "photo",
+      "year": 2017,
+      "captured": "2017-09-19 14:13:02",
+      "gps": [
+        33.270302,
+        126.691813
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2017-09-19_141311_20170919_141311.jpg",
+      "kind": "photo",
+      "year": 2017,
+      "captured": "2017-09-19 14:13:11",
+      "gps": [
+        33.270306,
+        126.691826
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2022-10-19_144755_PXL_20221019_054755950.MP.jpg",
+      "kind": "photo",
+      "year": 2022,
+      "captured": "2022-10-19 14:47:55",
+      "gps": [
+        33.270364,
+        126.691761
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2022-10-19_144931_PXL_20221019_054931031.MP.jpg",
+      "kind": "photo",
+      "year": 2022,
+      "captured": "2022-10-19 14:49:31",
+      "gps": [
+        33.270272,
+        126.691683
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2022-10-19_144944_PXL_20221019_054944177.MP.jpg",
+      "kind": "photo",
+      "year": 2022,
+      "captured": "2022-10-19 14:49:44",
+      "gps": [
+        33.270272,
+        126.691683
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2022-10-19_144952_PXL_20221019_054952908.MP.jpg",
+      "kind": "photo",
+      "year": 2022,
+      "captured": "2022-10-19 14:49:52",
+      "gps": [
+        33.270272,
+        126.691683
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2022-10-19_144958_PXL_20221019_054958189.MP.jpg",
+      "kind": "photo",
+      "year": 2022,
+      "captured": "2022-10-19 14:49:58",
+      "gps": [
+        33.270272,
+        126.691683
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2022-10-19_145002_PXL_20221019_055002189.MP.jpg",
+      "kind": "photo",
+      "year": 2022,
+      "captured": "2022-10-19 14:50:02",
+      "gps": [
+        33.270272,
+        126.691683
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2022-10-19_145004_PXL_20221019_055004674.MP.jpg",
+      "kind": "photo",
+      "year": 2022,
+      "captured": "2022-10-19 14:50:04",
+      "gps": [
+        33.270272,
+        126.691683
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2022-10-19_145008_PXL_20221019_055008027.MP.jpg",
+      "kind": "photo",
+      "year": 2022,
+      "captured": "2022-10-19 14:50:08",
+      "gps": [
+        33.270272,
+        126.691683
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2022-10-19_145013_PXL_20221019_055013618.MP.jpg",
+      "kind": "photo",
+      "year": 2022,
+      "captured": "2022-10-19 14:50:13",
+      "gps": [
+        33.270269,
+        126.691686
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2022-10-19_145017_PXL_20221019_055017770.MP.jpg",
+      "kind": "photo",
+      "year": 2022,
+      "captured": "2022-10-19 14:50:17",
+      "gps": [
+        33.270269,
+        126.691686
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2022-10-19_145024_PXL_20221019_055024880.MP.jpg",
+      "kind": "photo",
+      "year": 2022,
+      "captured": "2022-10-19 14:50:24",
+      "gps": [
+        33.270269,
+        126.691686
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2022-10-19_145029_PXL_20221019_055029049.MP.jpg",
+      "kind": "photo",
+      "year": 2022,
+      "captured": "2022-10-19 14:50:29",
+      "gps": [
+        33.270269,
+        126.691686
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2022-10-19_145037_PXL_20221019_055037670.MP.jpg",
+      "kind": "photo",
+      "year": 2022,
+      "captured": "2022-10-19 14:50:37",
+      "gps": [
+        33.270269,
+        126.691686
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2022-10-19_145043_PXL_20221019_055043604.MP.jpg",
+      "kind": "photo",
+      "year": 2022,
+      "captured": "2022-10-19 14:50:43",
+      "gps": [
+        33.270269,
+        126.691686
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2022-10-19_145050_PXL_20221019_055050295.MP.jpg",
+      "kind": "photo",
+      "year": 2022,
+      "captured": "2022-10-19 14:50:50",
+      "gps": [
+        33.270269,
+        126.691686
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2022-10-19_145058_PXL_20221019_055058281.MP.jpg",
+      "kind": "photo",
+      "year": 2022,
+      "captured": "2022-10-19 14:50:58",
+      "gps": [
+        33.270269,
+        126.691686
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2022-10-19_145107_PXL_20221019_055107229.MP.jpg",
+      "kind": "photo",
+      "year": 2022,
+      "captured": "2022-10-19 14:51:07",
+      "gps": [
+        33.270269,
+        126.691686
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2022-10-19_145115_PXL_20221019_055115516.MP.jpg",
+      "kind": "photo",
+      "year": 2022,
+      "captured": "2022-10-19 14:51:15",
+      "gps": [
+        33.270269,
+        126.691686
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2022-10-19_145124_PXL_20221019_055124571.MP.jpg",
+      "kind": "photo",
+      "year": 2022,
+      "captured": "2022-10-19 14:51:24",
+      "gps": [
+        33.270269,
+        126.691686
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2022-10-19_145127_PXL_20221019_055127262.MP.jpg",
+      "kind": "photo",
+      "year": 2022,
+      "captured": "2022-10-19 14:51:27",
+      "gps": [
+        33.270269,
+        126.691686
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2022-10-19_145135_PXL_20221019_055135143.MP.jpg",
+      "kind": "photo",
+      "year": 2022,
+      "captured": "2022-10-19 14:51:35",
+      "gps": [
+        33.270269,
+        126.691686
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2022-10-19_145140_PXL_20221019_055140683.MP.jpg",
+      "kind": "photo",
+      "year": 2022,
+      "captured": "2022-10-19 14:51:40",
+      "gps": [
+        33.270269,
+        126.691686
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2022-10-19_145149_PXL_20221019_055149386.MP.jpg",
+      "kind": "photo",
+      "year": 2022,
+      "captured": "2022-10-19 14:51:49",
+      "gps": [
+        33.270269,
+        126.691686
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2022-10-19_145152_PXL_20221019_055152806.MP.jpg",
+      "kind": "photo",
+      "year": 2022,
+      "captured": "2022-10-19 14:51:52",
+      "gps": [
+        33.270269,
+        126.691686
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2022-10-19_145210_PXL_20221019_055210171.MP.jpg",
+      "kind": "photo",
+      "year": 2022,
+      "captured": "2022-10-19 14:52:10",
+      "gps": [
+        33.270269,
+        126.691686
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2022-10-19_145215_PXL_20221019_055215897.MP.jpg",
+      "kind": "photo",
+      "year": 2022,
+      "captured": "2022-10-19 14:52:15",
+      "gps": [
+        33.270269,
+        126.691686
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    }
+  ]
+}

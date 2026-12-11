@@ -1,0 +1,213 @@
+{
+  "id": "M0339",
+  "name": "Unnamed site, West (2019-07-02)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.43915,
+    "lon": 126.276229,
+    "source": "photo GPS (median of 1)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2019-07-02 1150 (33.43915, 126.27623) (1 photo)': 1 files, GPS points within 0 m of the centre. Not yet checked whether this is one mural, several, or none.",
+  "instances": [
+    {
+      "file": "2019-07-02_115018_IMG_20190702_115016182_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 11:50:18",
+      "gps": [
+        33.43915,
+        126.276229
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-07-02_113616_IMG_1523.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 11:36:16",
+      "note": "Canon, no GPS: attached by time, 14.0 min from 2019-07-02_115018_IMG_20190702_115016182_HDR.jpg (2019-07-02 1136 7-2 East of Jeju (6 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-07-02_113643_IMG_1526.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 11:36:43",
+      "note": "Canon, no GPS: attached by time, 13.6 min from 2019-07-02_115018_IMG_20190702_115016182_HDR.jpg (2019-07-02 1136 7-2 East of Jeju (6 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-07-02_113652_IMG_1527.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 11:36:52",
+      "note": "Canon, no GPS: attached by time, 13.4 min from 2019-07-02_115018_IMG_20190702_115016182_HDR.jpg (2019-07-02 1136 7-2 East of Jeju (6 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-07-02_113705_IMG_1528.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 11:37:05",
+      "note": "Canon, no GPS: attached by time, 13.2 min from 2019-07-02_115018_IMG_20190702_115016182_HDR.jpg (2019-07-02 1136 7-2 East of Jeju (6 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-07-02_113720_IMG_1529.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 11:37:20",
+      "note": "Canon, no GPS: attached by time, 13.0 min from 2019-07-02_115018_IMG_20190702_115016182_HDR.jpg (2019-07-02 1136 7-2 East of Jeju (6 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-07-02_113733_IMG_1530.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 11:37:33",
+      "note": "Canon, no GPS: attached by time, 12.8 min from 2019-07-02_115018_IMG_20190702_115016182_HDR.jpg (2019-07-02 1136 7-2 East of Jeju (6 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-07-02_113812_IMG_1533.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 11:38:12",
+      "note": "Canon, no GPS: attached by time, 12.1 min from 2019-07-02_115018_IMG_20190702_115016182_HDR.jpg (2019-07-02 1138 7-2 East of Jeju (2 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-07-02_113821_IMG_1534.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 11:38:21",
+      "note": "Canon, no GPS: attached by time, 11.9 min from 2019-07-02_115018_IMG_20190702_115016182_HDR.jpg (2019-07-02 1138 7-2 East of Jeju (2 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-07-02_113927_IMG_1537.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 11:39:27",
+      "note": "Canon, no GPS: attached by time, 10.8 min from 2019-07-02_115018_IMG_20190702_115016182_HDR.jpg (2019-07-02 1139 7-2 East of Jeju (1 photo), 2026-12-10)"
+    },
+    {
+      "file": "2019-07-02_114753_IMG_1554.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 11:47:53",
+      "note": "Canon, no GPS: attached by time, 2.4 min from 2019-07-02_115018_IMG_20190702_115016182_HDR.jpg (2019-07-02 1147 7-2 East of Jeju (15 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-07-02_114810_IMG_1556.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 11:48:10",
+      "note": "Canon, no GPS: attached by time, 2.1 min from 2019-07-02_115018_IMG_20190702_115016182_HDR.jpg (2019-07-02 1147 7-2 East of Jeju (15 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-07-02_114825_IMG_1558.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 11:48:25",
+      "note": "Canon, no GPS: attached by time, 1.9 min from 2019-07-02_115018_IMG_20190702_115016182_HDR.jpg (2019-07-02 1147 7-2 East of Jeju (15 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-07-02_114834_IMG_1559.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 11:48:34",
+      "note": "Canon, no GPS: attached by time, 1.7 min from 2019-07-02_115018_IMG_20190702_115016182_HDR.jpg (2019-07-02 1147 7-2 East of Jeju (15 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-07-02_114839_IMG_1560.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 11:48:39",
+      "note": "Canon, no GPS: attached by time, 1.6 min from 2019-07-02_115018_IMG_20190702_115016182_HDR.jpg (2019-07-02 1147 7-2 East of Jeju (15 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-07-02_114851_IMG_1562.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 11:48:51",
+      "note": "Canon, no GPS: attached by time, 1.4 min from 2019-07-02_115018_IMG_20190702_115016182_HDR.jpg (2019-07-02 1147 7-2 East of Jeju (15 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-07-02_114857_IMG_1563.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 11:48:57",
+      "note": "Canon, no GPS: attached by time, 1.4 min from 2019-07-02_115018_IMG_20190702_115016182_HDR.jpg (2019-07-02 1147 7-2 East of Jeju (15 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-07-02_114908_IMG_1564.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 11:49:08",
+      "note": "Canon, no GPS: attached by time, 1.2 min from 2019-07-02_115018_IMG_20190702_115016182_HDR.jpg (2019-07-02 1147 7-2 East of Jeju (15 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-07-02_114922_IMG_1566.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 11:49:22",
+      "note": "Canon, no GPS: attached by time, 0.9 min from 2019-07-02_115018_IMG_20190702_115016182_HDR.jpg (2019-07-02 1147 7-2 East of Jeju (15 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-07-02_114927_IMG_1567.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 11:49:27",
+      "note": "Canon, no GPS: attached by time, 0.8 min from 2019-07-02_115018_IMG_20190702_115016182_HDR.jpg (2019-07-02 1147 7-2 East of Jeju (15 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-07-02_114936_IMG_1569.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 11:49:36",
+      "note": "Canon, no GPS: attached by time, 0.7 min from 2019-07-02_115018_IMG_20190702_115016182_HDR.jpg (2019-07-02 1147 7-2 East of Jeju (15 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-07-02_114944_IMG_1570.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 11:49:44",
+      "note": "Canon, no GPS: attached by time, 0.6 min from 2019-07-02_115018_IMG_20190702_115016182_HDR.jpg (2019-07-02 1147 7-2 East of Jeju (15 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-07-02_115000_IMG_1573.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 11:50:00",
+      "note": "Canon, no GPS: attached by time, 0.3 min from 2019-07-02_115018_IMG_20190702_115016182_HDR.jpg (2019-07-02 1147 7-2 East of Jeju (15 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-07-02_115006_IMG_1574.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 11:50:06",
+      "note": "Canon, no GPS: attached by time, 0.2 min from 2019-07-02_115018_IMG_20190702_115016182_HDR.jpg (2019-07-02 1147 7-2 East of Jeju (15 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-07-02_115012_IMG_1575.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 11:50:12",
+      "note": "Canon, no GPS: attached by time, 0.1 min from 2019-07-02_115018_IMG_20190702_115016182_HDR.jpg (2019-07-02 1147 7-2 East of Jeju (15 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-07-02_115052_IMG_1579.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 11:50:52",
+      "note": "Canon, no GPS: attached by time, 0.6 min from 2019-07-02_115018_IMG_20190702_115016182_HDR.jpg (2019-07-02 1150 7-2 East of Jeju (2 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-07-02_115116_IMG_1581.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 11:51:16",
+      "note": "Canon, no GPS: attached by time, 1.0 min from 2019-07-02_115018_IMG_20190702_115016182_HDR.jpg (2019-07-02 1150 7-2 East of Jeju (2 photos), 2026-12-10)"
+    }
+  ],
+  "edited_at": "2026-12-10T23:34:57+09:00"
+}

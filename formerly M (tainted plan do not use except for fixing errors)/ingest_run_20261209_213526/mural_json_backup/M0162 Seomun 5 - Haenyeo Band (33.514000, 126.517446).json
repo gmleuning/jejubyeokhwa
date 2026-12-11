@@ -1,0 +1,98 @@
+{
+  "id": "M162",
+  "name": "Seomun 5 - Haenyeo Band",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.514,
+    "lon": 126.517446,
+    "source": "folder name",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2016-07-24_094038_IMG_0748.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:40:38"
+    },
+    {
+      "file": "2016-07-24_094054_IMG_0749.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:40:54"
+    },
+    {
+      "file": "2016-07-24_094101_IMG_0750.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:41:01"
+    },
+    {
+      "file": "2016-07-24_094107_IMG_0751.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:41:07"
+    },
+    {
+      "file": "2016-07-24_094113_IMG_0752.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:41:13"
+    },
+    {
+      "file": "2016-07-24_094126_IMG_0753.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:41:26"
+    },
+    {
+      "file": "2016-07-24_094127_IMG_0754.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:41:27"
+    },
+    {
+      "file": "2016-07-24_094141_IMG_0755.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:41:41"
+    },
+    {
+      "file": "2016-07-24_094145_IMG_0756.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:41:45"
+    },
+    {
+      "file": "2016-07-24_094152_IMG_0757.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:41:52"
+    },
+    {
+      "file": "2016-07-24_094208_IMG_0758.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:42:08"
+    },
+    {
+      "file": "naver.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)"
+    },
+    {
+      "file": "naver_2.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)",
+      "duplicate_of": "naver.png"
+    }
+  ]
+}

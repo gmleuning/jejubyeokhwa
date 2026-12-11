@@ -1,0 +1,31 @@
+{
+  "id": "M014",
+  "name": "Blank",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2013-06-08_185610_IMG_3808.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-08 18:56:10"
+    },
+    {
+      "file": "2013-06-08_185613_IMG_3809.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-08 18:56:13"
+    }
+  ]
+}

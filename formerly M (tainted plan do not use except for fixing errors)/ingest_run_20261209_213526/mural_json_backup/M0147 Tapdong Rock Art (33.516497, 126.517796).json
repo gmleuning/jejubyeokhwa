@@ -1,0 +1,56 @@
+{
+  "id": "M147",
+  "name": "Tapdong Rock Art",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.516497,
+    "lon": 126.517796,
+    "source": "folder name",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2016-07-24_064530_IMG_0565.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:45:30"
+    },
+    {
+      "file": "2016-07-24_064548_IMG_0566.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:45:48"
+    },
+    {
+      "file": "2016-07-24_064557_IMG_0567.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:45:57"
+    },
+    {
+      "file": "2016-07-24_064609_IMG_0568.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:46:09"
+    },
+    {
+      "file": "pre-paint on naver.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)"
+    },
+    {
+      "file": "pre-paint on naver_2.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)",
+      "duplicate_of": "pre-paint on naver.png"
+    }
+  ]
+}

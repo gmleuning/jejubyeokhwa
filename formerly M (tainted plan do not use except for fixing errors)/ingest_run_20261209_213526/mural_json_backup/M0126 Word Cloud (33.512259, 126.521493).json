@@ -1,0 +1,29 @@
+{
+  "id": "M126",
+  "name": "Word Cloud",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.512259,
+    "lon": 126.521493,
+    "source": "photo GPS (median of 1)",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-21_195403_IMG_20190621_195402809.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-21 19:54:03",
+      "gps": [
+        33.512259,
+        126.521493
+      ]
+    }
+  ]
+}

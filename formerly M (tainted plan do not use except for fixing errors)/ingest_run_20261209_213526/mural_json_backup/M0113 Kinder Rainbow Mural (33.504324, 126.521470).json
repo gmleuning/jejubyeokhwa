@@ -1,0 +1,29 @@
+{
+  "id": "M113",
+  "name": "Kinder Rainbow Mural",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.5043239722222,
+    "lon": 126.521469972222,
+    "source": "photo GPS (median of 1)",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-20_112727_IMG_20190620_112725011_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-20 11:27:27",
+      "gps": [
+        33.504324,
+        126.52147
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "M0193",
+  "name": "Unnamed site, East (2017-09-17)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.277073,
+    "lon": 126.719035,
+    "source": "photo GPS (median of 1)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2017-09-17 1632 (33.27707, 126.71904) (1 photo)': 1 files, GPS points within 0 m of the centre. Not yet checked whether this is one mural, several, or none.",
+  "instances": [
+    {
+      "file": "2017-09-17_163235_20170917_163236.jpg",
+      "kind": "photo",
+      "year": 2017,
+      "captured": "2017-09-17 16:32:35",
+      "gps": [
+        33.277073,
+        126.719035
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    }
+  ]
+}

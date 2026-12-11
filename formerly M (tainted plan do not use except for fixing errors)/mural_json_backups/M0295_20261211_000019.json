@@ -1,0 +1,79 @@
+{
+  "id": "M0295",
+  "name": "Dubaengi Alley (2019-06-28)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.510932,
+    "lon": 126.536208,
+    "source": "photo GPS (median of 1)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2019-06-28 1728 (33.51093, 126.53621) 628 Dubaengi Alley (8 photos)': 8 files, GPS points within 0 m of the centre. Not yet checked whether this is one mural, several, or none.",
+  "instances": [
+    {
+      "file": "2019-06-28_172801_IMG_0902.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-28 17:28:01",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-28_172822_IMG_20190628_172819829_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-28 17:28:22",
+      "gps": [
+        33.510932,
+        126.536208
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-28_172826_IMG_0903.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-28 17:28:26",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-28_172836_IMG_0904.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-28 17:28:36",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-28_172849_IMG_0905.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-28 17:28:49",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-28_172850_IMG_0906.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-28 17:28:50",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-28_172855_IMG_0907.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-28 17:28:55",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-28_172916_IMG_0908.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-28 17:29:16",
+      "note": "from GPS cluster folder on 2026-12-09"
+    }
+  ]
+}

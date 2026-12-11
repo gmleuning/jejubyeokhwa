@@ -1,0 +1,49 @@
+{
+  "id": "M110",
+  "name": "Documented water tower location photos",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.5320889722222,
+    "lon": 126.607006972222,
+    "source": "photo GPS (median of 3)",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-20_100005_IMG_20190620_100003939.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-20 10:00:05",
+      "gps": [
+        33.532089,
+        126.607007
+      ]
+    },
+    {
+      "file": "2019-06-20_100032_IMG_20190620_100031519.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-20 10:00:32",
+      "gps": [
+        33.532089,
+        126.607011
+      ]
+    },
+    {
+      "file": "2019-06-20_100108_IMG_20190620_100104189_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-20 10:01:08",
+      "gps": [
+        33.532088,
+        126.607006
+      ]
+    }
+  ]
+}

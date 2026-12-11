@@ -1,0 +1,66 @@
+{
+  "id": "M0748",
+  "name": "Near M0116 Samyang Beach (2026-08-27)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.524811,
+    "lon": 126.584797,
+    "source": "photo GPS (median of 3)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2026-08-27 1518 (33.52481, 126.58480) near M0116 (5 photos)': 5 files, GPS points within 5 m of the centre. Not yet checked whether this is one mural, several, or none. Within 25 m of M0116 Samyang Beach.",
+  "instances": [
+    {
+      "file": "IMG_4304.JPG",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-08-27 15:18:10",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "IMG_4308.JPG",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-08-27 15:19:00",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260827_061800296.MP.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-08-27 15:18:00",
+      "gps": [
+        33.524789,
+        126.584842
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260827_061803837.MP.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-08-27 15:18:03",
+      "gps": [
+        33.524811,
+        126.584797
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260827_061807619.MP.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-08-27 15:18:07",
+      "gps": [
+        33.524836,
+        126.584769
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    }
+  ]
+}

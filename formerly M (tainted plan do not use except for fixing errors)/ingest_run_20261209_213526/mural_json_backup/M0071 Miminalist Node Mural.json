@@ -1,0 +1,55 @@
+{
+  "id": "M071",
+  "name": "Miminalist Node Mural",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-14_130336_IMG_20190614_130332498_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:03:36"
+    },
+    {
+      "file": "2019-06-14_130344_IMG_20190614_130341942_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:03:44"
+    },
+    {
+      "file": "2019-06-14_130354_IMG_20190614_130352417_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:03:54"
+    },
+    {
+      "file": "2019-06-14_130355_IMG_20190614_130354351.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:03:55"
+    },
+    {
+      "file": "2019-06-14_130400_IMG_20190614_130358795_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-14 13:04:00"
+    },
+    {
+      "file": "IMG_20190614_130428000.png",
+      "kind": "screenshot",
+      "year": 2019,
+      "note": "phone screenshot"
+    }
+  ]
+}

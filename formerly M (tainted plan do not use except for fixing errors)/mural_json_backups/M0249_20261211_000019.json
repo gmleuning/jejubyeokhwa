@@ -1,0 +1,284 @@
+{
+  "id": "M0249",
+  "name": "North of Market Mural (2019-06-22)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.510432,
+    "lon": 126.52797,
+    "source": "photo GPS (median of 10)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2019-06-22 1848 to 06-23 (33.51043, 126.52797) 623 North of Market Mural (14 photos)': 14 files, GPS points within 20 m of the centre. Not yet checked whether this is one mural, several, or none.",
+  "instances": [
+    {
+      "file": "2019-06-22_184800_IMG_20190622_184800216.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-22 18:48:00",
+      "gps": [
+        33.510446,
+        126.527859
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-22_184805_IMG_20190622_184804032.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-22 18:48:05",
+      "gps": [
+        33.510446,
+        126.527859
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-22_184811_IMG_20190622_184809374_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-22 18:48:11",
+      "gps": [
+        33.510432,
+        126.52797
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-22_184823_IMG_20190622_184820696_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-22 18:48:23",
+      "gps": [
+        33.510432,
+        126.52797
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-22_184828_IMG_20190622_184826076_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-22 18:48:28",
+      "gps": [
+        33.510432,
+        126.52797
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-22_184835_IMG_20190622_184833552_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-22 18:48:35",
+      "gps": [
+        33.510432,
+        126.52797
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-22_184837_IMG_20190622_184836457.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-22 18:48:37",
+      "gps": [
+        33.510432,
+        126.52797
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-22_184850_IMG_20190622_184850213.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-22 18:48:50",
+      "gps": [
+        33.510432,
+        126.52797
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-23_151740_IMG_20190623_151739332.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 15:17:40",
+      "gps": [
+        33.510409,
+        126.528084
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-23_151747_IMG_20190623_151743669_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 15:17:47",
+      "gps": [
+        33.510404,
+        126.528185
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-23_151754_IMG_0438.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 15:17:54",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-23_151801_IMG_0439.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 15:18:01",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-23_151809_IMG_0440.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 15:18:09",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-23_151819_IMG_0441.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 15:18:19",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-23_151437_IMG_0423.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 15:14:37",
+      "note": "Canon, no GPS: attached by time, 3.0 min from 2019-06-23_151740_IMG_20190623_151739332.jpg (2019-06-23 1513 623 North of Market Mural (20 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-06-23_151446_IMG_0424.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 15:14:46",
+      "note": "Canon, no GPS: attached by time, 2.9 min from 2019-06-23_151740_IMG_20190623_151739332.jpg (2019-06-23 1513 623 North of Market Mural (20 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-06-23_151455_IMG_0425.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 15:14:55",
+      "note": "Canon, no GPS: attached by time, 2.8 min from 2019-06-23_151740_IMG_20190623_151739332.jpg (2019-06-23 1513 623 North of Market Mural (20 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-06-23_151503_IMG_0426.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 15:15:03",
+      "note": "Canon, no GPS: attached by time, 2.6 min from 2019-06-23_151740_IMG_20190623_151739332.jpg (2019-06-23 1513 623 North of Market Mural (20 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-06-23_151514_IMG_0427.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 15:15:14",
+      "note": "Canon, no GPS: attached by time, 2.4 min from 2019-06-23_151740_IMG_20190623_151739332.jpg (2019-06-23 1513 623 North of Market Mural (20 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-06-23_151523_IMG_0428.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 15:15:23",
+      "note": "Canon, no GPS: attached by time, 2.3 min from 2019-06-23_151740_IMG_20190623_151739332.jpg (2019-06-23 1513 623 North of Market Mural (20 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-06-23_151533_IMG_0429.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 15:15:33",
+      "note": "Canon, no GPS: attached by time, 2.1 min from 2019-06-23_151740_IMG_20190623_151739332.jpg (2019-06-23 1513 623 North of Market Mural (20 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-06-23_151550_IMG_0430.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 15:15:50",
+      "note": "Canon, no GPS: attached by time, 1.8 min from 2019-06-23_151740_IMG_20190623_151739332.jpg (2019-06-23 1513 623 North of Market Mural (20 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-06-23_151601_IMG_0431.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 15:16:01",
+      "note": "Canon, no GPS: attached by time, 1.6 min from 2019-06-23_151740_IMG_20190623_151739332.jpg (2019-06-23 1513 623 North of Market Mural (20 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-06-23_151614_IMG_0432.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 15:16:14",
+      "note": "Canon, no GPS: attached by time, 1.4 min from 2019-06-23_151740_IMG_20190623_151739332.jpg (2019-06-23 1513 623 North of Market Mural (20 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-06-23_151618_IMG_0433.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 15:16:18",
+      "note": "Canon, no GPS: attached by time, 1.4 min from 2019-06-23_151740_IMG_20190623_151739332.jpg (2019-06-23 1513 623 North of Market Mural (20 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-06-23_151624_IMG_0434.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 15:16:24",
+      "note": "Canon, no GPS: attached by time, 1.3 min from 2019-06-23_151740_IMG_20190623_151739332.jpg (2019-06-23 1513 623 North of Market Mural (20 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-06-23_151629_IMG_0435.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 15:16:29",
+      "note": "Canon, no GPS: attached by time, 1.2 min from 2019-06-23_151740_IMG_20190623_151739332.jpg (2019-06-23 1513 623 North of Market Mural (20 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-06-23_151646_IMG_0436.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 15:16:46",
+      "note": "Canon, no GPS: attached by time, 0.9 min from 2019-06-23_151740_IMG_20190623_151739332.jpg (2019-06-23 1513 623 North of Market Mural (20 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-06-23_151652_IMG_0437.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 15:16:52",
+      "note": "Canon, no GPS: attached by time, 0.8 min from 2019-06-23_151740_IMG_20190623_151739332.jpg (2019-06-23 1513 623 North of Market Mural (20 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-06-23_152021_IMG_0442.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 15:20:21",
+      "note": "Canon, no GPS: attached by time, 2.6 min from 2019-06-23_151747_IMG_20190623_151743669_HDR.jpg (2019-06-23 1520 623 North of Market Mural (21 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-06-23_152034_IMG_0443.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 15:20:34",
+      "note": "Canon, no GPS: attached by time, 2.8 min from 2019-06-23_151747_IMG_20190623_151743669_HDR.jpg (2019-06-23 1520 623 North of Market Mural (21 photos), 2026-12-10)"
+    },
+    {
+      "file": "2019-06-23_152040_IMG_0444.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-23 15:20:40",
+      "note": "Canon, no GPS: attached by time, 2.9 min from 2019-06-23_151747_IMG_20190623_151743669_HDR.jpg (2019-06-23 1520 623 North of Market Mural (21 photos), 2026-12-10)"
+    }
+  ],
+  "edited_at": "2026-12-10T23:34:56+09:00"
+}

@@ -1,0 +1,113 @@
+{
+  "id": "M0232",
+  "name": "Unnamed site, Jeju City (2019-06-18)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.50366,
+    "lon": 126.515304,
+    "source": "photo GPS (median of 6)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2019-06-18 1914 (33.50366, 126.51530) Unsorted Location Dots (10 photos)': 10 files, GPS points within 9 m of the centre. Not yet checked whether this is one mural, several, or none.",
+  "instances": [
+    {
+      "file": "2019-06-18_191433_IMG_20190618_191433065.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:14:33",
+      "gps": [
+        33.50367,
+        126.515209
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_191442_IMG_0114.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:14:42",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_191442_IMG_20190618_191441314.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:14:42",
+      "gps": [
+        33.50367,
+        126.515209
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_191445_IMG_20190618_191444399.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:14:45",
+      "gps": [
+        33.50367,
+        126.515209
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_191455_IMG_20190618_191454652.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:14:55",
+      "gps": [
+        33.503651,
+        126.515399
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_191458_IMG_0115.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:14:58",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_191503_IMG_20190618_191501584.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:15:03",
+      "gps": [
+        33.503651,
+        126.515399
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_191513_IMG_20190618_191512456.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:15:13",
+      "gps": [
+        33.503651,
+        126.515399
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_191519_IMG_0116.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:15:19",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_191524_IMG_0117.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:15:24",
+      "note": "from GPS cluster folder on 2026-12-09"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "M009",
+  "name": "Sunrise Container",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2013-06-08_163801_IMG_3743.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-08 16:38:01"
+    }
+  ]
+}

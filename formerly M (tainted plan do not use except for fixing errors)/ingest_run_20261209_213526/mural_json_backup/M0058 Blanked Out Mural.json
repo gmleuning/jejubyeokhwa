@@ -1,0 +1,37 @@
+{
+  "id": "M058",
+  "name": "Blanked Out Mural",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-13_162454_IMG_20190613_162453324.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-13 16:24:54"
+    },
+    {
+      "file": "2019-06-13_162502_IMG_20190613_162501668.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-13 16:25:02"
+    },
+    {
+      "file": "2019-06-13_162510_IMG_20190613_162507189_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-13 16:25:10"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "M149",
+  "name": "Tapdong Etched Granite and Tapdong Mural Map",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.516403,
+    "lon": 126.517045,
+    "source": "folder name",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2016-07-24_064829_IMG_0581.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:48:29"
+    },
+    {
+      "file": "2016-07-24_064832_IMG_0582.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:48:32"
+    },
+    {
+      "file": "2016-07-24_064836_IMG_0583.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:48:36"
+    },
+    {
+      "file": "2016-07-24_064837_IMG_0584.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:48:37"
+    },
+    {
+      "file": "2016-07-24_064848_IMG_0585.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:48:48"
+    },
+    {
+      "file": "2016-07-24_064903_IMG_0586.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:49:03"
+    },
+    {
+      "file": "2016-07-24_064929_IMG_0587.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:49:29"
+    },
+    {
+      "file": "2016-07-24_064934_IMG_0588.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:49:34"
+    },
+    {
+      "file": "2016-07-24_064953_IMG_0589.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:49:53"
+    },
+    {
+      "file": "pre-paint on naver 2.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)"
+    },
+    {
+      "file": "pre-paint on naver 2_2.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)",
+      "duplicate_of": "pre-paint on naver 2.png"
+    },
+    {
+      "file": "pre-paint on naver.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)"
+    },
+    {
+      "file": "pre-paint on naver_2.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)",
+      "duplicate_of": "pre-paint on naver.png"
+    }
+  ]
+}

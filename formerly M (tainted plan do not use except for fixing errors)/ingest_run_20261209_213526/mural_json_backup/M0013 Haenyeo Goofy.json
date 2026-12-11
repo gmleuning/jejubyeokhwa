@@ -1,0 +1,25 @@
+{
+  "id": "M013",
+  "name": "Haenyeo Goofy",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2013-06-08_185216_IMG_3803.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-08 18:52:16"
+    }
+  ]
+}

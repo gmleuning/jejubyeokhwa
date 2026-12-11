@@ -1,0 +1,59 @@
+{
+  "id": "M124",
+  "name": "Trick Art Road Run",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.511986,
+    "lon": 126.522103972222,
+    "source": "photo GPS (median of 4)",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-21_100632_IMG_20190621_100628701_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-21 10:06:32",
+      "gps": [
+        33.511986,
+        126.52199
+      ]
+    },
+    {
+      "file": "2019-06-21_100639_IMG_20190621_100636543_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-21 10:06:39",
+      "gps": [
+        33.511986,
+        126.52199
+      ]
+    },
+    {
+      "file": "2019-06-21_100648_IMG_20190621_100648009.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-21 10:06:48",
+      "gps": [
+        33.51193,
+        126.522104
+      ]
+    },
+    {
+      "file": "2019-06-21_100654_IMG_20190621_100653218.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-21 10:06:54",
+      "gps": [
+        33.51193,
+        126.522104
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "M046",
+  "name": "Bathroom Haenyeo IMage and Pig Statue",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-13_070801_IMG_20190613_070800234.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-13 07:08:01"
+    },
+    {
+      "file": "2019-06-13_070806_IMG_20190613_070805779.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-13 07:08:06"
+    },
+    {
+      "file": "2019-06-13_095346_IMG_20190613_095343048_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-13 09:53:46"
+    },
+    {
+      "file": "2019-06-13_095356_IMG_20190613_095355120.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-13 09:53:56"
+    },
+    {
+      "file": "2019-06-13_095405_IMG_20190613_095402321_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-13 09:54:05"
+    },
+    {
+      "file": "2019-06-13_095411_IMG_20190613_095408370_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-13 09:54:11"
+    },
+    {
+      "file": "2019-06-13_135600_IMG_20190613_135557018_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-13 13:56:00"
+    },
+    {
+      "file": "2019-06-13_135603_IMG_20190613_135600901_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-13 13:56:03"
+    }
+  ]
+}

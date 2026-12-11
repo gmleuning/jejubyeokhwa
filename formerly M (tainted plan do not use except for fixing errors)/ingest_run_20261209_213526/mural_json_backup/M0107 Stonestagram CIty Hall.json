@@ -1,0 +1,48 @@
+{
+  "id": "M107",
+  "name": "Stonestagram CIty Hall",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-18_145430_IMG_20190618_145426135_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:54:30"
+    },
+    {
+      "file": "2019-06-18_145441_IMG_20190618_145440398.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:54:41"
+    },
+    {
+      "file": "2019-06-18_145449_IMG_20190618_145448802.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:54:49"
+    },
+    {
+      "file": "2019-06-18_145622_IMG_20190618_145621586.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 14:56:22"
+    }
+  ],
+  "location_suggestion": {
+    "lat": 33.499512,
+    "lon": 126.528343,
+    "basis": "median of 4 GPS-tagged photos taken within 5 min of this mural's photos (closest 57 s apart; spread 0 m). Check before accepting."
+  }
+}

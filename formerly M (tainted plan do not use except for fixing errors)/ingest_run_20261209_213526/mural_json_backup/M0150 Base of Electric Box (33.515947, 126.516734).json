@@ -1,0 +1,49 @@
+{
+  "id": "M150",
+  "name": "Base of Electric Box",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.515947,
+    "lon": 126.516734,
+    "source": "folder name",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2016-07-24_065030_IMG_0590.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:50:30"
+    },
+    {
+      "file": "2016-07-24_065044_IMG_0591.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:50:44"
+    },
+    {
+      "file": "2016-07-24_065052_IMG_0592.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:50:52"
+    },
+    {
+      "file": "2016-07-24_065057_IMG_0593.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:50:57"
+    },
+    {
+      "file": "2016-07-24_065146_IMG_0594.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 06:51:46"
+    }
+  ]
+}

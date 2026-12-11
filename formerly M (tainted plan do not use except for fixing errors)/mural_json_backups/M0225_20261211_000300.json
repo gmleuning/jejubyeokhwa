@@ -1,0 +1,96 @@
+{
+  "id": "M0225",
+  "name": "Unnamed site, Jeju City (2019-06-18)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.501364,
+    "lon": 126.516528,
+    "source": "photo GPS (median of 7)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2019-06-18 1846 to 2026-06-03 (33.50136, 126.51653) Unsorted Location Dots (7 photos)': 7 files, GPS points within 17 m of the centre. Not yet checked whether this is one mural, several, or none.",
+  "instances": [
+    {
+      "file": "2019-06-18_184659_IMG_20190618_184659047.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 18:46:59",
+      "gps": [
+        33.50145,
+        126.516503
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_184716_IMG_20190618_184715943.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 18:47:16",
+      "gps": [
+        33.501358,
+        126.516513
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_184741_IMG_20190618_184740863.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 18:47:41",
+      "gps": [
+        33.501215,
+        126.516547
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_184751_IMG_20190618_184750866.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 18:47:51",
+      "gps": [
+        33.501215,
+        126.516547
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260603_053453095.RAW-01.MP.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-06-03 14:34:53",
+      "gps": [
+        33.501364,
+        126.516528
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260603_053512734.RAW-01.MP.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-06-03 14:35:12",
+      "gps": [
+        33.501364,
+        126.516528
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260603_053539835.RAW-01.MP.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-06-03 14:35:39",
+      "gps": [
+        33.501364,
+        126.516528
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    }
+  ]
+}

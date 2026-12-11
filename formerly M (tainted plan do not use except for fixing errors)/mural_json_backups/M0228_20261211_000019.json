@@ -1,0 +1,56 @@
+{
+  "id": "M0228",
+  "name": "Unnamed site, Jeju City (2019-06-18)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.502764,
+    "lon": 126.516619,
+    "source": "photo GPS (median of 2)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2019-06-18 1859 (33.50276, 126.51662) Unsorted Location Dots (3 photos)': 3 files, GPS points within 2 m of the centre. Not yet checked whether this is one mural, several, or none.",
+  "instances": [
+    {
+      "file": "2019-06-18_185925_IMG_20190618_185925377.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 18:59:25",
+      "gps": [
+        33.502776,
+        126.516632
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_190023_IMG_20190618_190023264.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:00:23",
+      "gps": [
+        33.502753,
+        126.516606
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_190027_IMG_0097.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:00:27",
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-06-18_190110_IMG_0098.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 19:01:10",
+      "note": "Canon, no GPS: attached by time, 0.8 min from 2019-06-18_190023_IMG_20190618_190023264.jpg (2019-06-18 1901 Cumtown Neighborhood (1 photo), 2026-12-10)"
+    }
+  ],
+  "edited_at": "2026-12-10T23:34:56+09:00"
+}

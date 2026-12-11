@@ -1,0 +1,59 @@
+{
+  "id": "M128",
+  "name": "Dog",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.477671,
+    "lon": 126.545247,
+    "source": "photo GPS (median of 4)",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-24_190302_IMG_20190624_190258930_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-24 19:03:02",
+      "gps": [
+        33.477671,
+        126.545247
+      ]
+    },
+    {
+      "file": "2019-06-24_190318_IMG_20190624_190317442.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-24 19:03:18",
+      "gps": [
+        33.477671,
+        126.545247
+      ]
+    },
+    {
+      "file": "2019-06-24_190325_IMG_20190624_190323728_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-24 19:03:25",
+      "gps": [
+        33.477671,
+        126.545247
+      ]
+    },
+    {
+      "file": "2019-06-24_190337_IMG_20190624_190334829_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-24 19:03:37",
+      "gps": [
+        33.477671,
+        126.545247
+      ]
+    }
+  ]
+}

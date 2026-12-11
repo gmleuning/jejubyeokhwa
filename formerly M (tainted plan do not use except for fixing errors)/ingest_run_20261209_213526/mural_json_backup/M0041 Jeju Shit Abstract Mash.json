@@ -1,0 +1,25 @@
+{
+  "id": "M041",
+  "name": "Jeju Shit Abstract Mash",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2013-06-10_191509_IMG_4011.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-10 19:15:09"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "M132",
+  "name": "Hallim Market Mural",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.420515,
+    "lon": 126.273373,
+    "source": "photo GPS (median of 2)",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-30_150524_IMG_20190630_150520649_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 15:05:24",
+      "gps": [
+        33.420515,
+        126.273373
+      ]
+    },
+    {
+      "file": "2019-06-30_150546_IMG_20190630_150542249_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 15:05:46",
+      "gps": [
+        33.420515,
+        126.273373
+      ]
+    },
+    {
+      "file": "2019-06-30_151246_IMG_1195.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 15:12:46"
+    },
+    {
+      "file": "2019-06-30_151254_IMG_1196.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 15:12:54"
+    },
+    {
+      "file": "2019-06-30_151312_IMG_1197.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 15:13:12"
+    },
+    {
+      "file": "2019-06-30_151313_IMG_1198.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 15:13:13"
+    },
+    {
+      "file": "2019-06-30_151335_IMG_1199.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 15:13:35"
+    },
+    {
+      "file": "2019-06-30_151339_IMG_1200.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 15:13:39"
+    },
+    {
+      "file": "2019-06-30_151348_IMG_1201.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 15:13:48"
+    },
+    {
+      "file": "2019-06-30_151358_IMG_1202.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 15:13:58"
+    },
+    {
+      "file": "2019-06-30_151359_IMG_1203.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 15:13:59"
+    },
+    {
+      "file": "2019-06-30_151432_IMG_1204.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 15:14:32"
+    },
+    {
+      "file": "2019-06-30_151443_IMG_1205.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 15:14:43"
+    },
+    {
+      "file": "2019-06-30_151502_IMG_1206.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 15:15:02"
+    },
+    {
+      "file": "2019-06-30_151515_IMG_1207.JPG",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-30 15:15:15"
+    }
+  ]
+}

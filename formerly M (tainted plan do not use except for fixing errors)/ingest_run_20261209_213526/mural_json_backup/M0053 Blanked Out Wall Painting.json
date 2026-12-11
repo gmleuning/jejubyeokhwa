@@ -1,0 +1,37 @@
+{
+  "id": "M053",
+  "name": "Blanked Out Wall Painting",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-12_165952_IMG_20190612_165951501.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-12 16:59:52"
+    },
+    {
+      "file": "2019-06-12_165956_IMG_20190612_165955464.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-12 16:59:56"
+    },
+    {
+      "file": "2019-06-12_165958_IMG_20190612_165957419.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-12 16:59:58"
+    }
+  ]
+}

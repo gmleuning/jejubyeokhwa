@@ -1,0 +1,25 @@
+{
+  "id": "M017",
+  "name": "하도 Fishing Village Shared Warehouse (master maybe0",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.5227822,
+    "lon": 126.8973244,
+    "source": "folder name",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2013-06-09_111924_IMG_3864.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-09 11:19:24"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "M023",
+  "name": "Seawell Tourist Gunk",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2013-06-09_135302_IMG_3879.JPG",
+      "kind": "photo",
+      "year": 2013,
+      "captured": "2013-06-09 13:53:02"
+    }
+  ]
+}

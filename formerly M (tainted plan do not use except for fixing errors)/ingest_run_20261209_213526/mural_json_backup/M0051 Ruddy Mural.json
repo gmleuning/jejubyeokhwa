@@ -1,0 +1,37 @@
+{
+  "id": "M051",
+  "name": "Ruddy Mural",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": null,
+    "lon": null,
+    "source": null,
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-10_192817_IMG_20190610_192816828.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-10 19:28:17"
+    },
+    {
+      "file": "2019-06-10_192912_IMG_20190610_192912165.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-10 19:29:12"
+    },
+    {
+      "file": "Screenshot_20190610-192834.png",
+      "kind": "screenshot",
+      "year": 2019,
+      "note": "phone screenshot"
+    }
+  ]
+}

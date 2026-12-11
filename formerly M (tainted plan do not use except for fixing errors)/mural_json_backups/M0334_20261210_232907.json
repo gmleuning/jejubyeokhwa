@@ -1,0 +1,74 @@
+{
+  "id": "M0334",
+  "name": "Unnamed site, North coast (2019-07-02)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.495137,
+    "lon": 126.426138,
+    "source": "photo GPS (median of 5)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2019-07-02 0940 (33.49514, 126.42614) (5 photos)': 5 files, GPS points within 0 m of the centre. Not yet checked whether this is one mural, several, or none.",
+  "instances": [
+    {
+      "file": "2019-07-02_094028_IMG_20190702_094025488_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 09:40:28",
+      "gps": [
+        33.495137,
+        126.426138
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-07-02_094038_IMG_20190702_094038324.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 09:40:38",
+      "gps": [
+        33.495137,
+        126.426138
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-07-02_094050_IMG_20190702_094048594_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 09:40:50",
+      "gps": [
+        33.495137,
+        126.426138
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-07-02_094101_IMG_20190702_094059643_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 09:41:01",
+      "gps": [
+        33.495137,
+        126.426138
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "2019-07-02_094111_IMG_20190702_094110894.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-07-02 09:41:11",
+      "gps": [
+        33.495137,
+        126.426138
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    }
+  ]
+}

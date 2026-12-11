@@ -1,0 +1,29 @@
+{
+  "id": "M108",
+  "name": "Tree Garbage Wall",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.4979149722222,
+    "lon": 126.529580972222,
+    "source": "photo GPS (median of 1)",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-18_182228_IMG_20190618_182227875.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-18 18:22:28",
+      "gps": [
+        33.497915,
+        126.529581
+      ]
+    }
+  ]
+}

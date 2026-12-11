@@ -1,0 +1,29 @@
+{
+  "id": "M114",
+  "name": "Location Water Tower Mural off 1132",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.522024,
+    "lon": 126.604433972222,
+    "source": "photo GPS (median of 1)",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-20_101607_IMG_20190620_101602920_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-20 10:16:07",
+      "gps": [
+        33.522024,
+        126.604434
+      ]
+    }
+  ]
+}

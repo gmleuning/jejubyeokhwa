@@ -1,0 +1,61 @@
+{
+  "id": "M176",
+  "name": "Jeju-si. Tile Mural",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.50988622027471,
+    "lon": 126.5237307658442,
+    "source": "folder name",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2016-08-06_134434_IMG_5304.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-08-06 13:44:34"
+    },
+    {
+      "file": "2016-08-06_134440_IMG_5305.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-08-06 13:44:40"
+    },
+    {
+      "file": "2016-08-06_134447_IMG_5306.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-08-06 13:44:47"
+    },
+    {
+      "file": "2016-08-06_134451_IMG_5307.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-08-06 13:44:51"
+    },
+    {
+      "file": "2016-08-06_134455_IMG_5308.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-08-06 13:44:55"
+    },
+    {
+      "file": "2016-08-06_134507_IMG_5309.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-08-06 13:45:07"
+    },
+    {
+      "file": "2016-08-06_134514_IMG_5310.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-08-06 13:45:14"
+    }
+  ]
+}

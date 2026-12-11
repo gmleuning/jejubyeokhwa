@@ -1,0 +1,41 @@
+{
+  "id": "M0722",
+  "name": "Unnamed site, South coast (2026-07-07)",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.224444,
+    "lon": 126.480222,
+    "source": "photo GPS (median of 2)",
+    "set_on": "2026-12-09",
+    "note": "set when numbered from a GPS cluster on 2026-12-09"
+  },
+  "description": "",
+  "artist": null,
+  "notes": "Auto-numbered on 2026-12-09 from GPS cluster folder '2026-07-07 1623 (33.22444, 126.48022) (2 photos)': 2 files, GPS points within 0 m of the centre. Not yet checked whether this is one mural, several, or none.",
+  "instances": [
+    {
+      "file": "PXL_20260707_072347869.RAW-01.MP.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-07-07 16:23:47",
+      "gps": [
+        33.224444,
+        126.480222
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    },
+    {
+      "file": "PXL_20260707_072354743.RAW-01.MP.jpg",
+      "kind": "photo",
+      "year": 2026,
+      "captured": "2026-07-07 16:23:54",
+      "gps": [
+        33.224444,
+        126.480222
+      ],
+      "note": "from GPS cluster folder on 2026-12-09"
+    }
+  ]
+}

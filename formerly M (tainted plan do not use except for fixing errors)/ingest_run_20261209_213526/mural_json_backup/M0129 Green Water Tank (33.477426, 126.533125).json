@@ -1,0 +1,39 @@
+{
+  "id": "M129",
+  "name": "Green Water Tank",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.477426,
+    "lon": 126.533124972222,
+    "source": "photo GPS (median of 2)",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2019-06-27_115556_IMG_20190627_115552764_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-27 11:55:56",
+      "gps": [
+        33.477426,
+        126.533125
+      ]
+    },
+    {
+      "file": "2019-06-27_115610_IMG_20190627_115606725_HDR.jpg",
+      "kind": "photo",
+      "year": 2019,
+      "captured": "2019-06-27 11:56:10",
+      "gps": [
+        33.477426,
+        126.533125
+      ]
+    }
+  ]
+}

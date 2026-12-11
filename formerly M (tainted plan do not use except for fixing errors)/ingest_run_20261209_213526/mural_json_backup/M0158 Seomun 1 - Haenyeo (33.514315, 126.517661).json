@@ -1,0 +1,50 @@
+{
+  "id": "M158",
+  "name": "Seomun 1 - Haenyeo",
+  "name_ko": null,
+  "catalogued_on": "2026-12-09",
+  "status": "unknown",
+  "location": {
+    "lat": 33.514315,
+    "lon": 126.517661,
+    "source": "folder name",
+    "set_on": null,
+    "note": ""
+  },
+  "description": "",
+  "artist": null,
+  "notes": "",
+  "instances": [
+    {
+      "file": "2016-07-24_093600_IMG_0732.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:36:00"
+    },
+    {
+      "file": "2016-07-24_093614_IMG_0733.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:36:14"
+    },
+    {
+      "file": "2016-07-24_093627_IMG_0734.JPG",
+      "kind": "photo",
+      "year": 2016,
+      "captured": "2016-07-24 09:36:27"
+    },
+    {
+      "file": "naver.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)"
+    },
+    {
+      "file": "naver_2.png",
+      "kind": "reference",
+      "year": null,
+      "note": "Naver street view capture (imagery date unknown)",
+      "duplicate_of": "naver.png"
+    }
+  ]
+}
