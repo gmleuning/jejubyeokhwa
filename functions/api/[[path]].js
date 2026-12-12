@@ -19,9 +19,18 @@ function ensureSchema(db) {
   if (!schemaReady) {
     const statements = SCHEMA.split("\n").filter(l => !l.trim().startsWith("--")).join("\n")
       .split(";").map(s => s.trim()).filter(Boolean);
-    schemaReady = db.batch(statements.map(s => db.prepare(s))).catch(e => { schemaReady = null; throw e; });
+    schemaReady = db.batch(statements.map(s => db.prepare(s))).then(addColumns.bind(null, db))
+      .catch(e => { schemaReady = null; throw e; });
   }
   return schemaReady;
+}
+// Columns added after a table was first made (SQLite has no "ADD COLUMN IF NOT EXISTS", so check first).
+const ADDED_COLUMNS = [["murals", "cluster", "INTEGER"]];      // cluster: 1 = several different murals, not yet split apart
+async function addColumns(db) {
+  for (const [table, col, type] of ADDED_COLUMNS) {
+    const have = (await db.prepare(`PRAGMA table_info(${table})`).all()).results.map(r => r.name);
+    if (!have.includes(col)) await db.prepare(`ALTER TABLE ${table} ADD COLUMN ${col} ${type}`).run();
+  }
 }
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
   status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
@@ -35,7 +44,7 @@ async function safeEqual(a, b, secret) {            // compare via HMAC so timin
   return (await hmac(secret, "cmp:" + a)) === (await hmac(secret, "cmp:" + b));
 }
 async function makeToken(env) {
-  const exp = Date.now() + 12 * 3600 * 1000;
+  const exp = Date.now() + 365 * 24 * 3600 * 1000;          // one admin: a login lasts a year, until "log out"
   return `${exp}.${await hmac(env.SESSION_SECRET, "session:" + exp)}`;
 }
 async function validToken(env, req) {
@@ -59,7 +68,7 @@ function region(lat, lon) {
 }
 
 const MURAL_COLS = ["id", "name", "name_ko", "lat", "lon", "region", "status", "artist", "description", "notes", "topics",
-  "topics_reviewed", "cover_key", "removed_at", "edited_at"];
+  "topics_reviewed", "cover_key", "removed_at", "edited_at", "cluster"];
 const IMPORT_COLUMNS = {
   murals: MURAL_COLS,
   photos: ["key", "file", "src", "bytes", "captured", "utc_offset", "lat", "lon", "make", "model", "width", "height",
@@ -113,7 +122,7 @@ function publicMural(row, photos) {
   const years = [...new Set(photos.map(yearOf).filter(Boolean))].sort((a, b) => a - b);
   const entry = { id: row.id, name: row.name, name_ko: row.name_ko, lat: row.lat, lon: row.lon, region: row.region,
     status: row.status, artist: row.artist, description: row.description || "", topics: parseTopics(row.topics),
-    topics_reviewed: !!row.topics_reviewed, years, photo_count: photos.filter(p => p.kind === "photo").length,
+    topics_reviewed: !!row.topics_reviewed, cluster: !!row.cluster, years, photo_count: photos.filter(p => p.kind === "photo").length,
     cover: coverOf(row, photos), edited_at: row.edited_at };
   const detail = { ...entry, photos: photos.map(p => ({ k: p.key, f: p.file, date: (p.captured || "").slice(0, 10) || p.given_date || null,
     year: yearOf(p), kind: p.kind, caption: p.caption || "", credit: p.credit })) };
@@ -229,6 +238,8 @@ async function edit(env, id, body) {
     if (v === "") v = null;
     if ((row[k] ?? null) !== (v ?? null)) { next[k] = v; changed.push(k === "name_ko" ? "Korean title" : k); }
   }
+  if ("cluster" in body && !!body.cluster !== !!row.cluster) {
+    next.cluster = body.cluster ? 1 : null; changed.push(body.cluster ? "marked a cluster" : "no longer a cluster"); }
   if (body.topics) {
     const t = {};
     for (const k of TOPIC_KEYS) t[k] = [...new Set((body.topics[k] || []).map(s => String(s).trim()).filter(Boolean))];
@@ -590,7 +601,7 @@ export async function onRequest({ request, env, params }) {
       if (await safeEqual(String(password), env.ADMIN_PASSWORD, env.SESSION_SECRET)) return json({ token: await makeToken(env) });
       return json({ error: "Wrong password" }, 401);
     }
-    if (path === "/logout") return json({ ok: true });           // tokens simply expire after 12 h
+    if (path === "/logout") return json({ ok: true });           // tokens simply expire after a year
     if (!env.DB) return json({ error: "the database is not connected" }, 500);
     await ensureSchema(env.DB);
     if (path === "/db/status") {                 // is the database there? (counts only, no data)

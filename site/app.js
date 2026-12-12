@@ -100,7 +100,13 @@ async function afterChange(ids) {
   FILES = null;
   await load();
 }
-TOKEN = store.get("mm_token");
+// the admin login stays in this browser (localStorage) until "log out" or a year passes
+const keep = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} },
+};
+TOKEN = keep.get("mm_token") || store.get("mm_token");
+if (TOKEN) keep.set("mm_token", TOKEN);
 load().then(async () => { await checkSession(); route(); })
   .catch(e => view.replaceChildren(el("p", { class: "pad" }, "The archive couldn't load: " + e.message)));
 addEventListener("hashchange", route);
@@ -185,7 +191,7 @@ function viewMap(q) {
     pts.push([m.lat, m.lon]);
     rows[m.id] = el("div", { class: "row", onclick: () => (pickHook || pick)(m.id, true) },
       el("img", { src: img(m) || "", alt: "", loading: "lazy" }),
-      el("div", {}, el("strong", {}, m.name), el("small", {}, [m.id, years(m), m.region].filter(Boolean).join(" · "))));
+      el("div", {}, el("strong", {}, m.name), el("small", {}, [m.id, years(m), m.region, m.cluster ? "cluster of several murals" : ""].filter(Boolean).join(" · "))));
     list.append(rows[m.id]);
   }
   const missing = INDEX.length - pts.length;
@@ -244,7 +250,7 @@ function viewMurals() {
     for (const m of INDEX.slice(next, next + 12)) {
       const a = el("article", { class: "mural", id: m.id });
       a.append(el("h2", {}, el("a", { href: `#/m/${m.id}` }, m.name)),
-        el("div", { class: "muted" }, [m.id, years(m), m.region].filter(Boolean).join(" · "), " ",
+        el("div", { class: "muted" }, [m.id, years(m), m.region, m.cluster ? "cluster of several murals" : ""].filter(Boolean).join(" · "), " ",
           m.lat != null ? el("a", { href: `#/map?focus=${m.id}` }, "· on map →") : null));
       wrap.insertBefore(a, end);
       getDetail(m.id).then(d => photoStrips(d, a)).catch(() => a.append(el("p", { class: "muted" }, "Its photos couldn't load.")));
@@ -276,7 +282,8 @@ function viewBrowse(q) {
   if (TOKEN) {
     sel.admin = el("select", {}, el("option", { value: "" }, "Admin: all"),
       el("option", { value: "noloc", selected: q.get("admin") === "noloc" }, "Needs a location"),
-      el("option", { value: "unrev", selected: q.get("admin") === "unrev" }, "Topics not reviewed"));
+      el("option", { value: "unrev", selected: q.get("admin") === "unrev" }, "Topics not reviewed"),
+      el("option", { value: "cluster", selected: q.get("admin") === "cluster" }, "Clusters (several murals)"));
     filters.append(sel.admin);
   }
   const count = el("span", { class: "muted" });
@@ -310,7 +317,7 @@ function viewBrowse(q) {
           && !files(m).some(([f]) => f.toLowerCase().includes(needle))) return false;
       for (const [f, s] of Object.entries(sel)) {
         if (!s.value) continue;
-        if (f === "admin") { if (s.value === "noloc" ? m.lat != null : m.topics_reviewed) return false; continue; }
+        if (f === "admin") { if (s.value === "noloc" ? m.lat != null : s.value === "cluster" ? !m.cluster : m.topics_reviewed) return false; continue; }
         if (!facetValues(m, f).includes(s.value)) return false;
       }
       return true;
@@ -408,6 +415,7 @@ async function viewMural(id) {
   const chips = el("div", { class: "chips" }, ...chipLinks(d.topics));
   main.append(dl, chips);
   if (!d.topics_reviewed && chips.childNodes.length) main.append(el("div", { class: "unrev" }, "Topics suggested automatically; not yet reviewed."));
+  if (d.cluster) main.append(el("p", { class: "unrev" }, "This entry groups several different murals photographed together; they have not yet been separated into their own entries."));
   if (d.description) main.append(...d.description.split(/\n{2,}/).map(t => el("p", {}, t)));
   view.append(page);
   if (admin && got && got.record) return adminMural(d, got, { page, h1, photoBox, chips });
@@ -429,7 +437,7 @@ async function api(method, path, body) {
   if (!r.ok) throw new Error(j.error || `${r.status} ${r.statusText}`);
   return j;
 }
-function setToken(t) { TOKEN = t; store.set("mm_token", t); adminBar(); }
+function setToken(t) { TOKEN = t; keep.set("mm_token", t); store.set("mm_token", null); adminBar(); }
 async function checkSession() {
   if (!TOKEN) return adminBar();
   try { const s = await api("GET", "/session"); if (!s.admin) setToken(null); } catch { setToken(null); }
@@ -876,6 +884,8 @@ function adminMural(d, got, { page, h1, photoBox, chips }) {
   const status = el("select", {}, ...["unknown", "extant", "altered", "faded", "destroyed"]
     .map(s => el("option", { value: s, selected: (rec.status || "unknown") === s }, s)));
   f.append(el("label", {}, "Status"), status);
+  const cluster = el("input", { type: "checkbox", checked: !!rec.cluster });
+  f.append(el("label", {}, cluster, " Cluster: several different murals, not yet split apart"));
   const desc = el("textarea", {}); desc.value = rec.description || "";
   f.append(el("label", {}, "Description (public)"), desc);
   const notes = el("textarea", {}); notes.value = rec.notes || "";
@@ -931,7 +941,7 @@ function adminMural(d, got, { page, h1, photoBox, chips }) {
     for (const t of tiles)
       if (t.on === !!t.p.hidden || t.cap.trim() !== (t.p.caption || "")) ph[t.p.key] = { hidden: !t.on, caption: t.cap };
     return { name: nameVal, name_ko: nameKo.value, artist: artist.value, status: status.value,
-      description: desc.value, notes: notes.value, topics, photos: ph, cover_key: cover || null,
+      description: desc.value, notes: notes.value, cluster: cluster.checked, topics, photos: ph, cover_key: cover || null,
       location: { lat: lat.value, lon: lon.value } };
   };
   const initial = JSON.stringify(collect());
