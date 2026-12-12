@@ -242,11 +242,19 @@ async function edit(env, id, body) {
       if (!(Math.abs(lat) <= 90 && Math.abs(lon) <= 180)) throw new Bad("that location is out of range"); }
     if (row.lat !== lat || row.lon !== lon) { next.lat = lat; next.lon = lon; next.region = region(lat, lon); changed.push("location"); }
   }
-  if ("cover_key" in body && body.cover_key !== row.cover_key) { next.cover_key = body.cover_key || null; changed.push("cover"); }
+  if ("cover_key" in body) next.cover_key = body.cover_key || null;
   const stmts = [], undoPhotos = [];
   const want = Object.entries(body.photos || {});
+  const placed = (await placedPhotos(env.DB, [id], false))[id];
+  const have = Object.fromEntries(placed.map(p => [p.key, p]));
+  // the cover is never a hidden photo: if the chosen one is (or is about to be) hidden, the newest shown photo takes its place
+  const hiddenAfter = (k) => { const w = body.photos?.[k]; return w && "hidden" in w ? !!w.hidden : !!have[k]?.hidden; };
+  if (next.cover_key && (!have[next.cover_key] || hiddenAfter(next.cover_key))) {
+    const shown = placed.filter(p => !hiddenAfter(p.key));
+    next.cover_key = ((shown.filter(p => p.kind === "photo").at(-1) || shown.at(-1)) || {}).key || null;
+  }
+  if ((next.cover_key ?? null) !== (row.cover_key ?? null)) changed.push("cover");
   if (want.length) {
-    const have = Object.fromEntries((await placedPhotos(env.DB, [id], false))[id].map(p => [p.key, p]));
     let hid = 0, shown = 0, caps = 0;
     for (const [key, p] of want) {
       const cur = have[key]; if (!cur) continue;

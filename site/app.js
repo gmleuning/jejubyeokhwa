@@ -141,6 +141,25 @@ const dot = (on) => ({ radius: on ? 9 : 6, weight: on ? 3 : 1.5, color: on ? "#c
                        fillColor: on ? "#c0392b" : "#fff", fillOpacity: .95 });
 
 /* ---------------- Map (list + map, linked) ---------------- */
+// Jeju's coastline, roughly, clockwise from Gosan: the random starting spot is picked inside it.
+const JEJU = [[33.29, 126.16], [33.41, 126.26], [33.47, 126.33], [33.52, 126.52], [33.54, 126.63], [33.56, 126.76],
+  [33.52, 126.86], [33.46, 126.94], [33.32, 126.84], [33.27, 126.70], [33.24, 126.56], [33.24, 126.41],
+  [33.23, 126.31], [33.21, 126.25]];
+function onJeju(lat, lon) {
+  let inside = false;
+  for (let i = 0, j = JEJU.length - 1; i < JEJU.length; j = i++) {
+    const [ay, ax] = JEJU[i], [by, bx] = JEJU[j];
+    if ((ay > lat) !== (by > lat) && lon < (bx - ax) * (lat - ay) / (by - ay) + ax) inside = !inside;
+  }
+  return inside;
+}
+function randomSpot() {
+  for (;;) {
+    const lat = 33.20 + Math.random() * 0.37, lon = 126.15 + Math.random() * 0.80;
+    if (onJeju(lat, lon)) return [lat, lon];
+  }
+}
+const metresTo = ([la, lo], m) => Math.hypot((m.lon - lo) * Math.cos(la * Math.PI / 180) * 111320, (m.lat - la) * 110540);
 function viewMap(q) {
   const list = el("div", { class: "list" }), box = el("div", { class: "mapbox" });
   view.append(el("div", { class: "split" }, list, box));
@@ -153,8 +172,12 @@ function viewMap(q) {
     rows[id]?.scrollIntoView({ block: "nearest" });
     if (fly && marks[id]) { map.flyTo(marks[id].getLatLng(), Math.max(map.getZoom(), 16), { duration: .5 }); marks[id].openPopup(); }
   };
+  // a random spot on Jeju, kept in the address so Back returns to the same order; murals nearest to it first
+  const s0 = (q.get("s") || "").split(",").map(Number);
+  const spot = s0.length === 2 && s0.every(n => !isNaN(n)) ? s0 : randomSpot();
+  L.marker(spot).addTo(map).bindTooltip("Random starting point: murals are listed nearest first");
   const pts = [];
-  for (const m of located()) {
+  for (const m of located().sort((a, b) => metresTo(spot, a) - metresTo(spot, b))) {
     const pop = el("div", { class: "pop" }, img(m) ? el("img", { src: img(m), alt: "" }) : null,
       el("strong", {}, m.name), el("br"), el("a", { href: `#/m/${m.id}` }, "Open →"));
     marks[m.id] = L.circleMarker([m.lat, m.lon], dot(false)).addTo(map).bindPopup(pop, { minWidth: 200 })
@@ -167,15 +190,15 @@ function viewMap(q) {
   }
   const missing = INDEX.length - pts.length;
   list.prepend(el("div", { class: "row muted", style: "cursor:default" },
-    `${pts.length} murals on the map. ${missing} more without a location yet are in Browse.`));
+    `${pts.length} murals on the map, nearest the marked random point first. ${missing} more without a location yet are in Browse.`));
   const v = (q.get("v") || "").split(",").map(Number);
   if (v.length === 3 && v.every(n => !isNaN(n))) map.setView([v[0], v[1]], v[2]);
-  else if (pts.length) map.fitBounds(pts, { padding: [30, 30] });
+  else map.setView(spot, 13);
   const f = q.get("focus");
   if (f && marks[f]) setTimeout(() => pick(f, v.length !== 3), 50);
   // keep the current view and selection in the address, so Back from a mural page returns here
   const remember = () => { if (!map) return; const c = map.getCenter();
-    const p = new URLSearchParams({ v: `${c.lat.toFixed(5)},${c.lng.toFixed(5)},${map.getZoom()}` });
+    const p = new URLSearchParams({ v: `${c.lat.toFixed(5)},${c.lng.toFixed(5)},${map.getZoom()}`, s: spot.map(n => n.toFixed(5)).join(",") });
     if (active) p.set("focus", active);
     history.replaceState(null, "", "#/map?" + p); };
   map.on("moveend", remember);
@@ -687,7 +710,15 @@ function adminMural(d, got, { page, h1, photoBox, chips }) {
     : ["You were going through a review queue. ", el("a", { href: `#/m/${q.ids[q.pos] || q.ids[0]}` }, `Back to it (${(q.pos || 0) + 1} of ${q.ids.length})`), " · ",
        el("a", { href: "#", onclick: (e) => { e.preventDefault(); Q.set(null); e.target.parentNode.remove(); } }, "end it")]));
   let nameVal = rec.name, cover = rec.cover_key || d.cover, splitting = false, anchor = null, saving = false;
-  const tiles = got.photos.map((p, n) => ({ p, n, on: !p.hidden, mark: false, cap: p.caption || "", fig: null, badge: null }));
+  const tiles = got.photos.map((p, n) => ({ p, n, on: !p.hidden, mark: false, cap: p.caption || "", fig: null, badge: null, cbtn: null }));
+  // the cover is never a hidden photo: when it is hidden, the newest shown photo (own photos before captures) takes over
+  const fixCover = () => {
+    const c = tiles.find(t => t.p.key === cover);
+    if (c && c.on) return;
+    const shown = tiles.filter(t => t.on);
+    cover = ((shown.filter(t => t.p.kind === "photo").at(-1) || shown.at(-1)) || { p: {} }).p.key || null;
+  };
+  fixCover();
 
   // ---- the title: click to rename; Enter saves
   const showTitle = () => { h1.replaceChildren(nameVal, rec.name_ko ? el("span", { class: "muted" }, ` · ${rec.name_ko}`) : null); };
@@ -708,7 +739,9 @@ function adminMural(d, got, { page, h1, photoBox, chips }) {
   const info = el("p", { class: "muted small" });
   const paint = (t) => { if (!t.fig) return;
     t.fig.classList.toggle("off", !t.on); t.fig.classList.toggle("mark", splitting && t.mark);
-    t.badge.textContent = [t.p.key === cover ? "cover" : "", t.cap ? "caption" : ""].filter(Boolean).join(" · "); };
+    t.badge.textContent = [t.p.key === cover ? "cover" : "", t.cap ? "caption" : ""].filter(Boolean).join(" · ");
+    t.cbtn.hidden = splitting || !t.on || t.p.key === cover; };
+  const setCover = (t) => { cover = t.p.key; tiles.forEach(paint); dirty(); };
   const count = () => {
     const off = tiles.filter(t => !t.on).length, marked = tiles.filter(t => t.mark).length;
     info.textContent = splitting
@@ -719,8 +752,9 @@ function adminMural(d, got, { page, h1, photoBox, chips }) {
   const click = (n, shift) => {
     const key = splitting ? "mark" : "on", val = !tiles[n][key];
     const [a, b] = shift && anchor != null ? [Math.min(anchor, n), Math.max(anchor, n)] : [n, n];
-    for (let k = a; k <= b; k++) { tiles[k][key] = val; paint(tiles[k]); }
-    anchor = n; count(); dirty();
+    for (let k = a; k <= b; k++) tiles[k][key] = val;
+    if (!splitting) fixCover();
+    tiles.forEach(paint); anchor = n; count(); dirty();
   };
   const viewerItems = () => tiles.map(t => ({ d: pic(t.p.key, "d"),
     label: [t.p.captured || t.p.year || "undated", t.p.file, t.on ? null : "hidden"].filter(Boolean).join(" · ") }));
@@ -729,11 +763,11 @@ function adminMural(d, got, { page, h1, photoBox, chips }) {
     const cap = el("input", { type: "text", class: "vcap", value: t.cap, placeholder: "caption (Enter: next photo)" });
     cap.oninput = () => { t.cap = cap.value; paint(t); dirty(); };
     cap.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); dlg.querySelector(".next").click(); } };
-    const cov = el("button", { type: "button", disabled: t.p.key === cover },
-      t.p.key === cover ? "This is the cover" : "Make cover");
-    cov.onclick = () => { cover = t.p.key; tiles.forEach(paint); dirty(); show(); };
+    const cov = el("button", { type: "button", disabled: t.p.key === cover || !t.on },
+      t.p.key === cover ? "This is the cover" : t.on ? "Make cover" : "Hidden photos can't be the cover");
+    cov.onclick = () => { setCover(t); show(); };
     const hide = el("button", { type: "button" }, t.on ? "Hide this photo" : "Show this photo");
-    hide.onclick = () => { t.on = !t.on; paint(t); count(); dirty(); cur.items = viewerItems(); show(); };
+    hide.onclick = () => { t.on = !t.on; fixCover(); tiles.forEach(paint); count(); dirty(); cur.items = viewerItems(); show(); };
     const tl = t.p.captured ? el("a", { href: `#/timeline?at=${encodeURIComponent(t.p.captured)}&key=${t.p.key}&m=${id}`,
       onclick: () => dlg.close() }, "On the timeline") : null;
     setTimeout(() => cap.focus(), 0);
@@ -747,13 +781,15 @@ function adminMural(d, got, { page, h1, photoBox, chips }) {
     for (const t of ts) {
       const p = t.p, where = p.lat != null ? `GPS ${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}` : "no GPS";
       t.badge = el("span", { class: "badge" });
+      t.cbtn = el("button", { type: "button", class: "setcover", title: "Make this photo the cover",
+        onclick: (e) => { e.stopPropagation(); setCover(t); } }, "Make cover");
       t.fig = el("figure", { class: "tile", title: [p.file, p.captured, p.camera, where, p.caption].filter(Boolean).join("\n"),
         onclick: (e) => click(t.n, e.shiftKey) },
         el("img", { src: pic(p.key, "t"), alt: "", loading: "lazy",
           onerror: (e) => e.target.replaceWith(el("div", { class: "nopic" }, p.kind, el("br"), p.file)) }),
         el("button", { type: "button", class: "zoom", title: "Open large, with caption and cover",
           onclick: (e) => { e.stopPropagation(); openViewer(nameVal, viewerItems(), t.n, viewerControls); } }, "⤢"),
-        t.badge);
+        t.badge, t.cbtn);
       strip.append(t.fig);
     }
     grid.append(el("h3", { class: "year" }, String(y)), strip);

@@ -109,6 +109,8 @@ h1 input.title { font: inherit; width: 100%; padding: 0 .2rem; }
 .tile .badge:not(:empty) { position: absolute; left: 4px; bottom: 4px; font-size: .7rem; background: #000b; color: #fff; padding: 0 .3rem; }
 .tile .zoom, .tt .zoom { position: absolute; right: 4px; bottom: 4px; background: #000a; color: #fff; border: 0; padding: 0 .4rem; font-size: .9rem; line-height: 1.5; }
 .tt .zoom { bottom: 1.3rem; }
+.tile .setcover { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); background: #000a; color: #fff; border: 0; padding: 0 .4rem; font-size: .7rem; line-height: 1.6; white-space: nowrap; }
+.tile .setcover[hidden] { display: none; }
 .admintop > div { margin: .25rem 0; }
 .hints { border: 1px solid #ddd; padding: .4rem .6rem; margin: .5rem 0; font-size: .85rem; }
 .hint { display: flex; gap: .5rem; margin: .45rem 0; }

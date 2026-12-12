@@ -42,12 +42,12 @@ This README describes the system as it is on 11 December 2026 (afternoon) and th
 ## 2. Where things stand (11 December 2026)
 
 **Working now**
-- The live site: map, mural pages, browse (including search by photo file name), topics.
+- The live site: map, mural pages, browse (including search by photo file name), topics. The map opens on a random spot on Jeju (marked), with the list ordered nearest to it first.
 - Live admin (log in with "Admin" at the bottom of any page). On a mural page the photos sit right under the title, larger, for visitors and admin alike. Admin adds a column on the right:
   - At the top: *Remove this mural* (one click, with Undo), *Split off photos…*, *Merge this into…*, and *See these photos on the timeline*.
   - *Possibly the same*: up to five murals that look like this one, each with *Keep this*, *Keep the other* (a merge, with Undo) and *Not the same* (never suggested again for that pair).
   - The fields: Korean title, artist, status, description, private notes, topics, tags, location.
-  - Click the title to rename it. Click a photo to hide or show it (shift-click for a run of photos); its ⤢ button opens it large with a caption box, *Make cover* and *Hide*. The *+* after the tags adds a tag.
+  - Click the title to rename it. Click a photo to hide or show it (shift-click for a run of photos); its ⤢ button opens it large with a caption box, *Make cover* and *Hide*; the *Make cover* button along the bottom of each shown photo sets the cover directly. The cover is never a hidden photo: hiding it moves the cover to the newest shown photo, and the server enforces the same on save. The *+* after the tags adds a tag.
   - **Enter saves and you stay on the mural** (Ctrl+Enter in the description or notes); in a review queue it opens the next mural instead. Every save shows a note with Undo in the bar at the bottom of the window, which takes its own space and covers nothing.
   - The location (map, then latitude and longitude, then any suggestions from nearby photos) is at the top of the edit column.
 - Admin → *timeline*: every dated photo in time order, grouped into runs by mural; unsorted runs have a red dashed border and the gap since the photo before is shown. Select photos (shift-click for a run) and move them to a mural or a new one, with Undo. *Next unsorted* jumps to the next photo that is in no mural.
